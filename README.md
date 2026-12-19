@@ -62,3 +62,26 @@ Lihat halaman `/` → tab **API Docs**, atau langsung:
 
 Dibangun sebagai studi kasus reverse-engineering UX toko digital Indonesia.
 Semua nama produk bersifat demo.
+
+---
+
+## Game Tani — Skenario Ladang Incarnation (GitHub Pages)
+
+GitHub Pages repo ini kini menampilkan **game tani Skenario Ladang
+Incarnation** di https://kj564.github.io/rizqinastore/ — farming sim ala
+Omniscient Reader: Incarnation imi mengelola ladang di bawah skenario
+Dokkaebi ipayy, ditonton dan disponsori Constellation Dosen.
+
+- Sumber game: folder [`game-tani/`](game-tani/) (statis, satu
+  `index.html`, save di localStorage browser).
+- Main: menu Start → cangkul 32 petak, tanam wortel/gandum/kubis/labu,
+  siram tiap hari, panen, masukkan ke kotak pengiriman (dikumpulkan
+  17.00), tidur untuk hari berikutnya. 4 musim × 30 hari, 8 Skenario
+  Utama berurutan + skenario sampingan harian, donasi Constellation,
+  atribut Incarnation. Kontrol WASD/panah, Spasi/E aksi, 1–4 alat,
+  atau ketuk petak.
+- Deploy: `.github/workflows/deploy-pages.yml` mengunggah folder
+  `game-tani/` ke Pages setiap push ke `main`.
+- Kode RizqiNa Store di atas tetap utuh di repo ini; hanya target
+  Pages yang dialihkan ke game. Untuk mengembalikan Pages ke store,
+  pulihkan workflow build Next.js dari riwayat git.
