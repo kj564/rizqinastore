@@ -6,59 +6,293 @@
 <title>Skenario Ladang Incarnation — Game Tani</title>
 <meta name="description" content="Farming sim ala Omniscient Reader: Incarnation imi, Dokkaebi ipayy, Constellation Dosen. Cangkul, tanam, siram, panen, kirim.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#0b1220;color:#e8eef7}
-button{font:inherit;cursor:pointer;border:1px solid #2b3f5c;background:#16263d;color:#e8eef7;border-radius:10px;padding:.55rem .9rem}
-button:hover{background:#1d3352}button:disabled{opacity:.45;cursor:not-allowed}
-button.sel{border-color:#22d3ee;background:#123a4d;box-shadow:0 0 0 1px #22d3ee inset}
-/* ---------- main menu ---------- */
-#menu{min-height:100vh;position:relative;overflow:hidden;background:radial-gradient(900px 600px at 85% 15%,#4a1020 0%,transparent 60%),radial-gradient(700px 500px at 15% 90%,#0a2a3a 0%,transparent 60%),linear-gradient(160deg,#050a16,#0a0f1e 55%,#160a14);padding:3rem clamp(1.2rem,6vw,5rem)}
-#menu .chan{color:#22d3ee;letter-spacing:.35em;font-size:.8rem;font-family:ui-monospace,monospace}
-#menu h1{margin:.4rem 0 0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.6rem,8vw,5.2rem);line-height:1.02;background:linear-gradient(180deg,#fb4d6d,#c2183f 60%,#7f0d2a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 42px rgba(244,63,94,.25)}
-#menu .sub{color:#facc15;letter-spacing:.55em;font-family:ui-monospace,monospace;margin:.8rem 0 2.6rem}
+:root{
+ --bg:#081120; --bg2:#0b1830; --panel:#0e1e38; --panel2:#122741; --line:#1f3d63; --line2:#2b5285;
+ --ink:#eaf1fb; --muted:#93a9c4; --faint:#647b99; --cyan:#22d3ee; --gold:#facc15; --rose:#fb4d6d;
+ --green:#34d399; --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:
+ radial-gradient(1100px 620px at 88% -10%,rgba(74,16,32,.55),transparent 60%),
+ radial-gradient(900px 560px at 6% 108%,rgba(10,42,58,.65),transparent 60%),
+ linear-gradient(160deg,#050a16,#0a1224 55%,#120a18);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#152a47;color:var(--ink);
+ border-radius:11px;padding:.55rem .9rem;transition:background .15s,border-color .15s,transform .08s,box-shadow .15s}
+button:hover:not(:disabled){background:#1c3a5f;border-color:var(--line2)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.42;cursor:not-allowed}
+button.sel{border-color:var(--cyan);background:#123a4d;box-shadow:0 0 0 1px var(--cyan) inset}
+button.pri{background:linear-gradient(180deg,#0284c7,#0369a1);border-color:#38bdf888;font-weight:700}
+button.pri:hover:not(:disabled){background:linear-gradient(180deg,#0ea5e9,#0284c7)}
+button.danger{border-color:#7f1d2d;color:#fda4af;background:#2a1220}
+button.danger:hover{background:#3d1626;border-color:#e11d48}
+.gold{color:var(--gold)} .muted{color:var(--muted);font-size:.9rem;line-height:1.5}
+.grow{flex:1;min-width:0}
+.row{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
+.grow-btn{flex:1}
+
+/* ---------- main menu (dipertahankan, dipoles) ---------- */
+#menu{min-height:100dvh;position:relative;overflow:hidden;padding:3rem clamp(1.2rem,6vw,5rem)}
+#menu .chan{color:var(--cyan);letter-spacing:.35em;font-size:.8rem;font-family:ui-monospace,monospace}
+#menu h1{margin:.4rem 0 0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.6rem,8vw,5.2rem);line-height:1.02;background:linear-gradient(180deg,#fb4d6d,#c2183f 60%,#7f0d2a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#menu .sub{color:var(--gold);letter-spacing:.55em;font-family:ui-monospace,monospace;margin:.8rem 0 2.6rem}
 #menu .sub:before{content:"";display:block;height:1px;background:linear-gradient(90deg,#e11d48,#facc15,transparent);margin-bottom:.7rem;max-width:420px}
 .mbtn{display:block;background:none;border:none;color:#9fb3c8;font-family:Georgia,serif;font-size:clamp(1.4rem,3.4vw,2rem);padding:.45rem 0;text-align:left}
-.mbtn:hover{background:none;color:#fff}
+.mbtn:hover{background:none;color:#fff;border:none}
 .mbtn.sel{color:#fff;box-shadow:none;background:none}
-.mbtn.sel:before{content:"◆ ";color:#fb4d6d;font-size:.8em}
-.mbtn .save{color:#facc15;font-size:.45em;font-family:ui-monospace,monospace;vertical-align:middle}
+.mbtn.sel:before{content:"◆ ";color:var(--rose);font-size:.8em}
+.mbtn .save{color:var(--gold);font-size:.45em;font-family:ui-monospace,monospace;vertical-align:middle}
 #menu .art{position:absolute;right:clamp(.5rem,5vw,4rem);bottom:2.2rem;text-align:center;pointer-events:none}
-#menu .art .who{font-family:ui-monospace,monospace;font-size:.72rem;color:#22d3ee;letter-spacing:.15em}
-#menu .art .dosen{color:#facc15}
-#menu .foot{position:absolute;left:clamp(1.2rem,6vw,5rem);bottom:1.4rem;color:#5b6b82;font-family:ui-monospace,monospace;font-size:.75rem}
+#menu .art .who{font-family:ui-monospace,monospace;font-size:.72rem;color:var(--cyan);letter-spacing:.15em}
+#menu .art .dosen{color:var(--gold)}
+#menu .foot{position:absolute;left:clamp(1.2rem,6vw,5rem);bottom:1.4rem;color:#5b6b82;font-family:ui-monospace,monospace;font-size:.75rem;line-height:1.6}
 #menu .hint{position:absolute;right:clamp(1.2rem,6vw,5rem);bottom:1.4rem;color:#8fa3ba;font-family:ui-monospace,monospace;font-size:.8rem}
 .panel{background:rgba(8,20,38,.94);border:1px solid #1e4a66;border-radius:14px;padding:1.2rem 1.4rem;max-width:560px;margin-top:1.4rem;line-height:1.55}
-.panel h2{margin:.1rem 0 .7rem;color:#22d3ee;font-family:ui-monospace,monospace;font-size:1rem;letter-spacing:.2em}
-/* ---------- game ---------- */
-#game{display:none;max-width:820px;margin:0 auto;padding:.8rem}
-#hud{background:#0a1626;border:1px solid #1e3a56;border-radius:12px;padding:.6rem .9rem;font-size:.92rem}
-#hud .tag{color:#22d3ee;font-family:ui-monospace,monospace}
-#hud .coin{color:#facc15;font-weight:700}
-.bar{height:10px;background:#12233a;border-radius:5px;overflow:hidden;display:inline-block;vertical-align:middle;width:min(46vw,340px)}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#059669,#34d399)}
-#quest{background:#f1f5f9;color:#1e293b;border-radius:12px;padding:.6rem .9rem;margin:.6rem 0}
-#quest .meta{float:right;color:#64748b;font-size:.85rem}
-#quest .prog{height:6px;background:#cbd5e1;border-radius:3px;margin-top:.45rem}#quest .prog i{display:block;height:100%;background:#0ea5e9;border-radius:3px}
-#side{color:#7dd3fc;font-family:ui-monospace,monospace;font-size:.85rem;margin:.2rem 0 .6rem}
-#wrap{position:relative}
-canvas{width:100%;height:auto;display:block;border-radius:14px;image-rendering:pixelated;background:#3f7d2c;touch-action:manipulation}
-#toast{position:absolute;left:50%;top:8%;transform:translateX(-50%);background:rgba(8,20,38,.95);border:1px solid #facc15;color:#fde68a;border-radius:12px;padding:.6rem 1rem;display:none;max-width:90%;text-align:center;z-index:5}
-#intro{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,10,20,.55);z-index:6;border-radius:14px}
-#intro .box{background:#081426;border:1px solid #155e75;border-radius:14px;padding:1.2rem 1.4rem;max-width:min(92%,520px);line-height:1.55}
-#intro h2{color:#22d3ee;font-family:ui-monospace,monospace;font-size:.95rem;letter-spacing:.18em;margin:.1rem 0 .7rem}
-#intro button{width:100%;background:#06b6d4;color:#04222b;font-weight:700;border:none;padding:.8rem;margin-top:.6rem}
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.6rem 0}
-.tools button{padding:.6rem .2rem}.tools small{display:block;color:#8fa3ba;font-size:.72rem;margin-top:.15rem}
-.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.5rem 0}
-.dpad{display:grid;grid-template-columns:repeat(3,52px);gap:.3rem}
-.dpad button{padding:.7rem 0}
-#act{flex:1;background:#0369a1;font-weight:700;padding:.9rem}
-.card{background:#0f1f36;border:1px solid #1e3a56;border-radius:12px;padding:.9rem 1.1rem;margin:.7rem 0;line-height:1.55}
-.card h3{margin:.1rem 0 .6rem}
-.shop{display:flex;gap:.7rem;align-items:center;border-top:1px solid #1e3a56;padding:.55rem 0}
-.shop img{width:36px;height:36px;image-rendering:pixelated}
-.shop .grow{flex:1}.muted{color:#8fa3ba;font-size:.88rem}
-#log{font-size:.88rem;color:#a5c4e8;min-height:1.4em}
-@media(max-width:560px){.tools small{display:none}#menu .art{display:none}}
+.panel h2{margin:.1rem 0 .7rem;color:var(--cyan);font-family:ui-monospace,monospace;font-size:1rem;letter-spacing:.2em}
+
+/* ---------- game shell: desktop-first, satu layar ---------- */
+#game{display:none;height:100dvh;max-width:1560px;margin:0 auto;padding:14px 18px 16px;
+ grid-template-rows:auto 1fr;gap:12px}
+#hud{display:flex;align-items:stretch;gap:9px;flex-wrap:nowrap}
+.hud-brand{display:flex;align-items:center;gap:.5rem;font-family:ui-monospace,monospace;letter-spacing:.22em;
+ font-size:.78rem;color:var(--cyan);padding:0 .2rem;white-space:nowrap}
+.brand-mark{color:var(--rose);font-size:1.1rem}
+.hud-chip{display:flex;align-items:center;gap:.55rem;background:linear-gradient(180deg,var(--panel2),var(--panel));
+ border:1px solid var(--line);border-radius:12px;padding:.42rem .8rem;line-height:1.15}
+.hud-chip b{font-size:1.02rem;white-space:nowrap}
+.hud-chip span{display:flex;flex-direction:column}
+.hud-chip span,.hud-chip small{color:var(--muted);font-size:.72rem;white-space:nowrap}
+.hud-chip.date b{color:#a7f3d0}.hud-chip.clock b{font-family:ui-monospace,monospace;font-size:1.15rem}
+.hud-chip.coin b{color:var(--gold);font-size:1.15rem}
+.coin-dot{width:14px;height:14px;border-radius:50%;flex:none;
+ background:radial-gradient(circle at 35% 32%,#fef08a,#facc15 55%,#a16207);box-shadow:0 0 8px #facc1566}
+.hud-chip.lv b{color:var(--cyan)}
+.wx{width:26px;height:26px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wx.sun{stroke:var(--gold);fill:#facc1533}.wx.rain{stroke:#7dd3fc;fill:#38bdf833}
+.hud-chip.weather small{color:var(--faint)}
+.hud-stamina{flex:1;min-width:150px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+ border:1px solid var(--line);border-radius:12px;padding:.42rem .8rem;display:flex;flex-direction:column;justify-content:center;gap:.3rem}
+.st-label{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.st-label b{color:var(--ink);font-size:.85rem}.st-label small{color:var(--faint)}
+.bar{height:10px;background:#0a1a30;border:1px solid #173354;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#059669,#34d399);transition:width .35s}
+.bar.low i{background:linear-gradient(90deg,#dc2626,#f97316)}
+
+#layout{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:14px;min-height:0}
+#stage{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
+#wrap{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:2px}
+canvas{width:min(100%,calc((100dvh - 218px)*4/3));max-height:100%;height:auto;display:block;border-radius:12px;
+ image-rendering:pixelated;background:#3f7d2c;touch-action:manipulation;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+#ctxHint{position:absolute;left:24px;bottom:24px;max-width:min(78%,560px);background:rgba(5,14,28,.86);
+ border:1px solid #2b528588;border-left:3px solid var(--gold);border-radius:10px;padding:.45rem .75rem;
+ font-size:.88rem;color:#dbeafe;pointer-events:none;backdrop-filter:blur(4px)}
+#toast{position:absolute;left:50%;top:22px;transform:translate(-50%,-14px);opacity:0;pointer-events:none;
+ background:rgba(8,20,38,.96);border:1px solid var(--gold);color:#fde68a;border-radius:12px;
+ padding:.65rem 1.05rem;max-width:min(92%,620px);text-align:center;z-index:8;font-weight:600;
+ box-shadow:0 12px 34px rgba(0,0,0,.5);transition:opacity .25s,transform .25s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#intro{position:fixed;inset:0;overflow-y:auto;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(3,8,18,.78);backdrop-filter:blur(3px);padding:18px}
+#intro .box{background:linear-gradient(180deg,#0d2242,#081426);border:1px solid #155e75;border-radius:18px;
+ padding:1.5rem 1.7rem;max-width:min(94%,560px);max-height:100%;overflow-y:auto;margin:auto;line-height:1.6;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+#intro h2{color:var(--cyan);font-family:ui-monospace,monospace;font-size:.92rem;letter-spacing:.16em;margin:.1rem 0 .8rem}
+#intro .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin:1rem 0}
+#intro .steps span{background:#0a1c34;border:1px solid var(--line);border-radius:11px;padding:.55rem .65rem;font-size:.82rem;color:var(--muted)}
+#intro .steps b{display:block;color:var(--ink);font-size:.9rem;margin-bottom:.15rem}
+#intro button{width:100%;background:linear-gradient(180deg,#0284c7,#0369a1);color:#ecfeff;font-weight:800;border:none;padding:.85rem;margin-top:.4rem;font-size:1rem}
+
+/* seed bar + control deck */
+#seedbar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;max-height:0;opacity:0;overflow:hidden;
+ transition:max-height .25s,opacity .25s}
+#seedbar.open{max-height:64px;opacity:1}
+.seedbar-label{color:var(--muted);font-size:.85rem;font-weight:700;letter-spacing:.06em}
+.seedchip{display:flex;align-items:center;gap:.45rem;padding:.42rem .75rem;border-radius:999px;font-weight:600}
+.seedchip img{width:24px;height:24px;image-rendering:pixelated}
+.seedchip b{color:var(--gold)}
+.seedchip.empty{opacity:.55}
+.seedchip.shop-link{border-style:dashed;color:var(--cyan)}
+#controldeck{display:flex;gap:12px;align-items:stretch}
+.dpad{display:none}
+#tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1}
+.tool{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:.6rem;align-items:center;align-content:center;text-align:left;padding:.5rem .7rem .5rem 1.9rem;border-radius:14px;background:linear-gradient(180deg,#162c4c,#101f38)}
+.tool:hover:not(:disabled){border-color:var(--line2);background:linear-gradient(180deg,#1b3860,#132845)}
+.tool.sel{border-color:var(--cyan);background:linear-gradient(180deg,#12455c,#0d3049);box-shadow:0 0 0 1px var(--cyan) inset,0 6px 18px rgba(34,211,238,.16)}
+.tool-key{position:absolute;top:7px;left:9px;font-family:ui-monospace,monospace;font-size:.68rem;color:var(--faint);
+ border:1px solid var(--line);border-radius:5px;padding:0 .32rem;line-height:1.5}
+.tool.sel .tool-key{color:var(--cyan);border-color:#155e75}
+.tool-ico{grid-row:1/3}.tool-ico svg{width:26px;height:26px;display:block;fill:none;stroke:#a5c4e8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tool.sel .tool-ico svg{stroke:var(--cyan)}
+.tool-name{font-weight:800;font-size:1rem}
+.tool-lv{margin-left:.4rem;font-size:.68rem;color:#04222b;background:var(--gold);border-radius:999px;padding:.08rem .45rem;vertical-align:2px}
+.tool small{color:var(--muted);font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#actioncol{display:flex;flex-direction:column;gap:10px;width:218px;flex:none}
+#act{flex:1;background:linear-gradient(180deg,#0284c7,#0369a1);border-color:#38bdf888;font-weight:800;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;border-radius:14px}
+#act:hover{background:linear-gradient(180deg,#0ea5e9,#0284c7)}
+#act .act-name{font-size:1.08rem}#act small{color:#bae6fd;font-weight:600;font-size:.72rem;letter-spacing:.08em}
+#sleep{border-radius:14px;font-weight:700;padding:.68rem}
+#mlog{display:none}
+
+/* rail kanan */
+#rail{display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;padding-right:2px;scrollbar-width:thin}
+#quest{background:linear-gradient(180deg,#142c4e,#0e2140);border:1px solid #2b5285;border-radius:16px;padding:.85rem 1rem;
+ box-shadow:0 10px 26px rgba(0,0,0,.32)}
+.quest-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.quest-tag{font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.18em;color:var(--gold)}
+.quest-left{font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.14rem .6rem;white-space:nowrap}
+.quest-left.urgent{color:#fecdd3;border-color:#e11d48;background:#3d1220}
+#quest h2{margin:.35rem 0 .25rem;font-size:1.3rem;line-height:1.15}
+.quest-goal{margin:0;color:#c7d7ec;line-height:1.5}
+.quest-prog{display:flex;align-items:center;gap:.7rem;margin:.8rem 0 .55rem}
+.prog{flex:1;height:9px;background:#0a1a30;border:1px solid #173354;border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,#22d3ee);border-radius:6px;transition:width .35s}
+.quest-prog b{font-size:1.05rem}.quest-prog small{color:var(--faint)}
+.quest-meta{display:flex;gap:1.1rem;color:var(--muted);font-size:.86rem}
+.quest-meta b{color:var(--gold)}
+.side{margin-top:.7rem;border-top:1px dashed #2b5285;padding-top:.75rem}
+.side-tag{font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.16em;color:#7dd3fc}
+.side p{margin:.3rem 0 .4rem;color:#c7d7ec;line-height:1.45}
+.side-meta{display:flex;gap:.7rem;align-items:baseline;color:var(--muted);font-size:.84rem}
+.side-meta b{color:var(--cyan);font-size:1rem}
+.side.done .side-tag{color:var(--green)}
+#logbox{background:rgba(10,24,44,.55);border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;padding:.55rem .85rem}
+#logbox h4{margin:0 0 .35rem;font-family:ui-monospace,monospace;font-size:.7rem;letter-spacing:.18em;color:var(--faint);font-weight:700}
+#log{color:#a5c4e8;line-height:1.45;min-height:1.35em;font-size:.88rem}
+#gamenav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#gamenav button{display:flex;flex-direction:column;align-items:flex-start;gap:.14rem;padding:.58rem .8rem;border-radius:14px;text-align:left}
+#gamenav button b{font-size:.98rem}
+#gamenav button small{color:var(--muted);font-size:.74rem;line-height:1.35}
+#gamenav button .nav-key{font-family:ui-monospace,monospace;font-size:.66rem;color:var(--cyan);border:1px solid #155e75;border-radius:5px;padding:0 .34rem}
+#gamenav #quitBtn{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;color:var(--muted)}
+.keys{color:var(--faint);font-size:.8rem;line-height:1.7;margin:0;padding:0 .2rem}
+.keys b{color:var(--muted);font-family:ui-monospace,monospace;font-weight:700}
+
+/* sheet / modal panel */
+#sheet{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
+ background:rgba(3,8,18,.66);backdrop-filter:blur(3px);padding:22px}
+#sheet.open{display:flex;animation:fadein .18s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+#sheetCard{position:relative;width:min(880px,100%);max-height:min(90dvh,920px);overflow-y:auto;scrollbar-width:auto;scrollbar-color:#2b5285 #0b1b33;
+ background:linear-gradient(180deg,#102544,#0b1b33);border:1px solid #2b5285;border-radius:20px;
+ padding:1.4rem 1.6rem 1.6rem;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:rise .22s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#sheetClose{position:sticky;top:0;float:right;z-index:2;width:40px;height:40px;border-radius:50%;
+ font-size:1.25rem;line-height:1;padding:0;display:grid;place-items:center}
+.sheet-head{margin-bottom:1.05rem;padding-right:3rem}
+.sheet-tag{font-family:ui-monospace,monospace;font-size:.7rem;letter-spacing:.2em;color:var(--cyan)}
+.sheet-head h3{margin:.3rem 0 .35rem;font-size:1.55rem;line-height:1.15}
+.sheet-head p{margin:0;color:var(--muted);line-height:1.55}
+.sec-title{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:1.35rem 0 .7rem;
+ font-size:1.02rem;border-top:1px solid var(--line);padding-top:1.05rem}
+.sec-title span{color:var(--faint);font-size:.8rem;font-weight:600}
+.note{color:var(--muted);font-size:.9rem;line-height:1.55;background:#0a1c34;border:1px dashed #2b5285;border-radius:11px;padding:.6rem .85rem}
+.crop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.crop-card{background:#0d2140;border:1px solid var(--line);border-radius:16px;padding:1rem;display:flex;flex-direction:column;gap:.55rem;transition:border-color .15s}
+.crop-card:hover{border-color:var(--line2)}
+.crop-card.sel{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset}
+.crop-top{display:flex;gap:.8rem;align-items:center}
+.crop-img{width:56px;height:56px;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 50% 68%,#1d4d2e,#0f2c1c);border:1px solid #245c38;border-radius:14px}
+.crop-img img{width:42px;height:42px;image-rendering:pixelated}
+.crop-top b{font-size:1.05rem;display:block}
+.season-badge{display:inline-block;margin-top:.22rem;font-size:.72rem;color:#fda4af;border:1px solid #7f1d2d;border-radius:999px;padding:.1rem .55rem}
+.season-badge.ok{color:#6ee7b7;border-color:#065f46}
+.crop-card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5;flex:1}
+.crop-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;text-align:center}
+.crop-stats span{background:#0a1c34;border-radius:9px;padding:.38rem .15rem;color:var(--faint);font-size:.7rem;line-height:1.5}
+.crop-stats b{display:block;color:var(--ink);font-size:.9rem}
+.crop-actions{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:.5rem}
+.seed-pick.sel{border-color:var(--cyan);color:var(--cyan);background:#123a4d}
+.up-card,.ship-box{display:flex;align-items:center;gap:1rem;background:#0d2140;border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;margin:.55rem 0}
+.up-card .muted,.ship-box .muted{display:block;margin-top:.15rem}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat-grid span{background:#0a1c34;border:1px solid var(--line);border-radius:12px;padding:.65rem .8rem;color:var(--muted);font-size:.82rem}
+.stat-grid b{display:block;color:var(--ink);font-size:1.12rem;margin-top:.15rem}
+.danger-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.2rem;color:var(--faint);font-size:.86rem}
+.skill-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 1rem}
+.skill-chip{background:#0a1c34;border:1px solid var(--line);border-radius:999px;padding:.34rem .75rem;font-size:.86rem;color:var(--muted)}
+.skill-chip b{color:var(--cyan)}
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.act-card{background:#0d2140;border:1px solid var(--line);border-radius:16px;padding:1rem;display:flex;flex-direction:column;gap:.55rem}
+.act-card h4{margin:0;font-size:1.08rem;display:flex;align-items:center;gap:.55rem}
+.act-ico{width:38px;height:38px;display:grid;place-items:center;background:#0a1c34;border:1px solid var(--line);border-radius:11px;font-size:1.15rem}
+.act-card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.55}
+.stock{display:flex;flex-wrap:wrap;gap:.45rem}
+.stock span{background:#0a1c34;border-radius:999px;padding:.3rem .7rem;font-size:.86rem;color:var(--muted)}
+.stock b{color:var(--gold)}
+.act-card .row{margin-top:auto}
+.eat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:auto}
+.eat-grid button{display:flex;flex-direction:column;gap:.1rem;padding:.6rem}
+.eat-grid small{color:var(--green);font-weight:700}
+button.wide{width:100%;margin-top:12px;padding:.85rem}
+.req-card{display:flex;gap:1.1rem;align-items:center;background:linear-gradient(180deg,#2a1430,#1a1030);
+ border:1px solid #7e2a4d;border-radius:18px;padding:1.15rem 1.25rem;margin-bottom:.4rem}
+.req-card img{width:76px;height:76px;image-rendering:pixelated;background:radial-gradient(circle at 50% 68%,#3d1a44,#1d0f2c);border:1px solid #7e2a4d;border-radius:16px;padding:9px}
+.req-from{color:#f9a8d4;font-size:.88rem}
+.req-what{font-size:1.65rem;font-weight:800;margin:.15rem 0 .3rem}
+.heart-row{display:flex;align-items:center;gap:1rem;padding:.55rem .2rem;border-top:1px solid var(--line)}
+.heart-name{flex:1;color:#c7d7ec}
+.pips{display:flex;gap:.22rem}.pips i{font-style:normal;color:#33475f;font-size:1.05rem}
+.pips i.on{color:var(--rose);text-shadow:0 0 9px #fb4d6d88}
+.heart-row b{color:#f9a8d4;min-width:3.2rem;text-align:right}
+.xp-row{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;color:var(--muted)}
+.attr-row{display:grid;grid-template-columns:190px 1fr 44px;align-items:center;gap:1rem;padding:.5rem 0;border-top:1px solid var(--line)}
+.attr-bar{height:9px;background:#0a1c34;border-radius:6px;overflow:hidden}
+.attr-bar i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#22d3ee);border-radius:6px}
+.attr-row b{text-align:right;font-size:1.05rem}
+.sponsor-row{display:flex;align-items:center;gap:.8rem;padding:.55rem .2rem;border-top:1px solid var(--line)}
+.sponsor-row.locked{opacity:.45}
+.sponsor-row b{color:#f9a8d4}
+#panels>p{line-height:1.65;color:#c7d7ec}
+
+/* ---------- mobile: cukup aman, bukan fokus ---------- */
+@media (max-width:900px){
+ #game{height:auto;min-height:100dvh;padding:10px;grid-template-rows:auto auto}
+ #layout{grid-template-columns:1fr}
+ #rail{overflow:visible}
+ canvas{width:100%}
+ #wrap{padding:8px}
+ #ctxHint{left:14px;bottom:14px;font-size:.8rem}
+ .hud-brand{display:none}
+ .hud-stamina{min-width:150px}
+ #controldeck{flex-wrap:wrap}
+ #tools{order:1;flex-basis:100%}
+ .tool small{display:none}
+ .dpad{order:2;display:grid;grid-template-columns:repeat(3,52px);gap:.3rem}
+ .dpad button{padding:.75rem 0}
+ #actioncol{order:3;flex:1;width:auto}
+ #mlog{display:block;color:#a5c4e8;font-size:.88rem;line-height:1.45;min-height:1.3em}
+ .crop-grid,.act-grid{grid-template-columns:1fr}
+ #sheet{padding:10px;align-items:flex-end}
+ #sheetCard{max-height:92dvh;padding:1.1rem 1rem 1.3rem;border-radius:18px}
+ .attr-row{grid-template-columns:130px 1fr 40px}
+ #menu .art{display:none}
+ .keys{display:none}
+ #intro .steps{display:none}
+ #intro .box p:last-of-type{display:none}
+ #intro .box{padding:1.1rem}
+ #hud{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#sheetCard::-webkit-scrollbar{width:11px}
+#sheetCard::-webkit-scrollbar-track{background:#0b1b33;border-radius:8px}
+#sheetCard::-webkit-scrollbar-thumb{background:#2b5285;border-radius:8px;border:2px solid #0b1b33}
+#sheetCard::after{content:"";position:sticky;bottom:-1.6rem;display:block;height:44px;margin:0 -1.6rem -1.6rem;
+ background:linear-gradient(180deg,transparent,#0b1b33 82%);pointer-events:none}
+.design-link{background:none;border:none;color:var(--faint);font-size:.8rem;padding:.15rem .2rem;text-align:left}
+.design-link:hover{background:none;color:var(--cyan);border:none;text-decoration:underline}
+.crop-meta{color:var(--muted);font-size:.88rem;background:#0a1c34;border-radius:9px;padding:.45rem .7rem}
+.crop-meta b{color:var(--ink)}
+@media (max-width:900px){
+ .hud-chip{max-width:100%}
+ .hud-chip b,.hud-chip span,.hud-chip small{white-space:normal}
+ #tools{grid-template-columns:repeat(4,1fr)}
+ .tool{padding:.5rem .3rem;grid-template-columns:1fr;justify-items:center;text-align:center}
+ .tool-ico{grid-row:auto}
+ .tool-key{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -79,44 +313,64 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;image-rendering:p
     <div style="font-size:5rem;line-height:1.1">🧑‍🌾🤖</div>
     <div class="who">[INCARNATION IMI] · [DOKKAEBI IPAYY]</div>
   </div>
-  <div class="foot">v0.3 skenario-ladang · REA edition<br>build statis GitHub Pages</div>
+  <div class="foot">v0.4 skenario-ladang · UI edition<br>build statis GitHub Pages</div>
   <div class="hint">↑↓ Pilih · Enter <b style="color:#34d399">A</b> Select</div>
 </section>
 
 <main id="game">
-  <div id="hud"></div>
-  <div id="quest"></div>
-  <div id="side"></div>
-  <div id="wrap">
-    <canvas id="cv" width="768" height="576"></canvas>
-    <div id="toast"></div>
-    <div id="intro"><div class="box">
-      <h2>[SKENARIO UTAMA — LADANG INCARNATION]</h2>
-      <p>Saluran dibuka! Aku <b>Dokkaebi ipayy</b>, pembawa acara skenariomu. Kamu adalah <b>Incarnation imi</b>, dan <b>Constellation Dosen</b> menonton dari bintang emas — selesaikan quest, terima koin dan donasinya.</p>
-      <p>Selesaikan Skenario Utama sebelum batas waktunya (ada penalti bila gagal) dan skenario sampingan harian. Cangkul petak, tanam benih, siram tiap hari, panen, lalu masukkan ke kotak pengiriman (dikumpulkan 17.00). Jaga stamina dan waktumu — tidur untuk lanjut ke hari berikutnya.</p>
-      <button id="introBtn">Mulai Skenario</button>
-    </div></div>
+  <header id="hud"></header>
+  <div id="layout">
+    <section id="stage">
+      <div id="wrap">
+        <canvas id="cv" width="768" height="576"></canvas>
+        <div id="toast" role="status"></div>
+        <div id="ctxHint"></div>
+        <div id="intro"><div class="box">
+          <h2>[SKENARIO UTAMA — LADANG INCARNATION]</h2>
+          <p>Saluran dibuka! Aku <b>Dokkaebi ipayy</b>, pembawa acara skenariomu. Kamu adalah <b>Incarnation imi</b>, dan <b>Constellation Dosen</b> menonton dari bintang emas — selesaikan quest, terima koin dan donasinya.</p>
+          <div class="steps">
+            <span><b>1 · Olah &amp; tanam</b>Cangkul petak, tabur benih pilihanmu.</span>
+            <span><b>2 · Siram &amp; rawat</b>Siram tiap hari; hujan menyiram gratis.</span>
+            <span><b>3 · Panen &amp; kirim</b>Kotak kirim dikumpulkan 17.00, lalu tidur.</span>
+          </div>
+          <p>Selesaikan Skenario Utama sebelum batas waktunya (ada penalti bila gagal) dan skenario sampingan harian. Jaga stamina dan waktumu.</p>
+          <button id="introBtn">Mulai Skenario</button>
+        </div></div>
+      </div>
+      <div id="seedbar"></div>
+      <div id="mlog"></div>
+      <div id="controldeck">
+        <div class="dpad">
+          <span></span><button data-dir="up" aria-label="Atas">▲</button><span></span>
+          <button data-dir="left" aria-label="Kiri">◀</button><button data-dir="down" aria-label="Bawah">▼</button><button data-dir="right" aria-label="Kanan">▶</button>
+        </div>
+        <div class="tools" id="tools"></div>
+        <div id="actioncol">
+          <button id="act"></button>
+          <button id="sleep">Tidur → Hari Berikutnya</button>
+        </div>
+      </div>
+    </section>
+    <aside id="rail">
+      <div id="quest"></div>
+      <div id="logbox"><h4>CATATAN SALURAN</h4><div id="log"></div></div>
+      <nav id="gamenav">
+        <button id="shopBtn"><span class="nav-key">T</span><b>Toko &amp; Tas</b><small>Benih, upgrade alat, kotak kirim</small></button>
+        <button id="actBtn"><span class="nav-key">F</span><b>Aktivitas</b><small>Hewan · pancing · dapur · makan</small></button>
+        <button id="reqBtn"><span class="nav-key">R</span><b>Request Sponsor ♥</b><small>Tukar panen jadi koin dan hati</small></button>
+        <button id="attrBtn"><span class="nav-key">C</span><b>Atribut</b><small>Level, skill, Constellation</small></button>
+        <button id="quitBtn"><b>Menu Utama</b></button>
+      </nav>
+      <button id="designBtn" class="design-link">i · Desain, REA &amp; aset di balik layar</button>
+      <p class="keys"><b>WASD</b> bergerak · <b>Spasi</b> aksi · <b>1–4</b> alat · <b>T/F/R/C</b> panel · <b>Esc</b> tutup. Klik petak sebelahmu untuk beraksi.</p>
+    </aside>
   </div>
-  <div class="tools" id="tools"></div>
-  <div class="row">
-    <div class="dpad">
-      <span></span><button data-dir="up">▲</button><span></span>
-      <button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button>
+  <div id="sheet" role="dialog" aria-modal="true">
+    <div id="sheetCard">
+      <button id="sheetClose" aria-label="Tutup panel">×</button>
+      <div id="panels"></div>
     </div>
-    <button id="act">Aksi</button>
-    <button id="sleep">Tidur → Hari Berikutnya</button>
   </div>
-  <p class="muted">Keyboard: WASD/panah bergerak · Spasi/E aksi · 1–4 ganti alat. Ketuk petak di sebelahmu untuk langsung beraksi.</p>
-  <div id="log"></div>
-  <div class="row">
-    <button id="shopBtn">Toko &amp; Tas</button>
-    <button id="actBtn">Aktivitas: Hewan · Pancing · Masak</button>
-    <button id="reqBtn">Request Sponsor ♥</button>
-    <button id="attrBtn">Atribut</button>
-    <button id="designBtn">Desain, REA &amp; Aset</button>
-    <button id="quitBtn">Menu Utama</button>
-  </div>
-  <div id="panels"></div>
 </main>
 
 <script>
@@ -179,10 +433,10 @@ function beep(f){ if(!S.sound) return; try{ audioCtx = audioCtx || new (window.A
   const o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.frequency.value=f; o.type="triangle";
   g.gain.setValueAtTime(.08,audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.18);
   o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+.2);}catch(e){} }
-function log(msg){ $("log").textContent = msg; }
+function log(msg){ const el=$("log"); if(el) el.textContent=msg; const m=$("mlog"); if(m) m.textContent=msg; }
 let toastTimer=null;
-function toast(msg){ const t=$("toast"); t.textContent=msg; t.style.display="block";
-  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.style.display="none",4200); }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),4200); }
 function fmtTime(){ const h=Math.floor(S.minutes/60),m=S.minutes%60; return String(h).padStart(2,"0")+"."+String(m).padStart(2,"0"); }
 function absDay(){ return ((S.year-1)*4+S.season)*30+S.day; }
 
@@ -271,10 +525,22 @@ function draw(){
   } else { ctx.font="34px serif"; ctx.fillText("🧑‍🌾",px+5,py+38); }
   // penanda petak di depan
   const f=frontTile();
-  if(f){ ctx.strokeStyle="#facc15"; ctx.lineWidth=2; ctx.strokeRect(f.x*TILE+2,f.y*TILE+2,TILE-4,TILE-4); ctx.lineWidth=1; }
+  if(f){ const pulse=.65+.35*Math.sin(Date.now()/280);
+    ctx.fillStyle="rgba(250,204,21,"+(.14*pulse)+")"; ctx.fillRect(f.x*TILE+2,f.y*TILE+2,TILE-4,TILE-4);
+    ctx.strokeStyle="rgba(250,204,21,"+pulse+")"; ctx.lineWidth=3;
+    const cx=f.x*TILE, cy=f.y*TILE, L=13;
+    ctx.beginPath();
+    ctx.moveTo(cx+3,cy+L);ctx.lineTo(cx+3,cy+3);ctx.lineTo(cx+L,cy+3);
+    ctx.moveTo(cx+TILE-L,cy+3);ctx.lineTo(cx+TILE-3,cy+3);ctx.lineTo(cx+TILE-3,cy+L);
+    ctx.moveTo(cx+TILE-3,cy+TILE-L);ctx.lineTo(cx+TILE-3,cy+TILE-3);ctx.lineTo(cx+TILE-L,cy+TILE-3);
+    ctx.moveTo(cx+L,cy+TILE-3);ctx.lineTo(cx+3,cy+TILE-3);ctx.lineTo(cx+3,cy+TILE-L);
+    ctx.stroke(); ctx.lineWidth=1; }
   if(S.weather==="hujan"){ ctx.strokeStyle="rgba(147,197,253,.65)";
     for(let i=0;i<70;i++){ const x=(i*97+Date.now()/9)%cv.width, y=(i*57+Date.now()/4)%cv.height;
       ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-4,y+13); ctx.stroke(); } }
+  const vg=ctx.createRadialGradient(cv.width/2,cv.height/2,cv.height*.42,cv.width/2,cv.height/2,cv.height*.86);
+  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(4,18,10,.28)");
+  ctx.fillStyle=vg; ctx.fillRect(0,0,cv.width,cv.height);
   if(S.minutes>=1080){ ctx.fillStyle="rgba(10,10,50,"+Math.min(.45,(S.minutes-1080)/480)+")"; ctx.fillRect(0,0,cv.width,cv.height); }
 }
 function frontTile(){
@@ -421,37 +687,55 @@ function newRequest(){
 function panelRequest(){
   if(!S.request) newRequest();
   const r=S.request, punya=S.bag[r.crop];
-  const hearts=SPONSORS.map(n=>"<li>"+n+" "+"♥".repeat(Math.min(10,S.hearts[n]||0))+" ("+(S.hearts[n]||0)+")</li>").join("");
-  $("panels").innerHTML='<div class="card"><h3>Request Sponsor — hati Constellation</h3>'+
-   '<p>['+r.sponsor+'] meminta <b>'+r.n+"× "+CROPS[r.crop].name+"</b>. Hadiah "+r.reward+" koin + 1 ♥. Di tasmu: "+punya+".</p>"+
-   '<div class="row"><button id="reqGive" '+(punya>=r.n?"":"disabled")+">Serahkan</button>"+
-   '<button id="reqSkip">Minta request lain</button></div>'+
-   "<h3 style='margin-top:1rem'>Hati sponsor (total "+totalHearts()+" ♥)</h3><ul>"+hearts+"</ul>"+
-   '<p class="muted">Tiap 3 ♥ total, donasi Constellation naik dan benih langka terbuka di toko.</p></div>';
+  const hearts=SPONSORS.map(n=>{
+    const h=S.hearts[n]||0;
+    return '<div class="heart-row"><span class="heart-name">'+n+'</span><span class="pips">'+
+      Array.from({length:5},(_,i)=>'<i class="'+(i<Math.min(5,h)?"on":"")+'">♥</i>').join("")+
+      '</span><b>'+h+' ♥</b></div>';
+  }).join("");
+  $("panels").innerHTML=sheetHead("REQUEST SPONSOR","Hati Constellation","Serahkan hasil panen, terima koin dan hati. Tiap 3 ♥ total donasi naik dan stok langka toko terbuka.")+
+   '<div class="req-card"><img alt="" src="data:image/png;base64,'+SPRITES[r.crop+"_5"]+'">'+
+   '<div class="grow"><span class="req-from">['+r.sponsor+'] meminta</span>'+
+   '<div class="req-what">'+r.n+'× '+CROPS[r.crop].name+'</div>'+
+   '<span class="muted">Hadiah <b class="gold">'+r.reward+' koin</b> + 1 ♥ · di tasmu <b>'+punya+'</b></span></div></div>'+
+   '<div class="row"><button id="reqGive" class="pri grow-btn" '+(punya>=r.n?"":"disabled")+'>Serahkan '+r.n+'× '+CROPS[r.crop].name+'</button>'+
+   '<button id="reqSkip">Request lain</button></div>'+
+   '<h4 class="sec-title">Hati sponsor <span>total '+totalHearts()+' ♥</span></h4>'+hearts;
   $("reqGive").onclick=()=>{ S.bag[r.crop]-=r.n; S.coins+=r.reward;
     S.hearts[r.sponsor]=(S.hearts[r.sponsor]||0)+1; gainXP(20);
     toast("♥ ["+r.sponsor+"] senang! +"+r.reward+" koin, hati naik jadi "+S.hearts[r.sponsor]+".");
     beep(880); newRequest(); save(); render(); panelRequest(); };
   $("reqSkip").onclick=()=>{ newRequest(); save(); panelRequest(); };
+  openSheet();
 }
+
 function panelActivity(){
   const today=absDay();
-  $("panels").innerHTML='<div class="card"><h3>Aktivitas ladang</h3>'+
-   '<p class="muted">Skill: '+Object.keys(S.skills).map(k=>k+" Lv."+skillLv(k)).join(" · ")+"</p>"+
-   "<h3>Hewan</h3><p>🐔 Ayam · 🐑 Domba · 🐄 Sapi — beri makan gandum (punya benih gandum ×"+S.seeds.gandum+"), besoknya hasil siap diambil.</p>"+
-   '<div class="row"><button id="feedBtn" '+(S.fedDay===today?"disabled":"")+">Beri makan (1 benih gandum)</button>"+
-   '<button id="collectBtn" '+(S.eggDay===today?"disabled":"")+">Ambil hasil hewan</button></div>"+
-   '<p class="muted">Persediaan: telur ×'+S.eggs+" · susu ×"+S.milk+" · wol ×"+S.wool+" (jual 60/90/140 koin lewat kotak kirim, atau makan telur/susu +25 stamina).</p>"+
-   "<h3>Memancing di kolam</h3><p>Lempar kail: 10 menit, 4 stamina. Peluang ikan naik dengan skill Memancing.</p>"+
-   '<div class="row"><button id="fishBtn">🎣 Pancing</button><span class="muted">Ikan di tas ×'+S.fish+" (jual 110, makan +30 stamina)</span></div>"+
-   "<h3>Dapur &amp; kompos</h3><p>Masak 1 hasil panen apa pun jadi makanan (+45 stamina saat dimakan, atau jual 160). Kompos: 2 hasil jadi 1 pupuk (tanaman pilihan tumbuh +1 hari).</p>"+
-   '<div class="row"><button id="cookBtn">🍳 Masak 1 hasil</button><button id="compostBtn">♻ Buat pupuk (2 hasil)</button>'+
-   '<button id="fertBtn">Tabur pupuk (×'+S.fertilizer+")</button></div>"+
-   '<p class="muted">Makanan siap ×'+S.meals+"</p>"+
-   "<h3>Makan (pulihkan stamina)</h3>"+
-   '<div class="row"><button data-eat="meal">Makanan masak +45</button><button data-eat="fish">Ikan +30</button>'+
-   '<button data-eat="egg">Telur +25</button><button data-eat="crop">Hasil panen +20</button></div>'+
-   '<div class="row"><button id="shipExtra">Kirim telur/susu/wol/ikan/makanan ke kotak</button></div></div>';
+  const bagN=Object.values(S.bag).reduce((a,b)=>a+b,0);
+  $("panels").innerHTML=sheetHead("AKTIVITAS LADANG","Hewan · Pancing · Dapur","Aktivitas sampingan di luar petak. Semua memakan waktu dan sebagian stamina.")+
+   '<div class="act-grid">'+
+   '<section class="act-card"><h4><span class="act-ico">🐔</span>Hewan</h4>'+
+   '<p>Ayam, domba, sapi. Beri makan benih gandum (punya ×'+S.seeds.gandum+'), besoknya hasil siap diambil.</p>'+
+   '<div class="stock"><span>Telur <b>×'+S.eggs+'</b></span><span>Susu <b>×'+S.milk+'</b></span><span>Wol <b>×'+S.wool+'</b></span></div>'+
+   '<p class="muted">Jual 60 / 90 / 140 koin lewat kotak kirim, atau makan telur &amp; susu +25 stamina.</p>'+
+   '<div class="row"><button id="feedBtn" class="pri" '+((S.fedDay===today||S.seeds.gandum<=0)?'disabled title="'+(S.fedDay===today?"Sudah diberi makan hari ini":"Tidak ada benih gandum")+'"':"")+'>Beri makan · 1 gandum</button>'+
+   '<button id="collectBtn" '+(S.eggDay===today?"disabled":"")+'>Ambil hasil</button></div></section>'+
+   '<section class="act-card"><h4><span class="act-ico">🎣</span>Memancing</h4>'+
+   '<p>Lempar kail di kolam: 10 menit, 4 stamina. Peluang ikan naik dengan skill Memancing Lv.'+skillLv("Memancing")+'.</p>'+
+   '<div class="stock"><span>Ikan di tas <b>×'+S.fish+'</b></span></div>'+
+   '<p class="muted">Jual 110 koin, atau makan +30 stamina.</p>'+
+   '<div class="row"><button id="fishBtn" class="pri">Lempar kail</button></div></section>'+
+   '<section class="act-card"><h4><span class="act-ico">🍳</span>Dapur &amp; kompos</h4>'+
+   '<p>Masak 1 hasil panen jadi makanan (+45 stamina, jual 160). Kompos 2 hasil jadi pupuk: tanaman termuda tumbuh +1 hari.</p>'+
+   '<div class="stock"><span>Makanan <b>×'+S.meals+'</b></span><span>Pupuk <b>×'+S.fertilizer+'</b></span></div>'+
+   '<div class="row"><button id="cookBtn" class="pri" '+(bagN<1?'disabled title="Tidak ada hasil panen"':"")+'>Masak 1 hasil</button><button id="compostBtn" '+(bagN<2?'disabled title="Butuh 2 hasil panen"':"")+'>Buat pupuk · 2 hasil</button>'+
+   '<button id="fertBtn" '+(S.fertilizer<=0?'disabled title="Tidak ada pupuk"':"")+'>Tabur pupuk</button></div></section>'+
+   '<section class="act-card"><h4><span class="act-ico">🍽</span>Makan</h4>'+
+   '<p>Pulihkan stamina tanpa tidur. Keputusan jual-vs-makan ada di tanganmu, Incarnation.</p>'+
+   '<div class="eat-grid"><button data-eat="meal" '+(S.meals<=0?"disabled":"")+'>Masakan ×'+S.meals+'<small>+45 stamina</small></button><button data-eat="fish" '+(S.fish<=0?"disabled":"")+'>Ikan ×'+S.fish+'<small>+30 stamina</small></button>'+
+   '<button data-eat="egg" '+(S.eggs<=0?"disabled":"")+'>Telur ×'+S.eggs+'<small>+25 stamina</small></button><button data-eat="crop" '+(bagN<=0?"disabled":"")+'>Hasil panen ×'+bagN+'<small>+20 stamina</small></button></div></section>'+
+   '</div>'+
+   '<button id="shipExtra" class="pri wide" '+((S.eggs+S.milk+S.wool+S.fish+S.meals)<=0?'disabled title="Tidak ada produk untuk dikirim"':"")+'>Kirim telur, susu, wol, ikan &amp; makanan ke kotak kirim</button>';
   $("feedBtn").onclick=()=>{ if(S.seeds.gandum<=0){log("Tidak ada benih gandum untuk pakan.");return;}
     S.seeds.gandum--; S.fedDay=today; skillXP("Merawat hewan",4); advance(10);
     log("Hewan diberi makan. Besok telur, susu, dan wol siap diambil."); save(); render(); panelActivity(); };
@@ -491,53 +775,109 @@ function panelActivity(){
     log("Produk senilai "+total+" koin masuk kotak pengiriman.");
     if(S.minutes>=1020) collectShip("Pengiriman sore diterima");
     save(); render(); panelActivity(); };
+  openSheet();
 }
 
 /* ---------- HUD & panel ---------- */
+
+const TOOL_ICON={
+ cangkul:'<svg viewBox="0 0 24 24"><path d="M14 3l7 7-2.5 2.5-7-7z"/><path d="M11.5 8.5L4 16l-1.5 5L7.5 19.5 15 12z"/></svg>',
+ tanam:'<svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13C12 9 9 6.5 4.5 6.5c0 4.5 2.5 7 7.5 6.5z"/><path d="M12 11c0-4 2.5-6.5 7-6.5 0 4.5-2.5 6.5-7 6.5z"/></svg>',
+ siram:'<svg viewBox="0 0 24 24"><path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.2 12 3z"/></svg>',
+ panen:'<svg viewBox="0 0 24 24"><path d="M4 10h16l-1.8 9.2a2 2 0 0 1-2 1.6H7.8a2 2 0 0 1-2-1.6z"/><path d="M8.5 10L12 4l3.5 6"/></svg>'};
+const WX_ICON={
+ cerah:'<svg viewBox="0 0 24 24" class="wx sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg>',
+ hujan:'<svg viewBox="0 0 24 24" class="wx rain"><path d="M7 15a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 18.4 8 3.8 3.8 0 0 1 17.5 15z"/><path d="M8.5 18l-1 2.6M13 18l-1 2.6M17.5 18l-1 2.6"/></svg>'};
+function ctxHintText(){
+  const f=frontTile(); if(!f) return "";
+  if(f.x===10&&f.y===5) return "Kotak kirim — Spasi: masukkan semua hasil panen";
+  const p=plotAt(f.x,f.y);
+  if(!p) return "Berdiri di samping petak ladang untuk beraksi";
+  const c=p.crop?CROPS[p.crop]:null;
+  if(S.tool==="cangkul") return p.state==="grass"?"Spasi: cangkul petak ini":"Petak sudah diolah — ganti alat Tanam (2)";
+  if(S.tool==="tanam") return (p.state==="tilled"&&!p.crop)?("Spasi: tanam "+CROPS[S.seedSel].name+" (benih ×"+S.seeds[S.seedSel]+")"):"Tanam hanya di petak tercangkul yang kosong";
+  if(S.tool==="siram") return !p.crop?"Tidak ada tanaman di petak ini":p.watered?c.name+" sudah disiram hari ini":"Spasi: siram "+c.name+" ("+p.growth+"/"+c.days+" hari)";
+  return !p.crop?"Tidak ada tanaman di petak ini":p.growth>=c.days?("Spasi: panen "+c.name+" — jual "+c.sell+" koin"):c.name+" belum matang ("+p.growth+"/"+c.days+" hari tersiram)";
+}
 function render(){
+  const maxSt=100+S.stats.Stamina*2, stPct=Math.max(0,Math.min(100,S.stamina/maxSt*100));
   $("hud").innerHTML =
-    '<span class="tag">[SKENARIO LADANG]</span> Musim '+SEASONS[S.season]+" · Hari "+S.day+"/30 · Tahun "+S.year+
-    " &nbsp;"+fmtTime()+' &nbsp;<span class="coin">● '+S.coins.toLocaleString("id-ID")+" koin</span> Lv."+S.level+
-    " · "+(S.weather==="hujan"?"🌧 hujan":"☀ cerah")+" · besok: "+(S.forecast==="hujan"?"🌧":"☀")+
-    '<br>Stamina <span class="bar"><i style="width:'+Math.min(100,S.stamina)+'%"></i></span> '+S.stamina+"/"+(100+S.stats.Stamina*2)+
-    " &nbsp;Kotak kirim: "+S.ship+" koin";
-  const q=QUESTS[S.quest];
+    '<div class="hud-brand"><span class="brand-mark">✦</span><span>SKENARIO LADANG</span></div>'+
+    '<div class="hud-chip date">'+WX_ICON[S.weather]+'<span><b>Musim '+SEASONS[S.season]+' · Hari '+S.day+'/30 · '+fmtTime()+'</b>'+
+      '<small>'+(S.weather==="hujan"?"hujan, tanah tersiram":"cerah")+' · besok '+(S.forecast==="hujan"?"hujan":"cerah")+' · kotak kirim 17.00</small></span></div>'+
+    '<div class="hud-stamina"><div class="st-label"><span>Stamina</span><b>'+S.stamina+'<small>/'+maxSt+'</small></b></div>'+
+      '<div class="bar'+(stPct<25?" low":"")+'"><i style="width:'+stPct+'%"></i></div></div>'+
+    '<div class="hud-chip coin"><span class="coin-dot"></span><span><b>'+S.coins.toLocaleString("id-ID")+' koin · Lv.'+S.level+'</b><small>kotak kirim '+S.ship.toLocaleString("id-ID")+' · Incarnation imi</small></span></div>';
+  const q=QUESTS[S.quest], sd=SIDES[S.side];
+  const sideHtml = S.sideDone
+    ? '<div class="side done"><span class="side-tag">SAMPINGAN ✓</span><p>Lulus hari ini. Skenario baru besok pagi.</p></div>'
+    : '<div class="side"><span class="side-tag">SKENARIO SAMPINGAN</span><p>'+sd.goal+'</p><div class="side-meta"><b>'+Math.min((S.counters[sd.key]||0)-S.sideBase,sd.target)+'/'+sd.target+'</b><span>hadiah '+sd.reward+' koin · berakhir malam ini</span></div></div>';
   if(q){
     const prog=Math.min(questProgress(),q.target), left=q.days-(absDay()-S.questStartDay);
-    $("quest").innerHTML="<b>Skenario Utama #"+(S.quest+1)+" — "+q.title+'</b><span class="meta">'+
-      prog+"/"+q.target+" · hadiah "+q.reward+" koin · sisa "+left+" hari · penalti "+q.penalty+"</span><br>"+q.goal+
-      '<div class="prog"><i style="width:'+(prog/q.target*100)+'%"></i></div>';
+    $("quest").innerHTML=
+      '<div class="quest-head"><span class="quest-tag">SKENARIO UTAMA #'+(S.quest+1)+'</span>'+
+      '<span class="quest-left'+(left<=1?" urgent":"")+'">sisa '+left+' hari</span></div>'+
+      '<h2>'+q.title+'</h2><p class="quest-goal">'+q.goal+'</p>'+
+      '<div class="quest-prog"><div class="prog"><i style="width:'+(prog/q.target*100)+'%"></i></div><b>'+prog.toLocaleString("id-ID")+'<small>/'+q.target.toLocaleString("id-ID")+'</small></b></div>'+
+      '<div class="quest-meta"><span>Hadiah <b>'+q.reward+' koin</b></span><span>Penalti <b>'+q.penalty+'</b></span></div>'+sideHtml;
   } else {
-    $("quest").innerHTML="<b>Semua 8 Skenario Utama lulus!</b> Constellation puas. Ladang bebas kini milikmu, Incarnation.";
+    $("quest").innerHTML='<div class="quest-head"><span class="quest-tag">SKENARIO SELESAI</span></div>'+
+      '<h2>Constellation Terkesan</h2><p class="quest-goal">Semua 8 Skenario Utama lulus. Ladang bebas kini milikmu, Incarnation.</p>'+sideHtml;
   }
-  const sd=SIDES[S.side];
-  $("side").textContent = S.sideDone? "[Skenario Sampingan] Lulus hari ini ✓"
-    : "[Skenario Sampingan] "+sd.goal+" — "+Math.min((S.counters[sd.key]||0)-S.sideBase,sd.target)+"/"+sd.target+" · hadiah "+sd.reward+" koin · kedaluwarsa malam ini";
-  $("tools").innerHTML = TOOLS.map(([k,n,d])=>
-    '<button data-tool="'+k+'" class="'+(S.tool===k?"sel":"")+'">'+n+"<small>"+d+"</small></button>").join("");
+  $("tools").innerHTML = TOOLS.map(([k,n,d],i)=>{
+    const lv=(k==="cangkul"||k==="siram")&&S.toolLv[k]>1?'<span class="tool-lv">Lv.'+S.toolLv[k]+'</span>':"";
+    const sub=k==="tanam"?CROPS[S.seedSel].name+" ×"+S.seeds[S.seedSel]:k==="panen"?"Ambil hasil matang":d.split("· ")[1];
+    return '<button data-tool="'+k+'" class="tool'+(S.tool===k?" sel":"")+'" title="'+d+' (tombol '+(i+1)+')">'+
+      '<span class="tool-key">'+(i+1)+'</span><span class="tool-ico">'+TOOL_ICON[k]+'</span>'+
+      '<span class="tool-name">'+n+lv+'</span><small>'+sub+'</small></button>';
+  }).join("");
   document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{S.tool=b.dataset.tool;render();});
-  $("act").textContent="Aksi · "+TOOLS.find(t=>t[0]===S.tool)[1];
+  const sb=$("seedbar");
+  sb.classList.toggle("open",S.tool==="tanam");
+  sb.innerHTML='<span class="seedbar-label">Benih:</span>'+Object.entries(CROPS).map(([k,c])=>
+    '<button data-seedsel="'+k+'" class="seedchip'+(S.seedSel===k?" sel":"")+(S.seeds[k]<=0?" empty":"")+'" title="'+c.name+' — panen '+c.days+' hari, jual '+c.sell+' koin">'+
+    '<img alt="" src="data:image/png;base64,'+SPRITES[k+"_5"]+'">'+c.name+'<b>×'+S.seeds[k]+'</b></button>').join("")+
+    '<button class="seedchip shop-link" id="seedShop">+ Beli benih</button>';
+  document.querySelectorAll("[data-seedsel]").forEach(b=>b.onclick=()=>{S.seedSel=b.dataset.seedsel;save();render();});
+  const ss=$("seedShop"); if(ss) ss.onclick=panelShop;
+  $("act").innerHTML='<span class="act-name">Aksi · '+TOOLS.find(t=>t[0]===S.tool)[1]+'</span><small>Spasi / E</small>';
+  $("ctxHint").textContent=ctxHintText();
   draw();
 }
+function openSheet(){ $("sheet").classList.add("open"); }
+function closeSheet(){ $("sheet").classList.remove("open"); }
+function sheetHead(tag,title,sub){
+  return '<div class="sheet-head"><div><span class="sheet-tag">'+tag+'</span><h3>'+title+'</h3>'+(sub?'<p>'+sub+'</p>':"")+'</div></div>';
+}
+
 function panelShop(){
-  const rows=Object.entries(CROPS).map(([k,c])=>{
+  const cards=Object.entries(CROPS).map(([k,c])=>{
     const cocok=c.seasons.includes(S.season);
-    return '<div class="shop"><img alt="'+c.name+'" src="data:image/png;base64,'+SPRITES[k+"_5"]+'">'+
-      '<div class="grow"><b>Benih '+c.name+"</b> · "+(cocok?"musim cocok":"cocok "+c.seasons.map(s=>SEASONS[s]).join(" & "))+
-      '<br><span class="muted">'+c.desc+" Panen "+c.days+" hari tersiram · jual "+c.sell+" koin · punya benih ×"+S.seeds[k]+" · hasil ×"+S.bag[k]+"</span></div>"+
-      '<button data-buy="'+k+':1">Beli 1 · '+c.seed+'</button><button data-buy="'+k+':5">Beli 5 · '+(c.seed*5)+"</button>"+
-      '<button data-seed="'+k+'" class="'+(S.seedSel===k?"sel":"")+'">Pilih benih</button></div>';
+    return '<article class="crop-card'+(S.seedSel===k?" sel":"")+'">'+
+      '<div class="crop-top"><span class="crop-img"><img alt="'+c.name+'" src="data:image/png;base64,'+SPRITES[k+"_5"]+'"></span>'+
+      '<div class="grow"><b>Benih '+c.name+'</b><span class="season-badge'+(cocok?" ok":"")+'">'+(cocok?"musim cocok":"cocok "+c.seasons.map(s=>SEASONS[s]).join(" & "))+'</span></div></div>'+
+      '<p>'+c.desc+'</p>'+
+      '<div class="crop-meta">Panen <b>'+c.days+' hari</b> · jual <b>'+c.sell+' koin</b> · benih <b>×'+S.seeds[k]+'</b> · hasil <b>×'+S.bag[k]+'</b></div>'+
+      '<div class="crop-actions"><button data-buy="'+k+':1" '+(S.coins<c.seed?'disabled title="Koin tidak cukup"':"")+'>Beli 1 · '+c.seed+'</button><button data-buy="'+k+':5" '+(S.coins<c.seed*5?'disabled title="Koin tidak cukup"':"")+'>Beli 5 · '+(c.seed*5)+'</button>'+
+      '<button data-seed="'+k+'" class="seed-pick'+(S.seedSel===k?" sel":"")+'">'+(S.seedSel===k?"✓ Terpilih":"Pilih benih")+'</button></div></article>';
   }).join("");
   const bagN=Object.values(S.bag).reduce((a,b)=>a+b,0);
-  $("panels").innerHTML='<div class="card"><h3>Toko benih Dokkaebi</h3>'+
-    '<p class="muted">Saldo '+S.coins+" koin · Musim "+SEASONS[S.season]+" — tanam yang musimnya cocok agar bertumbuh. Benih terpilih: <b>"+CROPS[S.seedSel].name+"</b></p>"+rows+
-    "<h3 style='margin-top:1rem'>Upgrade alat (area sebaris)</h3>"+'<p class="muted">Cangkul Lv.'+S.toolLv.cangkul+" · Siram Lv."+S.toolLv.siram+" — Lv.2 mengolah 3 petak, Lv.3 mengolah 5 petak sekali aksi.</p>"+'<div class="row"><button data-up="cangkul">Upgrade Cangkul · '+(S.toolLv.cangkul>=3?"MAX":S.toolLv.cangkul*400)+" koin</button>"+'<button data-up="siram">Upgrade Siram · '+(S.toolLv.siram>=3?"MAX":S.toolLv.siram*400)+" koin</button></div>"+(totalHearts()>=3? '<p class="muted">✦ Stok langka sponsor terbuka (3 ♥): benih labu diskon 50% hari ini.</p>':'<p class="muted">Kumpulkan 3 ♥ sponsor untuk membuka stok langka.</p>')+"<h3 style='margin-top:1rem'>Tas &amp; kotak pengiriman</h3>"+
-    '<p class="muted">Hasil panen di tas: '+bagN+" · Di kotak kirim: "+S.ship+" koin (dikumpulkan otomatis pukul 17.00 atau saat tidur).</p>"+
-    '<button id="shipBtn">Masukkan Semua Hasil ke Kotak Kirim</button>'+
-    "<h3 style='margin-top:1rem'>Statistik skenario</h3>"+
-    '<p class="muted">Petak dicangkul '+S.counters.hoed+" · benih ditanam "+S.counters.planted+" · siraman "+S.counters.watered+
-    " · panen "+S.counters.harvested+" · total penjualan "+S.counters.sales+" koin · donasi Constellation "+S.donations+" koin.</p>"+
-    '<button id="resetBtn">Reset Game…</button></div>';
+  const upCard=(t,name)=>'<div class="up-card"><div class="grow"><b>'+name+' Lv.'+S.toolLv[t]+'</b>'+
+    '<span class="muted">'+(S.toolLv[t]>=3?"Level maksimum — 5 petak sekali aksi":"Lv."+(S.toolLv[t]+1)+" mengolah "+((S.toolLv[t]+1)*2-1)+" petak sebaris")+'</span></div>'+
+    '<button data-up="'+t+'" '+((S.toolLv[t]>=3||S.coins<S.toolLv[t]*400)?'disabled title="'+(S.toolLv[t]>=3?"Level maksimum":"Koin tidak cukup")+'"':"")+'>'+(S.toolLv[t]>=3?"MAX":"Upgrade · "+(S.toolLv[t]*400)+" koin")+'</button></div>';
+  $("panels").innerHTML=sheetHead("TOKO DOKKAEBI","Toko Benih & Tas","Saldo <b class='gold'>"+S.coins.toLocaleString("id-ID")+" koin</b> · Musim "+SEASONS[S.season]+" · benih terpilih <b>"+CROPS[S.seedSel].name+"</b>. Tanam yang musimnya cocok agar bertumbuh.")+
+    '<div class="crop-grid">'+cards+'</div>'+
+    '<h4 class="sec-title">Upgrade alat <span>area sebaris 1 / 3 / 5 petak</span></h4>'+
+    upCard("cangkul","Cangkul")+upCard("siram","Penyiram")+
+    '<p class="note">'+(totalHearts()>=3?"✦ Stok langka sponsor terbuka (3 ♥): benih labu diskon 50% hari ini.":"Kumpulkan 3 ♥ sponsor untuk membuka stok langka.")+'</p>'+
+    '<h4 class="sec-title">Tas &amp; kotak pengiriman</h4>'+
+    '<div class="ship-box"><div class="grow"><b>'+bagN+' hasil di tas</b><span class="muted">Di kotak kirim: '+S.ship+' koin · dikumpulkan otomatis 17.00 atau saat tidur</span></div>'+
+    '<button id="shipBtn" class="pri">Kirim semua hasil</button></div>'+
+    '<h4 class="sec-title">Statistik skenario</h4>'+
+    '<div class="stat-grid"><span>Dicangkul<b>'+S.counters.hoed+'</b></span><span>Ditanam<b>'+S.counters.planted+'</b></span>'+
+    '<span>Siraman<b>'+S.counters.watered+'</b></span><span>Panen<b>'+S.counters.harvested+'</b></span>'+
+    '<span>Penjualan<b>'+S.counters.sales.toLocaleString("id-ID")+' koin</b></span><span>Donasi<b>'+S.donations.toLocaleString("id-ID")+' koin</b></span></div>'+
+    '<div class="danger-row"><span>Save tersimpan otomatis di browser ini.</span><button id="resetBtn" class="danger">Reset game…</button></div>';
   document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{
     const [k,n]=b.dataset.buy.split(":"), cost=CROPS[k].seed*(+n);
     if(S.coins<cost){ log("Koin tidak cukup."); return; }
@@ -545,13 +885,13 @@ function panelShop(){
     log("Beli "+n+" benih "+CROPS[k].name+" ("+cost+" koin). Benih terpilih: "+CROPS[k].name+".");
     save(); render(); panelShop();
   });
-  document.querySelectorAll("[data-seed]").forEach(b=>b.onclick=()=>{S.seedSel=b.dataset.seed;save();panelShop();});
+  document.querySelectorAll("[data-seed]").forEach(b=>b.onclick=()=>{S.seedSel=b.dataset.seed;save();render();panelShop();});
   document.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{
     const t=b.dataset.up; if(S.toolLv[t]>=3){log("Alat sudah Lv.3 (maks).");return;}
     const cost=S.toolLv[t]*400;
     if(S.coins<cost){log("Koin tidak cukup untuk upgrade ("+cost+").");return;}
     S.coins-=cost; S.toolLv[t]++; beep(880);
-    log(t==="cangkul"?"Cangkul":"Siram"+" naik ke Lv."+S.toolLv[t]+" — area sebaris "+(S.toolLv[t]*2-1)+" petak.");
+    log((t==="cangkul"?"Cangkul":"Siram")+" naik ke Lv."+S.toolLv[t]+" — area sebaris "+(S.toolLv[t]*2-1)+" petak.");
     save(); render(); panelShop(); });
   $("shipBtn").onclick=()=>{ shipAll(); panelShop(); };
   $("resetBtn").onclick=()=>{
@@ -559,20 +899,28 @@ function panelShop(){
       localStorage.removeItem(SAVE_KEY); S=freshState(); save(); render(); panelShop();
       log("Game direset. Saluran skenario dibuka ulang.");
     }};
+  openSheet();
 }
+
 function panelAttr(){
-  const rows=Object.entries(S.stats).map(([k,v])=>"<tr><td>"+k+"</td><td><b>"+v+"</b></td></tr>").join("");
-  const sponsors=SPONSORS.map((n,i)=>"<li>"+(i<=S.quest?"✦ ":"🔒 ")+n+(i===0?" (utama)":"")+"</li>").join("");
-  $("panels").innerHTML='<div class="card"><h3>[JENDELA ATRIBUT] Incarnation imi — Lv.'+S.level+"</h3>"+
-    '<p class="muted">XP '+S.xp+"/"+(S.level*100)+" · Talent: Tangan Hijau · Koin "+S.coins+"</p>"+
-    "<table>"+rows+"</table>"+
-    "<h3 style='margin-top:1rem'>Constellation yang menonton</h3><ul>"+sponsors+"</ul>"+
-    '<p class="muted">Sponsor terbuka seiring Skenario Utama lulus. Donasi muncul saat panen dan quest lulus.</p></div>';
+  const rows=Object.entries(S.stats).map(([k,v])=>
+    '<div class="attr-row"><span>'+k+'</span><span class="attr-bar"><i style="width:'+Math.min(100,v*6)+'%"></i></span><b>'+v+'</b></div>').join("");
+  const sponsors=SPONSORS.map((n,i)=>'<div class="sponsor-row'+(i<=S.quest?"":" locked")+'"><span>'+(i<=S.quest?"✦":"🔒")+'</span><span class="grow">'+n+(i===0?" <small>(utama)</small>":"")+'</span><b>'+(S.hearts[n]||0)+' ♥</b></div>').join("");
+  const skills=Object.keys(S.skills).map(k=>'<span class="skill-chip">'+k+' <b>Lv.'+skillLv(k)+'</b></span>').join("");
+  $("panels").innerHTML=sheetHead("JENDELA ATRIBUT","Incarnation imi · Lv."+S.level,"Talent: Tangan Hijau · koin "+S.coins.toLocaleString("id-ID"))+
+    '<div class="xp-row"><span>XP</span><div class="prog grow"><i style="width:'+(S.xp/(S.level*100)*100)+'%"></i></div><b>'+S.xp+'/'+(S.level*100)+'</b></div>'+
+    rows+
+    '<h4 class="sec-title">Skill aktivitas</h4><div class="skill-row">'+skills+'</div>'+
+    '<h4 class="sec-title">Constellation yang menonton</h4>'+sponsors+
+    '<p class="note">Sponsor terbuka seiring Skenario Utama lulus. Donasi muncul saat panen dan quest lulus; hati menaikkan donasi.</p>';
+  openSheet();
 }
+
 function panelDesign(){
-  $("panels").innerHTML='<div class="card"><h3>Desain, REA &amp; Aset</h3>'+
+  $("panels").innerHTML=sheetHead("DI BALIK LAYAR","Desain, REA & Aset","")+
     "<p>Farming sim ala Omniscient Reader: Skenario Utama dari Dokkaebi ipayy, Constellation Dosen dan sponsor menonton serta berdonasi, atribut Incarnation bertumbuh. Mekanik ladang meniru pola genre hasil REA Friends of Mineral Town: rem ganda jam + stamina, kalender 4 musim × 30 hari, kotak pengiriman dikumpulkan 17.00, tidur memproses pertumbuhan. Tidak ada aset/teks/kode ROM yang disalin.</p>"+
-    '<p class="muted">Sprite: Sunnyside World (kredit sesuai lisensi paket) untuk tanaman/tanah/pohon/hewan; Ninja Adventure (CC0) untuk karakter. GDD lengkap: GAME-DESIGN.md di workspace imi. v0.3 hasil REA referensi (2D-Farming-Game, pydew_valley, Sprout Valley, Littlewood — pola mekanik saja, tanpa aset/teks/kode): cuaca per musim + ramalan, request sponsor berhati, upgrade alat area, hewan produktif, memancing, dapur &amp; kompos, makan hasil, skill per aktivitas.</p></div>';
+    '<p class="muted">Sprite: Sunnyside World (kredit sesuai lisensi paket) untuk tanaman/tanah/pohon/hewan; Ninja Adventure (CC0) untuk karakter. GDD lengkap: GAME-DESIGN.md di workspace imi. v0.3 hasil REA referensi (2D-Farming-Game, pydew_valley, Sprout Valley, Littlewood — pola mekanik saja, tanpa aset/teks/kode): cuaca per musim + ramalan, request sponsor berhati, upgrade alat area, hewan produktif, memancing, dapur &amp; kompos, makan hasil, skill per aktivitas. v0.4: UI/UX in-game dibuat ulang, mekanik dan save tidak berubah.</p>';
+  openSheet();
 }
 
 /* ---------- input ---------- */
@@ -584,7 +932,7 @@ $("actBtn").onclick=panelActivity;
 $("reqBtn").onclick=panelRequest;
 $("attrBtn").onclick=panelAttr;
 $("designBtn").onclick=panelDesign;
-$("quitBtn").onclick=()=>{ save(); $("game").style.display="none"; $("menu").style.display="block"; refreshMenu(); };
+$("quitBtn").onclick=()=>{ save(); closeSheet(); $("game").style.display="none"; $("menu").style.display="block"; refreshMenu(); };
 $("introBtn").onclick=()=>{ $("intro").style.display="none"; S.introSeen=true; save(); };
 cv.addEventListener("click",e=>{
   const r=cv.getBoundingClientRect();
@@ -597,10 +945,14 @@ cv.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{
   if($("game").style.display==="none") return;
   const k=e.key.toLowerCase();
+  if($("sheet").classList.contains("open")&&k!=="escape") return;
   const dirs={w:"up",arrowup:"up",s:"down",arrowdown:"down",a:"left",arrowleft:"left",d:"right",arrowright:"right"};
   if(dirs[k]){ e.preventDefault(); move(dirs[k]); }
   else if(k===" "||k==="e"){ e.preventDefault(); act(); }
   else if(["1","2","3","4"].includes(k)){ S.tool=TOOLS[+k-1][0]; render(); }
+  else if(k==="escape"){ closeSheet(); }
+  else if(k==="t"){ panelShop(); } else if(k==="r"){ panelRequest(); }
+  else if(k==="f"){ panelActivity(); } else if(k==="c"){ panelAttr(); } else if(k==="i"){ panelDesign(); }
 });
 
 /* ---------- menu ---------- */
@@ -612,8 +964,8 @@ function refreshMenu(){
 }
 function startGame(fresh){
   if(fresh){ S=freshState(); }
-  $("menu").style.display="none"; $("game").style.display="block";
-  $("panels").innerHTML="";
+  $("menu").style.display="none"; $("game").style.display="grid";
+  $("panels").innerHTML=""; closeSheet();
   render();
   if(!S.introSeen) $("intro").style.display="flex";
   log("Selamat datang di ladang, Incarnation imi. Skenario Utama menunggumu.");
@@ -652,6 +1004,10 @@ document.addEventListener("keydown",e=>{
 });
 refreshMenu();
 setInterval(()=>{ if($("game").style.display!=="none") draw(); },600);
+
+$("sheetClose").onclick=closeSheet;
+$("sheet").addEventListener("click",e=>{ if(e.target.id==="sheet") closeSheet(); });
+
 </script>
 </body>
 </html>
