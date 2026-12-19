@@ -1023,7 +1023,7 @@ img,canvas{image-rendering:pixelated}
 .crop-card{background-image:none}
 
 
-/* --- Settings toggle switch modular (v2.6 · tiles sementara Cozyland edition"true"]{background:#0e3a4d;border-color:#22b4dc}
+/* --- Settings toggle switch modular (v2.7 · map luas kamera + optimalisasi"true"]{background:#0e3a4d;border-color:#22b4dc}
 .switch[aria-checked="true"] .knob{left:28px;background:linear-gradient(180deg,#ffd76a,#e09a1f);color:#4a2c05}
 .switch:focus-visible{outline:3px solid #7ce7ff;outline-offset:2px}
 .opt-state{min-width:34px;font-weight:bold;color:#ffd76a}
@@ -1199,14 +1199,14 @@ const SIDES = [
 ];
 const SPONSORS = ["Constellation Dosen","Constellation Panen Raya","Constellation Hujan Berkah","Constellation Pasar Subuh","Constellation Bintang Ladang"];
 const SAVE_KEY = "skenario-ladang-save-v1";
-const COLS=16, ROWS=12, TILE=48;
-const PLOT_X=1, PLOT_Y=6, PLOT_W=8, PLOT_H=4; // 32 petak
+const COLS=32, ROWS=24, TILE=48; // v2.7 map diperluas 2x2 layar, kamera mengikuti petani
+const PLOT_X=5, PLOT_Y=12, PLOT_W=12, PLOT_H=6; // 72 petak terstruktur
 
 function freshState(){
   return {coins:500,season:0,day:1,year:1,minutes:360,stamina:100,level:1,xp:0,
     stats:{Kekuatan:5,Stamina:5,Ketangkasan:5,"Kecerdasan pertanian":5,Karisma:5},
     seeds:{wortel:6,gandum:0,kubis:0,labu:0},bag:{wortel:0,gandum:0,kubis:0,labu:0},
-    ship:0,tool:"cangkul",seedSel:"wortel",px:8,py:5,dir:"down",
+    ship:0,tool:"cangkul",seedSel:"wortel",px:16,py:11,dir:"down",mapV:2,
     plots:Array.from({length:PLOT_W*PLOT_H},()=>({state:"grass",crop:null,growth:0,watered:false})),
     quest:0,questStartDay:1,side:0,sideBase:0,sideDone:false,
     counters:{hoed:0,planted:0,watered:0,harvested:0,sales:0},
@@ -1224,7 +1224,9 @@ function sanitizeState(raw){
   S2.day=num(raw.day,1,1,30); S2.year=num(raw.year,1,1,999);
   S2.minutes=num(raw.minutes,360,0,1439); S2.level=num(raw.level,1,1,999);
   S2.xp=num(raw.xp,0,0,999999); S2.ship=num(raw.ship,0,0,99999999);
-  S2.px=num(raw.px,8,0,COLS-1); S2.py=num(raw.py,5,0,ROWS-1);
+  const _oldMap=raw.mapV!==2; S2.mapV=2;
+  S2.px=num(raw.px,16,0,COLS-1)+(_oldMap?8:0); S2.py=num(raw.py,11,0,ROWS-1)+(_oldMap?6:0);
+  S2.px=Math.max(0,Math.min(COLS-1,S2.px)); S2.py=Math.max(0,Math.min(ROWS-1,S2.py));
   S2.dir=pick(raw.dir,["up","down","left","right"],"down");
   S2.tool=pick(raw.tool,TOOLS.map(t=>t[0]),"cangkul");
   S2.seedSel=pick(raw.seedSel,Object.keys(CROPS),"wortel");
@@ -1251,7 +1253,9 @@ function sanitizeState(raw){
     for(const n of SPONSORS) if(raw.hearts[n]!=null) S2.hearts[n]=num(raw.hearts[n],0,0,9999);
   S2.stamina=num(raw.stamina,f.stamina,0,100+S2.stats.Stamina*2);
   S2.plots=Array.from({length:PLOT_W*PLOT_H},(_,i)=>{
-    const q=(Array.isArray(raw.plots)&&raw.plots[i]&&typeof raw.plots[i]==="object")?raw.plots[i]:{};
+    // migrasi save lama 8x4 (32) -> posisi yang sama di ladang baru 12x6 (offset kolom +4)
+    const _oi=_oldMap? ((Math.floor(i/PLOT_W)<4&&(i%PLOT_W)>=4)? Math.floor(i/PLOT_W)*8+((i%PLOT_W)-4) : -1) : i;
+    const q=(_oi>=0&&Array.isArray(raw.plots)&&raw.plots[_oi]&&typeof raw.plots[_oi]==="object")?raw.plots[_oi]:{};
     const crop=pick(q.crop,Object.keys(CROPS),null);
     return {state:crop? "tilled" : pick(q.state,["grass","tilled"],"grass"),crop,
       growth:crop? num(q.growth,0,0,CROPS[crop].days) : 0,watered:bool(q.watered,false)};
@@ -1335,13 +1339,32 @@ const WORLD_GLOW=new Image();
 const COZY_CAMP=new Image(); COZY_CAMP.src="data:image/webp;base64,UklGRlACAABXRUJQVlA4TEMCAAAvf8EPEFegEADQpgsURAoBx3D2ECakoJEUhy4DBRhAL1aQgZGvURTbBvV8VyIYBfSw0390EGL+AwBy9fqvxd1Kf4I2eXbcR+SyKJAjbXsbN1BCLaxSK/1U7DiEgl1qJl0gtRlels52m4nWgcbvG/iaBD3Db38IlUNE/x25bSNJ6tmOrFTVPEL9afZMo81nr1W8qQSSls/gJbDq6bQr4dT0A5i8ki4BOZ5K/EmhibAe8s/Soll87jb97Iwwy05gsKmfzNLiLpg1gcGmsLFJp7qE51omkEXV1QzsqsAqayfxxys7mAKsLNDKgsAsVfjBx7/xqhksIjSiagaMpO+NtRWYLQhrlWga3VciqLKIc5W8F1f7lgjqapOICHJFloZcBYGDLQmd65UryGqkNq7rFnJRDHbVsOsGaRN2tY+JqhoZ6w51fdGoi7Sg+1dvXeJuBlxtL64hlzH0RdLFNBJ3EyEu1/Tc3DjANTJm7Yuki0na3Wu464p5O7o9sx7sCvKuLvMOcW3H3mHukaHhrvYn78QCcz3Y5eVdO12y7t65Ge5i2M3sV4x5Kuva6pJ1E+ZuwttFYw5/+AZwHRlzBLpWnh7B7kNZ1zrk+sTeXRrz0gUeA66jM2nXopF2GcB1xczj0/Ojl5+YWefa9ebo5eXR54y7mjdnT15dfm6y7fLsXzv3KnDIs0u1gbkZf2qYfa2y7LoKcbJxql7n2aVaDswRV6tMu65+T+fapVwbq53Ktktdcd2yVhl3KaevnMqfK/vPf//LTQoA";
 const COZY_FOUNT=new Image(); COZY_FOUNT.src="data:image/webp;base64,UklGRrAEAABXRUJQVlA4TKMEAAAvH8MXEIegNrZNSagIdSpTA0ZIKPr72obSSLaaT66STigwy6QYHDJLmFEayaqDAk+d1EsBDOrnpOLMfwCA33drijRrpfrvKyGQavQvUxGkyG+RN+ijW+KJ6FgKULRtNWwdWaW6fhWR4f8/V0KyU1NbkddMIvoPyZEkSUrkib0sM1szQMMDlsejvv7n63++/meiJJd6NBxZS+X57PDF+PWrQP674RA1JU+FI4uKYajkR8KRlYvBvMSaHwhHVtUQakJQ1fxIOMK61qxreCIcmf+EFagB1vCH8+PgUA0AgmqIMf6oenIQ+XOQS8e1zY0+BAdAhFDXqkA8OagkenMQ3DnoZ/jmdo+OZCYGigbiyFHXypfDfpw3B+Hng5ibCV2PQ/ilSrZMxJMjunMQ4MrR7Kl8GnO7HIfIxqrKat7PRK7MAX99Adz1GZ/m3LKqMHM/qvlGHYC/vuDDnFtWtZAXm/ez0XyfDvjrC+Cuzxj7ueVkf8cpvNVsbVIeNgfgri/A4M9NWcNaSpqq13lQVk8OulkH/PUF/vYAQzW3rFoZAIK9zzIUh7kZQLMXR8ngOQB3fQEGbG7YC5w5yJ+DbtYBIozdXuFURxaxIbIQCQAah0j24SDAmaPkxh3DvVdZVVLienYDKQUYSOCUCiv7cADOHETRnYOu1DHYe5W1RFVtzPPhyjBpjpQ9OODOUW/18OYgulLHUO9V1hquEGogDYMqg0UrxIED7hwxenMQXaxjoPcqK7f5qbe79kvbsOaTHETOHDuISMGZg/YcHubmpC8X67ilvcqqmswvOCtjb7G4CmpSvdLPcMQaVw6QNwe96Riiud2mQ7nGMCL3EUm5hvU0R4zkyoESZw56wzHqc7skR1ZTzGKjSW2ZA/BWD8RqKp/iiM4cgLO+AO/2ecTndoEO3Qkzvy7GAWcOgLw5Pq65/V1GCFLDzG3Y1CYhdCD34wCcOfDJzi2sgM3GTW0mAqzhxhxw5gDIm+MjmBunlLgy2rzavKpCAAMxxxsgB+DMAXwCc2suc4DoyHUuza91mgv97zvohh1w5gDIm2Pc5hZW2AOTiLQRMQx7O9kZDlPD5wCcOYBxmxvaBFFpytza3FzopznIm4Nu2IHDezBOewUvjg4DJW3VdCAnOQBy5UCJK0ckbw66RAfgy4Eb3Stt9+B49CQH4M5B5MxBV+4Y570SNiE6MjgJ2LmfUVlOcMCXA/DXl+t3jPNecb/RbQI6UT7NAW8O+HL8jv76/E85hmivop+9Smnnn1OGptC/zFO6BgfcOaK/Pv9TjnHeK95/JMRqCvuPgnxHjnjxfR7mvdrUVqcxTfUUJtu0d7y4CdPB6hzrNekdW/tAmFT1SOqB2ofBbco7FuECaU+7S1HtCNk8TZz3DubOo512q3MY5unv2NqkflKbbeY7FrHhlnEEwjayzHtH88crR2OONfUdi/T+tkt5L6xs61UZ096xiE3/8bDz+NeJLBPfsUj3vP3q+mSZ+o5F3o8sk9+xiLwXkWVCO06QvJOieAIci8jRiCwT2nGiZNvLZhTz2XGuRPqRqpjQjtMpbVnEbHY8HvX1P1//8/U//4+RBQA=";
 const FIELD=[[170,345],[675,300],[690,435],[195,492]]; // TL,TR,BR,BL bedeng gabungan
-const SHIP_TILE={x:6,y:5};
+const SHIP_TILE={x:14,y:11};
 function bilinear(q,u,v){
   const top=[q[0][0]+(q[1][0]-q[0][0])*u, q[0][1]+(q[1][1]-q[0][1])*u];
   const bot=[q[3][0]+(q[2][0]-q[3][0])*u, q[3][1]+(q[2][1]-q[3][1])*u];
   return {x:top[0]+(bot[0]-top[0])*v, y:top[1]+(bot[1]-top[1])*v};
 }
-function fieldPoint(gx,gy){ return {x:120+gx*48, y:6+gy*48}; } // tilemap Cozyland sementara: grid ortogonal 48px
+function fieldPoint(gx,gy){ return {x:gx*48+24, y:gy*48+24}; } // koordinat dunia map 32x24
+/* Kamera halus mengikuti petani, dijepit ke batas dunia */
+const CAM={x:288,y:306,tx:288,ty:306};
+function camTarget(){ const vp=charVisualPos(), c=fieldPoint(vp.x,vp.y);
+  CAM.tx=Math.max(0,Math.min(COLS*48-960,c.x-480)); CAM.ty=Math.max(0,Math.min(ROWS*48-540,c.y-270)); }
+function camStep(){ camTarget(); CAM.x+=(CAM.tx-CAM.x)*0.12; CAM.y+=(CAM.ty-CAM.y)*0.12;
+  if(Math.abs(CAM.tx-CAM.x)<0.5)CAM.x=CAM.tx; if(Math.abs(CAM.ty-CAM.y)<0.5)CAM.y=CAM.ty; }
+/* Cache latar dunia utuh: scene Cozyland asli di tengah, perluasan memakai
+   potongan rumput dari aset yang sama (mirror tile), aset tidak diubah */
+let _worldCache=null;
+function worldCache(){ if(_worldCache) return _worldCache;
+  if(!WORLD_BG.complete||!WORLD_BG.naturalWidth) return null;
+  const c=document.createElement("canvas"); c.width=COLS*48; c.height=ROWS*48;
+  const g=c.getContext("2d"); g.imageSmoothingEnabled=false;
+  for(let ty=0;ty<ROWS*48;ty+=96)for(let tx=0;tx<COLS*48;tx+=96){
+    g.save(); g.translate(tx+((tx/96)%2?96:0),ty+((ty/96)%2?96:0));
+    g.scale((tx/96)%2?-1:1,(ty/96)%2?-1:1);
+    g.drawImage(WORLD_BG,400,0,96,96,0,0,96,96); g.restore(); }
+  g.drawImage(WORLD_BG,288,306,960,540);
+  _worldCache=c; return c; }
 function plotQuad(i){
   const x=PLOT_X+(i%PLOT_W), y=PLOT_Y+Math.floor(i/PLOT_W);
   const c=fieldPoint(x,y), h=21;
@@ -1349,11 +1372,15 @@ function plotQuad(i){
 }
 function poly(pts){ ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.closePath(); }
 function draw(){
-  const now=Date.now();
-  if(WORLD_BG.complete&&WORLD_BG.naturalWidth) ctx.drawImage(WORLD_BG,0,0,960,540);
-  else { ctx.fillStyle="#16283f"; ctx.fillRect(0,0,960,540); }
+  const now=Date.now(); camStep();
+  const wc=worldCache();
+  ctx.fillStyle="#16283f"; ctx.fillRect(0,0,960,540);
+  ctx.save(); ctx.translate(-Math.round(CAM.x),-Math.round(CAM.y));
+  if(wc) ctx.drawImage(wc,CAM.x,CAM.y,960,540,CAM.x,CAM.y,960,540); // hanya area terlihat kamera
   // 32 petak interaktif
   S.plots.forEach((p,i)=>{
+    const _gx=PLOT_X+(i%PLOT_W), _gy=PLOT_Y+Math.floor(i/PLOT_W);
+    if(_gx*48+48<CAM.x||_gx*48>CAM.x+960||_gy*48+48<CAM.y||_gy*48>CAM.y+540) return; // culling
     const q=plotQuad(i), row=Math.floor(i/PLOT_W);
     const cx=q.reduce((a,pt)=>a+pt.x,0)/4, cy=q.reduce((a,pt)=>a+pt.y,0)/4;
     poly(q);
@@ -1392,8 +1419,8 @@ function draw(){
     }
   });
   // animasi tiles sementara Cozyland: api unggun + air mancur
-  if(COZY_CAMP.complete&&COZY_CAMP.naturalWidth){ const cf=Math.floor(now/140)%6; ctx.drawImage(COZY_CAMP,cf*64,0,64,64,452,96,64,64); }
-  if(COZY_FOUNT.complete&&COZY_FOUNT.naturalWidth){ const ff=Math.floor(now/160)%10; ctx.drawImage(COZY_FOUNT,ff*80,0,80,96,716,252,80,96); }
+  if(COZY_CAMP.complete&&COZY_CAMP.naturalWidth){ const cf=Math.floor(now/140)%6; ctx.drawImage(COZY_CAMP,cf*64,0,64,64,452+288,96+306,64,64); }
+  if(COZY_FOUNT.complete&&COZY_FOUNT.naturalWidth){ const ff=Math.floor(now/160)%10; ctx.drawImage(COZY_FOUNT,ff*80,0,80,96,716+288,252+306,80,96); }
   // kotak kirim di jalan dekat rumah
   const sp=fieldPoint(SHIP_TILE.x,SHIP_TILE.y);
   ctx.fillStyle="rgba(0,0,0,.3)"; ctx.beginPath(); ctx.ellipse(sp.x,sp.y+14,24,6,0,0,7); ctx.fill();
@@ -1424,6 +1451,7 @@ function draw(){
       ctx.beginPath(); ctx.ellipse(fp.x,fp.y+10,24,9,0,0,7); ctx.stroke(); ctx.lineWidth=1;
     }
   }
+  ctx.restore();
   // kunang-kunang hanya malam (dunia Cozyland siang)
   if(S.minutes>=1080)
   for(let i=0;i<26;i++){
@@ -1463,9 +1491,9 @@ function drawMinimap(){
   m.fillStyle="#9ca3af"; m.beginPath(); m.arc(18,96,7,0,7); m.fill();
   // bedeng 32 petak
   S.plots.forEach((p,i)=>{
-    const x=30+(i%8)*9+(i%8>=4?7:0), y=104+Math.floor(i/8)*11;
+    const x=18+(PLOT_X+(i%PLOT_W))*4.4, y=18+(PLOT_Y+Math.floor(i/PLOT_W))*5.4;
     m.fillStyle=p.crop? (p.growth>=CROPS[p.crop].days? "#facc15":"#4ade80") : p.state==="tilled"? "#7c5226":"#a98a56";
-    m.fillRect(x,y,7,8);
+    m.fillRect(x,y,4,5);
   });
   // kolam kanan
   m.fillStyle="#2f7fc4"; m.beginPath(); m.ellipse(140,86,27,17,0,0,7); m.fill();
@@ -1475,7 +1503,7 @@ function drawMinimap(){
   for(const [x,y] of [[66,44],[156,40],[164,126],[14,140]]){ m.beginPath(); m.arc(x,y,11,0,7); m.fill(); }
   // titik pemain bergerak
   const vp=charVisualPos();
-  const px2=12+vp.x/15*152, py2=30+vp.y/11*132;
+  const px2=8+vp.x/(COLS-1)*160, py2=8+vp.y/(ROWS-1)*160;
   m.fillStyle="rgba(220,38,38,.35)"; m.beginPath(); m.arc(px2,py2,9+2*Math.sin(Date.now()/300),0,7); m.fill();
   m.fillStyle="#fff"; m.beginPath(); m.arc(px2,py2,5,0,7); m.fill();
   m.fillStyle="#dc2626"; m.beginPath(); m.arc(px2,py2,3.4,0,7); m.fill();
@@ -1491,9 +1519,9 @@ function plotAt(x,y){
 }
 function blocked(x,y){
   if(x<0||y<0||x>=COLS||y>=ROWS) return true;
-  if(x>=11&&y>=5&&y<=9) return true;           // kolam kanan
-  if(x>=1&&x<=6&&y<=3) return true;            // rumah kiri
-  if(x===0&&y>=4&&y<=5) return true;           // sumur
+  if(x>=19&&y>=11&&y<=15) return true;         // kolam kanan
+  if(x>=9&&x<=14&&y<=9) return true;           // rumah
+  if(x===8&&y>=10&&y<=11) return true;         // sumur
   if(x===SHIP_TILE.x&&y===SHIP_TILE.y) return true; // kotak kirim
   return false;
 }
@@ -1505,7 +1533,9 @@ function move(dir,run){
   S.dir = d[1]!==0&&d[0]===0 ? dir : d[0]!==0&&d[1]===0 ? dir : (Math.abs(d[1])>=Math.abs(d[0]) ? (d[1]>0?"down":"up") : (d[0]>0?"right":"left"));
   if(d[0]!==0&&d[1]!==0) S.dir = d[1]>0?"down":"up";
   charSetFace(dir);
-  const nx=S.px+d[0], ny=S.py+d[1];
+  let nx=S.px+d[0], ny=S.py+d[1];
+  if(blocked(nx,ny)&&d[0]&&d[1]){ // geser menyusuri rintangan, jangan tembus sudut
+    if(!blocked(S.px+d[0],S.py)){ ny=S.py; } else if(!blocked(S.px,S.py+d[1])){ nx=S.px; } }
   if(!blocked(nx,ny)){
     const from=charVisualPos();
     S.px=nx; S.py=ny; advance(2);
@@ -1882,7 +1912,7 @@ function panelAttr(){
 function panelDesign(){
   $("panels").innerHTML=sheetHead("DI BALIK LAYAR","Desain, REA & Aset","")+
     "<p>Farming sim ala Omniscient Reader: Skenario Utama dari Dokkaebi ipayy, Constellation Dosen dan sponsor menonton serta berdonasi, atribut Incarnation bertumbuh. Mekanik ladang meniru pola genre hasil REA Friends of Mineral Town: rem ganda jam + stamina, kalender 4 musim × 30 hari, kotak pengiriman dikumpulkan 17.00, tidur memproses pertumbuhan. Tidak ada aset/teks/kode ROM yang disalin.</p>"+
-    '<p class="muted">UI in-game v1.4: dunia ladang malam hasil tracing referensi imi (672x378, palet 128 warna, karakter/dokkaebi/HUD referensi ditambal keluar, glow lentera dipisah); HUD hologram/kayu/minimap/hotbar fungsional di atasnya. Sprite: Sunnyside World (kredit sesuai lisensi paket) untuk tanaman/tanah/pohon/hewan; sprite karakter petani lengkap kiriman imi (idle/walk/run/jump/interact/hit/punch/rotate). GDD lengkap: GAME-DESIGN.md di workspace imi. v0.3 hasil REA referensi (2D-Farming-Game, pydew_valley, Sprout Valley, Littlewood — pola mekanik saja, tanpa aset/teks/kode): cuaca per musim + ramalan, request sponsor berhati, upgrade alat area, hewan produktif, memancing, dapur &amp; kompos, makan hasil, skill per aktivitas. v0.4: UI/UX in-game dibuat ulang, mekanik dan save tidak berubah. v0.7: main menu di-rework dengan pixel art hasil tracing referensi imi (latar 24 frame loop mulus, logo beranimasi; palet dikuantisasi), teks menu tajam dan interaktif. v2.5 bugfix: perbaikan bug fungsional/visual dari audit v2.6 · tiles sementara Cozyland edition</p>';
+    '<p class="muted">UI in-game v1.4: dunia ladang malam hasil tracing referensi imi (672x378, palet 128 warna, karakter/dokkaebi/HUD referensi ditambal keluar, glow lentera dipisah); HUD hologram/kayu/minimap/hotbar fungsional di atasnya. Sprite: Sunnyside World (kredit sesuai lisensi paket) untuk tanaman/tanah/pohon/hewan; sprite karakter petani lengkap kiriman imi (idle/walk/run/jump/interact/hit/punch/rotate). GDD lengkap: GAME-DESIGN.md di workspace imi. v0.3 hasil REA referensi (2D-Farming-Game, pydew_valley, Sprout Valley, Littlewood — pola mekanik saja, tanpa aset/teks/kode): cuaca per musim + ramalan, request sponsor berhati, upgrade alat area, hewan produktif, memancing, dapur &amp; kompos, makan hasil, skill per aktivitas. v0.4: UI/UX in-game dibuat ulang, mekanik dan save tidak berubah. v0.7: main menu di-rework dengan pixel art hasil tracing referensi imi (latar 24 frame loop mulus, logo beranimasi; palet dikuantisasi), teks menu tajam dan interaktif. v2.5 bugfix: perbaikan bug fungsional/visual dari audit v2.7 · map luas kamera + optimalisasi</p>';
   openSheet("design");
 }
 
@@ -1899,13 +1929,9 @@ $("quitBtn").onclick=()=>{ save(); closeSheet(); $("game").style.display="none";
 $("introBtn").onclick=e=>{ $("intro").style.display="none"; S.introSeen=true; save(); e.currentTarget.blur(); };
 cv.addEventListener("click",e=>{
   const r=cv.getBoundingClientRect();
-  const mx=(e.clientX-r.left)/r.width*960, my=(e.clientY-r.top)/r.height*540;
-  let x=-1,y=-1,best=1e9;
-  for(let ty=0;ty<ROWS;ty++)for(let tx=0;tx<COLS;tx++){
-    const c=fieldPoint(tx,ty), d=Math.hypot(c.x-mx,c.y-my-6);
-    if(d<best){best=d;x=tx;y=ty;}
-  }
-  if(best>62) return;
+  const mx=(e.clientX-r.left)/r.width*960+CAM.x, my=(e.clientY-r.top)/r.height*540+CAM.y;
+  const x=Math.floor(mx/48), y=Math.floor(my/48);
+  if(x<0||y<0||x>=COLS||y>=ROWS) return;
   if(Math.abs(x-S.px)+Math.abs(y-S.py)===1){
     S.dir = x>S.px?"right":x<S.px?"left":y>S.py?"down":"up";
     charSetFace(S.dir);
@@ -2193,7 +2219,10 @@ document.addEventListener("keydown",e=>{
 });
 refreshMenu();
 applyAnimPref();
-function gameLoop(){ if(getComputedStyle($("game")).display!=="none"){ draw(); drawMinimap(); } requestAnimationFrame(gameLoop); }
+let _miniLast=0;
+function gameLoop(t){ if(getComputedStyle($("game")).display!=="none"){ draw();
+  if(t-_miniLast>100){ _miniLast=t; drawMinimap(); } } // minimap 10fps, cukup untuk titik pemain
+  requestAnimationFrame(gameLoop); }
 requestAnimationFrame(gameLoop);
 
 $("sheetClose").onclick=closeSheet;
