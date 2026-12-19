@@ -1046,6 +1046,51 @@ img,canvas{image-rendering:pixelated}
 .switch .knob{top:8px;left:4px;width:20px;height:20px;border:none;background:none;color:#5c3a17;
  font-size:13px;line-height:20px;transition:left .15s steps(3)}
 .switch[aria-checked="true"] .knob{left:32px;background:none;color:#083a4d}
+
+/* ===== v2.5 bugfix: layout/clipping saja, aset modular & toggle asli tetap ===== */
+#toast{z-index:70}
+#seedbar{visibility:hidden}
+#seedbar.open{visibility:visible}
+#ctxHint{bottom:212px}
+#game.seed-open #ctxHint{bottom:356px}
+.hud-chip.date:after{display:none}
+.hud-clock{flex:none;font-size:22px;white-space:nowrap}
+.hud-chip>span{min-width:0}
+#hud .hud-brand{gap:6px}
+#hud .hud-brand:after{width:24px;height:24px;background-size:24px 24px;flex:none}
+.gold:before{margin-right:8px;vertical-align:-6px}
+.mbtn:not([data-m="start"]){font-size:27px;letter-spacing:0}
+#menu .foot{max-width:330px}
+.hud-clock{display:flex;flex-direction:row;align-items:center;gap:4px}
+#gamenav button b{font-size:12px}
+body.sheet-open #toast{top:auto;bottom:18px}
+#minimap span{bottom:44px}
+.opt-row input[type=range]{height:32px;background:repeating-linear-gradient(90deg,#14532d 0 18px,#22c55e 18px 20px) center/100% 14px no-repeat}
+input[type=range]::-webkit-slider-thumb{margin-top:0}
+#intro .box{width:min(780px,94vw);max-width:min(780px,94vw)}
+#intro .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+#intro .steps span{min-width:0;overflow-wrap:break-word}
+#gamenav{top:338px}
+#gamenav button{font-size:11px;gap:3px;min-height:44px}
+#gamenav button .nav-key{font-size:11px;padding:1px 4px;flex:none}
+#gamenav button b{white-space:nowrap}
+#minimap span{bottom:34px;font-size:12px;text-shadow:0 1px 3px #000}
+.xp-row>span{flex:none;padding-right:10px}
+.crop-actions button{font-size:13px;letter-spacing:0}
+.pips i{background-repeat:no-repeat;background-position:center}
+.side-meta{flex-wrap:wrap;gap:2px 10px}
+.quest-prog b{flex:none}
+input[type=range]::-webkit-slider-thumb{margin-top:-9px}
+#sheetCard{scrollbar-width:thin}
+@media (max-height:760px){
+  .keys{display:none}
+  .design-link{bottom:14px}
+  #game.seed-open #logbox{visibility:hidden}
+  #menu .titlewrap{width:340px}
+  #mnav{bottom:7.5%;padding:12px 14px}
+  .mbtn:not([data-m="start"]){font-size:24px}
+  #gamenav{top:338px}
+}
 </style>
 </head>
 <body>
@@ -1065,7 +1110,7 @@ img,canvas{image-rendering:pixelated}
     <button class="mbtn" data-m="quit">Quit Game</button>
   </nav>
   <div id="mpanel"></div>
-  <div class="foot">v2.4 · UI modular 9-slice + template rasi + hologram<br>build statis GitHub Pages</div>
+  <div class="foot">v2.5 bugfix · UI modular<br>preview lokal — belum live</div>
   <div class="hint">↑↓ Pilih · Enter / <b>A</b> Pilih</div>
   <div id="closed">
     <div class="big">[SALURAN SKENARIO DITUTUP]</div>
@@ -1120,7 +1165,7 @@ img,canvas{image-rendering:pixelated}
         <button id="quitBtn"><b>Menu Utama</b></button>
       </nav>
       <button id="designBtn" class="design-link">i · Desain, REA &amp; aset di balik layar</button>
-      <p class="keys"><b>WASD</b> bergerak (<b>Shift</b> lari, dua tombol = diagonal) · <b>E</b> aksi · <b>Spasi</b> lompat · <b>J</b> pukul · <b>1–4</b> alat · <b>T/F/R/C</b> panel · <b>Esc</b> tutup. Klik petak sebelahmu untuk beraksi.</p>
+      <p class="keys"><b>WASD</b> bergerak (<b>Shift</b> lari, dua tombol = diagonal) · <b>E</b> aksi · <b>Spasi</b> lompat · <b>J</b> pukul · <b>1–4</b> alat · <b>T/F/R/C/i</b> panel · <b>Esc</b> tutup. Klik petak sebelahmu untuk beraksi.</p>
     </aside>
   </div>
   <div id="sheet" role="dialog" aria-modal="true">
@@ -1147,7 +1192,7 @@ const SEASONS = ["Semi","Panas","Gugur","Dingin"];
 const TOOLS = [["cangkul","Cangkul","1 · Olah tanah kosong"],["tanam","Tanam","2 · Tabur benih terpilih"],["siram","Siram","3 · Siram tanaman hari ini"],["panen","Panen","4 · Ambil hasil yang matang"]];
 const QUESTS = [
   {title:"Tanah Pertama",goal:"Cangkul 6 petak tanah di ladang.",key:"hoed",target:6,reward:100,days:3,penalty:50},
-  {title:"Benih Pertama",goal:"Tanam 6 benih di petak yang sudah dicangkul.",key:"planted",target:12,reward:120,days:4,penalty:60},
+  {title:"Benih Pertama",goal:"Tanam 12 benih di petak yang sudah dicangkul.",key:"planted",target:12,reward:120,days:4,penalty:60},
   {title:"Disiplin Air",goal:"Siram tanaman 18 kali.",key:"watered",target:18,reward:150,days:6,penalty:75},
   {title:"Panen Pertama",goal:"Panen 4 hasil tanaman.",key:"harvested",target:4,reward:200,days:12,penalty:100},
   {title:"Kotak Pengiriman",goal:"Raih total penjualan 300 koin dari kotak kirim.",key:"sales",target:300,reward:250,days:14,penalty:125},
@@ -1174,20 +1219,72 @@ function freshState(){
     plots:Array.from({length:PLOT_W*PLOT_H},()=>({state:"grass",crop:null,growth:0,watered:false})),
     quest:0,questStartDay:1,side:0,sideBase:0,sideDone:false,
     counters:{hoed:0,planted:0,watered:0,harvested:0,sales:0},
-    weather:"cerah",forecast:"cerah",introSeen:false,sound:true,anim:true,donations:0,
+    weather:"cerah",forecast:"cerah",introSeen:false,sound:true,anim:true,volume:80,started:false,donations:0,
     toolLv:{cangkul:1,siram:1},hearts:{},request:null,eggs:0,milk:0,wool:0,fish:0,meals:0,fertilizer:0,
     fedDay:-1,eggDay:-1,skills:{Bertani:0,Memancing:0,Memasak:0,"Merawat hewan":0},rainSeen:false};
 }
+function sanitizeState(raw){
+  const f=freshState(); if(!raw||typeof raw!=="object"||Array.isArray(raw)) return f;
+  const num=(v,d,lo,hi)=>{ v=Number(v); return Number.isFinite(v)? Math.max(lo,Math.min(hi,Math.round(v))) : d; };
+  const bool=(v,d)=>typeof v==="boolean"? v : d;
+  const pick=(v,list,d)=>list.includes(v)? v : d;
+  const S2=Object.assign({},f);
+  S2.coins=num(raw.coins,f.coins,0,99999999); S2.season=num(raw.season,0,0,3);
+  S2.day=num(raw.day,1,1,30); S2.year=num(raw.year,1,1,999);
+  S2.minutes=num(raw.minutes,360,0,1439); S2.level=num(raw.level,1,1,999);
+  S2.xp=num(raw.xp,0,0,999999); S2.ship=num(raw.ship,0,0,99999999);
+  S2.px=num(raw.px,8,0,COLS-1); S2.py=num(raw.py,5,0,ROWS-1);
+  S2.dir=pick(raw.dir,["up","down","left","right"],"down");
+  S2.tool=pick(raw.tool,TOOLS.map(t=>t[0]),"cangkul");
+  S2.seedSel=pick(raw.seedSel,Object.keys(CROPS),"wortel");
+  S2.quest=num(raw.quest,0,0,QUESTS.length); S2.questStartDay=num(raw.questStartDay,1,1,999999);
+  S2.side=num(raw.side,0,0,SIDES.length-1); S2.sideBase=num(raw.sideBase,0,0,99999999);
+  S2.sideDone=bool(raw.sideDone,false);
+  S2.weather=pick(raw.weather,["cerah","hujan"],"cerah");
+  S2.forecast=pick(raw.forecast,["cerah","hujan"],"cerah");
+  S2.introSeen=bool(raw.introSeen,false); S2.sound=bool(raw.sound,true);
+  S2.anim=bool(raw.anim,true); S2.volume=num(raw.volume,80,0,100);
+  S2.started=raw.started!==false; S2.donations=num(raw.donations,0,0,99999999);
+  S2.rainSeen=bool(raw.rainSeen,false);
+  for(const k of ["eggs","milk","wool","fish","meals","fertilizer"]) S2[k]=num(raw[k],0,0,999999);
+  S2.fedDay=num(raw.fedDay,-1,-1,999999); S2.eggDay=num(raw.eggDay,-1,-1,999999);
+  const nested=(key,keys,lo,hi)=>{ const src=(raw[key]&&typeof raw[key]==="object")?raw[key]:{};
+    for(const k of keys) S2[key][k]=num(src[k],f[key][k],lo,hi); };
+  nested("stats",Object.keys(f.stats),1,999);
+  nested("seeds",Object.keys(CROPS),0,999999);
+  nested("bag",Object.keys(CROPS),0,999999);
+  nested("counters",Object.keys(f.counters),0,99999999);
+  nested("toolLv",["cangkul","siram"],1,3);
+  nested("skills",Object.keys(f.skills),0,999999);
+  S2.hearts={}; if(raw.hearts&&typeof raw.hearts==="object")
+    for(const n of SPONSORS) if(raw.hearts[n]!=null) S2.hearts[n]=num(raw.hearts[n],0,0,9999);
+  S2.stamina=num(raw.stamina,f.stamina,0,100+S2.stats.Stamina*2);
+  S2.plots=Array.from({length:PLOT_W*PLOT_H},(_,i)=>{
+    const q=(Array.isArray(raw.plots)&&raw.plots[i]&&typeof raw.plots[i]==="object")?raw.plots[i]:{};
+    const crop=pick(q.crop,Object.keys(CROPS),null);
+    return {state:crop? "tilled" : pick(q.state,["grass","tilled"],"grass"),crop,
+      growth:crop? num(q.growth,0,0,CROPS[crop].days) : 0,watered:bool(q.watered,false)};
+  });
+  const r=raw.request;
+  S2.request=(r&&typeof r==="object"&&SPONSORS.includes(r.sponsor)&&CROPS[r.crop])
+    ? {sponsor:r.sponsor,crop:r.crop,n:num(r.n,2,1,99),reward:num(r.reward,120,0,999999)} : null;
+  return S2;
+}
 let S = freshState();
-try { const raw = localStorage.getItem(SAVE_KEY); if (raw) S = Object.assign(freshState(), JSON.parse(raw)); } catch(e){}
-let hasSave = !!localStorage.getItem(SAVE_KEY);
-function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); hasSave=true; }catch(e){} }
+try { const raw = localStorage.getItem(SAVE_KEY); if (raw) S = sanitizeState(JSON.parse(raw)); } catch(e){}
+function computeHasSave(){
+  try{ const raw=localStorage.getItem(SAVE_KEY); if(!raw) return false;
+    const parsed=JSON.parse(raw); return !!parsed&&typeof parsed==="object"&&parsed.started!==false;
+  }catch(e){ return false; }
+}
+let hasSave = computeHasSave();
+function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); hasSave=S.started!==false; }catch(e){} }
 
 const $ = id => document.getElementById(id);
 const cv = $("cv"), ctx = cv.getContext("2d");
 ctx.imageSmoothingEnabled = false;
 let audioCtx = null;
-function beep(f){ if(!S.sound) return; try{ audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+function beep(f){ if(!S.sound) return; try{ audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==="suspended") audioCtx.resume();
   const o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.frequency.value=f; o.type="triangle";
   g.gain.setValueAtTime(.08*((S.volume??80)/80),audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.18);
   o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+.2);}catch(e){} }
@@ -1200,19 +1297,19 @@ function absDay(){ return ((S.year-1)*4+S.season)*30+S.day; }
 
 function questProgress(){ const q=QUESTS[S.quest]; if(!q) return 0;
   return q.key==="coins" ? S.coins : (S.counters[q.key]||0); }
-function gainXP(n){ S.xp+=n; const need=S.level*100;
-  if(S.xp>=need){ S.xp-=need; S.level++;
+function gainXP(n){ S.xp+=n;
+  while(S.xp>=S.level*100){ const need=S.level*100; S.xp-=need; S.level++;
     for(const k in S.stats) S.stats[k]+=1;
     toast("★ Level naik! Incarnation imi kini Lv."+S.level+" — semua atribut +1.");
     log("Level naik ke "+S.level+". Constellation menonton dengan puas."); beep(880); } }
 function checkQuest(){
-  const q=QUESTS[S.quest]; if(!q) return;
-  if(questProgress()>=q.target){
+  let q=QUESTS[S.quest];
+  while(q&&questProgress()>=q.target){
     S.coins+=q.reward; gainXP(40+S.quest*10);
     toast("✦ Skenario Utama #"+(S.quest+1)+" — "+q.title+" LULUS! Hadiah "+q.reward+" koin.");
     log("Skenario Utama lulus: "+q.title+" (+"+q.reward+" koin).");
     beep(1046); donate(0.7);
-    S.quest++; S.questStartDay=absDay();
+    S.quest++; S.questStartDay=absDay(); q=QUESTS[S.quest];
   }
 }
 function checkSide(){
@@ -1432,7 +1529,7 @@ function move(dir,run){
     S.px=nx; S.py=ny; advance(2);
     charStartMove(from.x,from.y,nx,ny,!!run);
   }
-  render();
+  render(); save();
 }
 function advance(min){
   const before=S.minutes; S.minutes+=min;
@@ -1456,12 +1553,15 @@ function actAt(x,y){
   if(!p){ log("Tidak ada petak di situ. Berdiri di samping petak ladang lalu beraksi."); return; }
   const tool=S.tool;
   if((tool==="cangkul"||tool==="siram")&&S.toolLv[tool]>1){
-    const n=S.toolLv[tool]===2?1:2; let done=0;
+    const n=S.toolLv[tool]===2?1:2; const targets=[];
     for(let dx=-n;dx<=n;dx++){ const q=plotAt(x+dx,y); if(!q)continue;
-      if(tool==="cangkul"&&q.state==="grass"){q.state="tilled";S.counters.hoed++;done++;}
-      if(tool==="siram"&&q.crop&&!q.watered){q.watered=true;S.counters.watered++;done++;} }
-    if(done===0){log("Tidak ada petak yang bisa diolah alat Lv."+S.toolLv[tool]+" di baris itu.");return;}
+      if(tool==="cangkul"&&q.state==="grass") targets.push(q);
+      if(tool==="siram"&&q.crop&&!q.watered) targets.push(q); }
+    if(targets.length===0){log("Tidak ada petak yang bisa diolah alat Lv."+S.toolLv[tool]+" di baris itu.");return;}
     if(!spendStamina(3))return;
+    let done=0;
+    for(const q of targets){ if(tool==="cangkul"){q.state="tilled";S.counters.hoed++;}
+      else {q.watered=true;S.counters.watered++;} done++; }
     advance(10); beep(tool==="cangkul"?196:523); gainXP(2); skillXP("Bertani",2);
     log((tool==="cangkul"?"Cangkul":"Siram")+" Lv."+S.toolLv[tool]+" mengolah "+done+" petak sekaligus.");
     checkSide(); checkQuest(); save(); render(); return;
@@ -1562,7 +1662,7 @@ function panelRequest(){
       Array.from({length:5},(_,i)=>'<i class="'+(i<Math.min(5,h)?"on":"")+'">♥</i>').join("")+
       '</span><b>'+h+' ♥</b></div>';
   }).join("");
-  $("panels").innerHTML=sheetHead("REQUEST SPONSOR","Hati Constellation","Serahkan hasil panen, terima koin dan hati. Tiap 3 ♥ total donasi naik dan stok langka toko terbuka.")+
+  $("panels").innerHTML=sheetHead("REQUEST SPONSOR","Hati Constellation","Serahkan hasil panen, terima koin dan hati. Hati sponsor menaikkan donasi Constellation.")+
    '<div class="req-card"><img alt="" src="data:image/png;base64,'+SPRITES[r.crop+"_5"]+'">'+
    '<div class="grow"><span class="req-from">['+r.sponsor+'] meminta</span>'+
    '<div class="req-what">'+r.n+'× '+CROPS[r.crop].name+'</div>'+
@@ -1570,12 +1670,13 @@ function panelRequest(){
    '<div class="row"><button id="reqGive" class="pri grow-btn" '+(punya>=r.n?"":"disabled")+'>Serahkan '+r.n+'× '+CROPS[r.crop].name+'</button>'+
    '<button id="reqSkip">Request lain</button></div>'+
    '<h4 class="sec-title">Hati sponsor <span>total '+totalHearts()+' ♥</span></h4>'+hearts;
-  $("reqGive").onclick=()=>{ S.bag[r.crop]-=r.n; S.coins+=r.reward;
+  $("reqGive").onclick=()=>{ if(S.bag[r.crop]<r.n){ toast("Hasil panen di tas tidak cukup untuk request ini."); panelRequest(); return; }
+    S.bag[r.crop]-=r.n; S.coins+=r.reward;
     S.hearts[r.sponsor]=(S.hearts[r.sponsor]||0)+1; gainXP(20);
     toast("♥ ["+r.sponsor+"] senang! +"+r.reward+" koin, hati naik jadi "+S.hearts[r.sponsor]+".");
-    beep(880); newRequest(); save(); render(); panelRequest(); };
+    beep(880); checkQuest(); newRequest(); save(); render(); panelRequest(); };
   $("reqSkip").onclick=()=>{ newRequest(); save(); panelRequest(); };
-  openSheet();
+  openSheet("request");
 }
 
 function panelActivity(){
@@ -1588,12 +1689,12 @@ function panelActivity(){
    '<div class="stock"><span>Telur <b>×'+S.eggs+'</b></span><span>Susu <b>×'+S.milk+'</b></span><span>Wol <b>×'+S.wool+'</b></span></div>'+
    '<p class="muted">Jual 60 / 90 / 140 koin lewat kotak kirim, atau makan telur &amp; susu +25 stamina.</p>'+
    '<div class="row"><button id="feedBtn" class="pri" '+((S.fedDay===today||S.seeds.gandum<=0)?'disabled title="'+(S.fedDay===today?"Sudah diberi makan hari ini":"Tidak ada benih gandum")+'"':"")+'>Beri makan · 1 gandum</button>'+
-   '<button id="collectBtn" '+(S.eggDay===today?"disabled":"")+'>Ambil hasil</button></div></section>'+
+   '<button id="collectBtn" '+((S.fedDay!==today-1||S.eggDay===today)?'disabled title="'+(S.eggDay===today?"Hasil hari ini sudah diambil":"Beri makan dulu — hasil siap besok")+'"':"")+'>Ambil hasil</button></div></section>'+
    '<section class="act-card"><h4><span class="act-ico">🎣</span>Memancing</h4>'+
    '<p>Lempar kail di kolam: 10 menit, 4 stamina. Peluang ikan naik dengan skill Memancing Lv.'+skillLv("Memancing")+'.</p>'+
    '<div class="stock"><span>Ikan di tas <b>×'+S.fish+'</b></span></div>'+
    '<p class="muted">Jual 110 koin, atau makan +30 stamina.</p>'+
-   '<div class="row"><button id="fishBtn" class="pri">Lempar kail</button></div></section>'+
+   '<div class="row"><button id="fishBtn" class="pri" '+(S.stamina<4?'disabled title="Stamina kurang dari 4 — makan atau tidur dulu"':"")+'>Lempar kail</button></div></section>'+
    '<section class="act-card"><h4><span class="act-ico">🍳</span>Dapur &amp; kompos</h4>'+
    '<p>Masak 1 hasil panen jadi makanan (+45 stamina, jual 160). Kompos 2 hasil jadi pupuk: tanaman termuda tumbuh +1 hari.</p>'+
    '<div class="stock"><span>Makanan <b>×'+S.meals+'</b></span><span>Pupuk <b>×'+S.fertilizer+'</b></span></div>'+
@@ -1608,7 +1709,7 @@ function panelActivity(){
   $("feedBtn").onclick=()=>{ if(S.seeds.gandum<=0){log("Tidak ada benih gandum untuk pakan.");return;}
     S.seeds.gandum--; S.fedDay=today; skillXP("Merawat hewan",4); advance(10);
     log("Hewan diberi makan. Besok telur, susu, dan wol siap diambil."); save(); render(); panelActivity(); };
-  $("collectBtn").onclick=()=>{ if(S.fedDay!==today-1&&S.fedDay!==today){log("Hewan belum diberi makan kemarin — belum ada hasil.");return;}
+  $("collectBtn").onclick=()=>{ if(S.fedDay!==today-1||S.eggDay===today){toast("Belum ada hasil hewan — beri makan hari ini, ambil besok.");return;}
     S.eggs+=2; S.milk+=1; S.wool+=1; S.eggDay=today; skillXP("Merawat hewan",5); advance(10); beep(659);
     log("Dapat 2 telur, 1 susu, 1 wol."); save(); render(); panelActivity(); };
   $("fishBtn").onclick=()=>{ if(!spendStamina(4))return; advance(10);
@@ -1626,7 +1727,7 @@ function panelActivity(){
     log("Pupuk kompos jadi (×"+S.fertilizer+")."); save(); render(); panelActivity(); };
   $("fertBtn").onclick=()=>{ if(S.fertilizer<=0){log("Tidak ada pupuk.");return;}
     const growing=S.plots.filter(q=>q.crop&&q.growth<CROPS[q.crop].days);
-    if(!growing.length){log("Tidak ada tanaman yang sedang tumbuh.");return;}
+    if(!growing.length){toast("Tidak ada tanaman yang sedang tumbuh untuk dipupuk.");return;}
     growing.sort((a,b)=>a.growth-b.growth)[0].growth++; S.fertilizer--; advance(5); beep(440);
     log("Pupuk ditabur — tanaman termuda tumbuh +1 hari."); save(); render(); panelActivity(); };
   document.querySelectorAll("[data-eat]").forEach(b=>b.onclick=()=>{
@@ -1644,7 +1745,7 @@ function panelActivity(){
     log("Produk senilai "+total+" koin masuk kotak pengiriman.");
     if(S.minutes>=1020) collectShip("Pengiriman sore diterima");
     save(); render(); panelActivity(); };
-  openSheet();
+  openSheet("activity");
 }
 
 /* ---------- HUD & panel ---------- */
@@ -1702,9 +1803,10 @@ function render(){
       '<span class="tool-key">'+(i+1)+'</span><span class="tool-ico">'+TOOL_ICON[k]+'</span>'+
       '<span class="tool-name">'+n+'</span>'+badge+'</button>';
   }).join("");
-  document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{S.tool=b.dataset.tool;render();});
+  document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{S.tool=b.dataset.tool;save();render();});
   const sb=$("seedbar");
   sb.classList.toggle("open",S.tool==="tanam");
+  $("game").classList.toggle("seed-open",S.tool==="tanam");
   sb.innerHTML='<span class="seedbar-label">Benih:</span>'+Object.entries(CROPS).map(([k,c])=>
     '<button data-seedsel="'+k+'" class="seedchip'+(S.seedSel===k?" sel":"")+(S.seeds[k]<=0?" empty":"")+'" title="'+c.name+' — panen '+c.days+' hari, jual '+c.sell+' koin">'+
     '<img alt="" src="data:image/png;base64,'+SPRITES[k+"_5"]+'">'+c.name+'<b>×'+S.seeds[k]+'</b></button>').join("")+
@@ -1715,8 +1817,14 @@ function render(){
   $("ctxHint").textContent=ctxHintText();
   draw();
 }
-function openSheet(){ $("sheet").classList.add("open"); }
-function closeSheet(){ $("sheet").classList.remove("open"); }
+let currentPanel=null;
+function openSheet(name){
+  const switching=name&&name!==currentPanel;
+  if(name) currentPanel=name;
+  $("sheet").classList.add("open"); document.body.classList.add("sheet-open");
+  if(switching){ $("sheetCard").scrollTop=0; $("sheetClose").focus(); }
+}
+function closeSheet(){ $("sheet").classList.remove("open"); document.body.classList.remove("sheet-open"); currentPanel=null; }
 function sheetHead(tag,title,sub){
   return '<div class="sheet-head"><div><span class="sheet-tag">'+tag+'</span><h3>'+title+'</h3>'+(sub?'<p>'+sub+'</p>':"")+'</div></div>';
 }
@@ -1740,10 +1848,10 @@ function panelShop(){
     '<div class="crop-grid">'+cards+'</div>'+
     '<h4 class="sec-title">Upgrade alat <span>area sebaris 1 / 3 / 5 petak</span></h4>'+
     upCard("cangkul","Cangkul")+upCard("siram","Penyiram")+
-    '<p class="note">'+(totalHearts()>=3?"✦ Stok langka sponsor terbuka (3 ♥): benih labu diskon 50% hari ini.":"Kumpulkan 3 ♥ sponsor untuk membuka stok langka.")+'</p>'+
+    '<p class="note">'+(totalHearts()>=3?"✦ Sponsor berhati 3 ♥+: donasi Constellation lebih besar. Harga benih tetap.":"Kumpulkan hati sponsor lewat Request untuk donasi yang lebih besar.")+'</p>'+
     '<h4 class="sec-title">Tas &amp; kotak pengiriman</h4>'+
     '<div class="ship-box"><div class="grow"><b>'+bagN+' hasil di tas</b><span class="muted">Di kotak kirim: '+S.ship+' koin · dikumpulkan otomatis 17.00 atau saat tidur</span></div>'+
-    '<button id="shipBtn" class="pri">Kirim semua hasil</button></div>'+
+    '<button id="shipBtn" class="pri" '+(bagN<=0?'disabled title="Tas kosong — panen dulu"':"")+'>Kirim semua hasil</button></div>'+
     '<h4 class="sec-title">Statistik skenario</h4>'+
     '<div class="stat-grid"><span>Dicangkul<b>'+S.counters.hoed+'</b></span><span>Ditanam<b>'+S.counters.planted+'</b></span>'+
     '<span>Siraman<b>'+S.counters.watered+'</b></span><span>Panen<b>'+S.counters.harvested+'</b></span>'+
@@ -1767,10 +1875,12 @@ function panelShop(){
   $("shipBtn").onclick=()=>{ shipAll(); panelShop(); };
   $("resetBtn").onclick=()=>{
     if(confirm("Reset game? Save di browser ini dihapus dan mulai dari hari pertama.")){
-      localStorage.removeItem(SAVE_KEY); S=freshState(); save(); render(); panelShop();
+      const prefs={sound:S.sound,anim:S.anim,volume:S.volume??80};
+      localStorage.removeItem(SAVE_KEY); S=freshState(); Object.assign(S,prefs); S.started=true;
+      save(); render(); panelShop();
       log("Game direset. Saluran skenario dibuka ulang.");
     }};
-  openSheet();
+  openSheet("shop");
 }
 
 function panelAttr(){
@@ -1784,27 +1894,27 @@ function panelAttr(){
     '<h4 class="sec-title">Skill aktivitas</h4><div class="skill-row">'+skills+'</div>'+
     '<h4 class="sec-title">Constellation yang menonton</h4>'+sponsors+
     '<p class="note">Sponsor terbuka seiring Skenario Utama lulus. Donasi muncul saat panen dan quest lulus; hati menaikkan donasi.</p>';
-  openSheet();
+  openSheet("attr");
 }
 
 function panelDesign(){
   $("panels").innerHTML=sheetHead("DI BALIK LAYAR","Desain, REA & Aset","")+
     "<p>Farming sim ala Omniscient Reader: Skenario Utama dari Dokkaebi ipayy, Constellation Dosen dan sponsor menonton serta berdonasi, atribut Incarnation bertumbuh. Mekanik ladang meniru pola genre hasil REA Friends of Mineral Town: rem ganda jam + stamina, kalender 4 musim × 30 hari, kotak pengiriman dikumpulkan 17.00, tidur memproses pertumbuhan. Tidak ada aset/teks/kode ROM yang disalin.</p>"+
-    '<p class="muted">UI in-game v1.4: dunia ladang malam hasil tracing referensi imi (672x378, palet 128 warna, karakter/dokkaebi/HUD referensi ditambal keluar, glow lentera dipisah); HUD hologram/kayu/minimap/hotbar fungsional di atasnya. Sprite: Sunnyside World (kredit sesuai lisensi paket) untuk tanaman/tanah/pohon/hewan; sprite karakter petani lengkap kiriman imi (idle/walk/run/jump/interact/hit/punch/rotate). GDD lengkap: GAME-DESIGN.md di workspace imi. v0.3 hasil REA referensi (2D-Farming-Game, pydew_valley, Sprout Valley, Littlewood — pola mekanik saja, tanpa aset/teks/kode): cuaca per musim + ramalan, request sponsor berhati, upgrade alat area, hewan produktif, memancing, dapur &amp; kompos, makan hasil, skill per aktivitas. v0.4: UI/UX in-game dibuat ulang, mekanik dan save tidak berubah. v0.7: main menu di-rework dengan pixel art hasil tracing referensi imi (latar 24 frame loop mulus, logo beranimasi; palet dikuantisasi), teks menu tajam dan interaktif.</p>';
-  openSheet();
+    '<p class="muted">UI in-game v1.4: dunia ladang malam hasil tracing referensi imi (672x378, palet 128 warna, karakter/dokkaebi/HUD referensi ditambal keluar, glow lentera dipisah); HUD hologram/kayu/minimap/hotbar fungsional di atasnya. Sprite: Sunnyside World (kredit sesuai lisensi paket) untuk tanaman/tanah/pohon/hewan; sprite karakter petani lengkap kiriman imi (idle/walk/run/jump/interact/hit/punch/rotate). GDD lengkap: GAME-DESIGN.md di workspace imi. v0.3 hasil REA referensi (2D-Farming-Game, pydew_valley, Sprout Valley, Littlewood — pola mekanik saja, tanpa aset/teks/kode): cuaca per musim + ramalan, request sponsor berhati, upgrade alat area, hewan produktif, memancing, dapur &amp; kompos, makan hasil, skill per aktivitas. v0.4: UI/UX in-game dibuat ulang, mekanik dan save tidak berubah. v0.7: main menu di-rework dengan pixel art hasil tracing referensi imi (latar 24 frame loop mulus, logo beranimasi; palet dikuantisasi), teks menu tajam dan interaktif. v2.5 bugfix: perbaikan bug fungsional/visual dari audit v2.4, mekanik dan angka tidak diubah, menunggu accept imi sebelum live.</p>';
+  openSheet("design");
 }
 
 /* ---------- input ---------- */
 document.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>move(b.dataset.dir));
-$("act").onclick=act;
-$("sleep").onclick=()=>{ sleepDay(); };
+$("act").onclick=e=>{ act(); e.currentTarget.blur(); };
+$("sleep").onclick=e=>{ sleepDay(); e.currentTarget.blur(); };
 $("shopBtn").onclick=panelShop;
 $("actBtn").onclick=panelActivity;
 $("reqBtn").onclick=panelRequest;
 $("attrBtn").onclick=panelAttr;
 $("designBtn").onclick=panelDesign;
 $("quitBtn").onclick=()=>{ save(); closeSheet(); $("game").style.display="none"; $("menu").style.display="block"; refreshMenu(); applyAnimPref(); };
-$("introBtn").onclick=()=>{ $("intro").style.display="none"; S.introSeen=true; save(); };
+$("introBtn").onclick=e=>{ $("intro").style.display="none"; S.introSeen=true; save(); e.currentTarget.blur(); };
 cv.addEventListener("click",e=>{
   const r=cv.getBoundingClientRect();
   const mx=(e.clientX-r.left)/r.width*960, my=(e.clientY-r.top)/r.height*540;
@@ -1818,21 +1928,40 @@ cv.addEventListener("click",e=>{
     S.dir = x>S.px?"right":x<S.px?"left":y>S.py?"down":"up";
     charSetFace(S.dir);
     actAt(x,y);
-  } else if(!blocked(x,y)){
-    const from=charVisualPos(), dx=x-S.px, dy=y-S.py, dist=Math.hypot(dx,dy);
-    charSetFace(charFaceFromDelta(dx,dy));
-    S.dir=Math.abs(dy)>=Math.abs(dx)?(dy>0?"down":"up"):(dx>0?"right":"left");
-    S.px=x; S.py=y; advance(2);
-    charStartMove(from.x,from.y,x,y,dist>2,Math.min(900,Math.max(180,dist*150)));
-    render();
+  } else {
+    const dx=Math.sign(x-S.px), dy=Math.sign(y-S.py);
+    const diag=charFaceFromDelta(dx,dy);
+    if((dx||dy)&&!blocked(S.px+dx,S.py+dy)) move(diag,Math.hypot(x-S.px,y-S.py)>2);
+    else if(dx&&!blocked(S.px+dx,S.py)) move(dx>0?"right":"left",false);
+    else if(dy&&!blocked(S.px,S.py+dy)) move(dy>0?"down":"up",false);
+    else log("Jalan ke situ terhalang. Berdiri di samping petak ladang lalu beraksi.");
   }
 });
 const keysDown=new Set();
 document.addEventListener("keyup",e=>keysDown.delete(e.key.toLowerCase()));
 document.addEventListener("keydown",e=>{
-  if($("game").style.display==="none") return;
+  if(getComputedStyle($("game")).display==="none") return;
   const k=e.key.toLowerCase();
-  if($("sheet").classList.contains("open")&&k!=="escape") return;
+  if($("intro").style.display==="flex"){
+    if(k==="tab"){ e.preventDefault(); $("introBtn").focus(); }
+    return;
+  }
+  if($("sheet").classList.contains("open")){
+    if(k==="escape") closeSheet();
+    else if(k==="t") panelShop(); else if(k==="f") panelActivity();
+    else if(k==="r") panelRequest(); else if(k==="c") panelAttr(); else if(k==="i") panelDesign();
+    else if(k==="tab"){
+      const focusables=[...$("sheetCard").querySelectorAll("button:not(:disabled),input:not(:disabled),[tabindex]")]
+        .filter(el=>el.offsetParent!==null);
+      if(focusables.length){
+        const first=focusables[0], last=focusables[focusables.length-1];
+        if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
+        else if(!$("sheetCard").contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+      }
+    }
+    return;
+  }
   const dirs={w:"up",arrowup:"up",s:"down",arrowdown:"down",a:"left",arrowleft:"left",d:"right",arrowright:"right"};
   if(dirs[k]){ e.preventDefault(); keysDown.add(k);
     const held=new Set([...keysDown].map(x=>dirs[x]).filter(Boolean));
@@ -1845,7 +1974,7 @@ document.addEventListener("keydown",e=>{
   else if(k===" "){ e.preventDefault(); charJump(); }
   else if(k==="e"){ e.preventDefault(); act(); }
   else if(k==="j"){ charPunch(); } else if(k==="h"){ charHit(); }
-  else if(["1","2","3","4"].includes(k)){ S.tool=TOOLS[+k-1][0]; render(); }
+  else if(["1","2","3","4"].includes(k)){ S.tool=TOOLS[+k-1][0]; save(); render(); }
   else if(k==="escape"){ closeSheet(); }
   else if(k==="t"){ panelShop(); } else if(k==="r"){ panelRequest(); }
   else if(k==="f"){ panelActivity(); } else if(k==="c"){ panelAttr(); } else if(k==="i"){ panelDesign(); }
@@ -1998,21 +2127,27 @@ window.addEventListener("focus",applyAnimPref);
 let menuIdx=0;
 const mbtns=[...document.querySelectorAll(".mbtn")];
 function refreshMenu(){
+  hasSave=computeHasSave();
   $("saveTag").textContent = hasSave? "● SAVE":"";
   $("loadTag").textContent = hasSave? "●":"";
   mbtns.forEach((b,i)=>b.classList.toggle("sel",i===menuIdx));
 }
 function startGame(fresh){
-  if(fresh){ S=freshState(); }
+  if(fresh){ const prefs={sound:S.sound,anim:S.anim,volume:S.volume??80};
+    S=freshState(); Object.assign(S,prefs); }
+  S.started=true; save();
   $("menu").style.display="none"; $("game").style.display="block";
   $("panels").innerHTML=""; $("mpanel").innerHTML=""; closeSheet();
   render();
-  if(!S.introSeen) $("intro").style.display="flex";
+  if(!S.introSeen){ $("intro").style.display="flex"; $("introBtn").focus(); }
+  else $("intro").style.display="none";
   log("Selamat datang di ladang, Incarnation imi. Skenario Utama menunggumu.");
   window.scrollTo(0,0);
 }
-function menuPanel(html){ $("mpanel").innerHTML='<div class="panel">'+html+'</div>'; }
+function menuPanel(html){ $("mpanel").innerHTML='<div class="panel">'+html+'</div>';
+  const first=$("mpanel").querySelector("button,input"); if(first) first.focus(); }
 function menuAction(m){
+  hasSave=computeHasSave();
   if(m==="start"){
     if(hasSave){
       menuPanel('<h2>[START]</h2><p>Save ditemukan di browser ini.</p>'+
@@ -2036,7 +2171,7 @@ function menuAction(m){
       '<div class="opt-row"><span class="opt-label">Volume efek</span><span class="opt-ctl">'+
       '<input id="optVol" type="range" min="0" max="100" step="5" value="'+(S.volume??80)+'" aria-label="Volume efek">'+
       '<span class="opt-state" id="optVolState">'+(S.volume??80)+'%</span></span></div>'+
-      '<p class="muted">Save tersimpan otomatis di browser ini (localStorage). Kontrol: WASD/panah, E aksi, Spasi lompat, J pukul, 1–4 alat, T/F/R/C panel, Esc tutup.</p>'+
+      '<p class="muted">Save tersimpan otomatis di browser ini (localStorage). Kontrol: WASD/panah, E aksi, Spasi lompat, J pukul, 1–4 alat, T/F/R/C/i panel, Esc tutup.</p>'+
       '<div class="row"><button id="mOk" class="pri">Tutup</button></div>');
     const setSw=(id,on)=>{ const b=$(id); b.setAttribute("aria-checked",on); b.querySelector(".knob").textContent=on?"\u2713":"\u2715";
       const st=$(id+"State"); st.textContent=on?"ON":"OFF"; st.classList.toggle("off",!on); };
@@ -2060,19 +2195,23 @@ mbtns.forEach((b,i)=>{
   b.addEventListener("click",()=>{menuIdx=i;refreshMenu();menuAction(b.dataset.m);});
 });
 document.addEventListener("keydown",e=>{
-  if($("menu").style.display==="none") return;
+  if(getComputedStyle($("menu")).display==="none") return;
   if($("closed").style.display==="flex"){
     if(e.key==="Enter"||e.key==="Escape"){ $("closed").style.display="none"; refreshMenu(); applyAnimPref(); }
     return;
   }
+  if($("mpanel").contains(document.activeElement)){
+    if(e.key==="Escape"){ $("mpanel").innerHTML=""; mbtns[menuIdx].focus(); }
+    return; // Enter/Spasi/panah milik kontrol panel (switch, slider, tombol)
+  }
   if(e.key==="ArrowDown"){ e.preventDefault(); menuIdx=(menuIdx+1)%mbtns.length; refreshMenu(); }
   else if(e.key==="ArrowUp"){ e.preventDefault(); menuIdx=(menuIdx+mbtns.length-1)%mbtns.length; refreshMenu(); }
-  else if(e.key==="Enter"){ menuAction(mbtns[menuIdx].dataset.m); }
+  else if(e.key==="Enter"||e.key.toLowerCase()==="a"){ e.preventDefault(); menuAction(mbtns[menuIdx].dataset.m); }
   else if(e.key==="Escape"){ $("mpanel").innerHTML=""; }
 });
 refreshMenu();
 applyAnimPref();
-function gameLoop(){ if($("game").style.display!=="none"){ draw(); drawMinimap(); } requestAnimationFrame(gameLoop); }
+function gameLoop(){ if(getComputedStyle($("game")).display!=="none"){ draw(); drawMinimap(); } requestAnimationFrame(gameLoop); }
 requestAnimationFrame(gameLoop);
 
 $("sheetClose").onclick=closeSheet;
