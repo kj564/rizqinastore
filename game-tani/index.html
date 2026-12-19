@@ -79,7 +79,7 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;image-rendering:p
     <div style="font-size:5rem;line-height:1.1">🧑‍🌾🤖</div>
     <div class="who">[INCARNATION IMI] · [DOKKAEBI IPAYY]</div>
   </div>
-  <div class="foot">v0.2 skenario-ladang<br>build statis GitHub Pages</div>
+  <div class="foot">v0.3 skenario-ladang · REA edition<br>build statis GitHub Pages</div>
   <div class="hint">↑↓ Pilih · Enter <b style="color:#34d399">A</b> Select</div>
 </section>
 
@@ -110,6 +110,8 @@ canvas{width:100%;height:auto;display:block;border-radius:14px;image-rendering:p
   <div id="log"></div>
   <div class="row">
     <button id="shopBtn">Toko &amp; Tas</button>
+    <button id="actBtn">Aktivitas: Hewan · Pancing · Masak</button>
+    <button id="reqBtn">Request Sponsor ♥</button>
     <button id="attrBtn">Atribut</button>
     <button id="designBtn">Desain, REA &amp; Aset</button>
     <button id="quitBtn">Menu Utama</button>
@@ -160,7 +162,9 @@ function freshState(){
     plots:Array.from({length:PLOT_W*PLOT_H},()=>({state:"grass",crop:null,growth:0,watered:false})),
     quest:0,questStartDay:1,side:0,sideBase:0,sideDone:false,
     counters:{hoed:0,planted:0,watered:0,harvested:0,sales:0},
-    weather:"cerah",introSeen:false,sound:true,donations:0};
+    weather:"cerah",forecast:"cerah",introSeen:false,sound:true,donations:0,
+    toolLv:{cangkul:1,siram:1},hearts:{},request:null,eggs:0,milk:0,wool:0,fish:0,meals:0,fertilizer:0,
+    fedDay:-1,eggDay:-1,skills:{Bertani:0,Memancing:0,Memasak:0,"Merawat hewan":0},rainSeen:false};
 }
 let S = freshState();
 try { const raw = localStorage.getItem(SAVE_KEY); if (raw) S = Object.assign(freshState(), JSON.parse(raw)); } catch(e){}
@@ -210,7 +214,7 @@ function donate(chance){
   if(Math.random()>chance) return;
   const unlocked=SPONSORS.slice(0,Math.min(SPONSORS.length,1+S.quest));
   const who=unlocked[Math.floor(Math.random()*unlocked.length)];
-  const amt=20+Math.floor(Math.random()*8)*10+S.stats.Karisma*2;
+  const amt=20+Math.floor(Math.random()*8)*10+S.stats.Karisma*2+totalHearts()*5;
   S.coins+=amt; S.donations+=amt;
   setTimeout(()=>toast("✦ ["+who+"] terkesan dan mendonasikan "+amt+" koin!"),600);
 }
@@ -316,6 +320,17 @@ function actAt(x,y){
   if(x===10&&y===5){ shipAll(); return; }
   if(!p){ log("Tidak ada petak di situ. Berdiri di samping petak ladang lalu beraksi."); return; }
   const tool=S.tool;
+  if((tool==="cangkul"||tool==="siram")&&S.toolLv[tool]>1){
+    const n=S.toolLv[tool]===2?1:2; let done=0;
+    for(let dx=-n;dx<=n;dx++){ const q=plotAt(x+dx,y); if(!q)continue;
+      if(tool==="cangkul"&&q.state==="grass"){q.state="tilled";S.counters.hoed++;done++;}
+      if(tool==="siram"&&q.crop&&!q.watered){q.watered=true;S.counters.watered++;done++;} }
+    if(done===0){log("Tidak ada petak yang bisa diolah alat Lv."+S.toolLv[tool]+" di baris itu.");return;}
+    if(!spendStamina(3))return;
+    advance(10); beep(tool==="cangkul"?196:523); gainXP(2); skillXP("Bertani",2);
+    log((tool==="cangkul"?"Cangkul":"Siram")+" Lv."+S.toolLv[tool]+" mengolah "+done+" petak sekaligus.");
+    checkSide(); checkQuest(); save(); render(); return;
+  }
   if(tool==="cangkul"){
     if(p.state!=="grass"){ log("Petak itu sudah diolah."); return; }
     if(!spendStamina(3))return;
@@ -339,7 +354,7 @@ function actAt(x,y){
     const c=CROPS[p.crop];
     if(p.growth<c.days){ log(c.name+" belum matang ("+p.growth+"/"+c.days+" hari tersiram)."); return; }
     if(!spendStamina(3))return;
-    S.bag[p.crop]++; S.counters.harvested++; advance(10); beep(784); gainXP(6);
+    S.bag[p.crop]++; S.counters.harvested++; skillXP("Bertani",3); advance(10); beep(784); gainXP(6);
     log("Panen "+c.name+"! Masukkan ke kotak kirim (jual "+c.sell+" koin) lewat Toko & Tas atau ketuk kotak KIRIM.");
     p.crop=null; p.growth=0; p.watered=false; donate(0.3);
   }
@@ -373,7 +388,10 @@ function sleepDay(){
     toast("Musim berganti: kini Musim "+SEASONS[S.season]+(died? " — "+died+" tanaman layu karena musimnya lewat.":""));
   }
   S.minutes=360; S.stamina=100+S.stats.Stamina*2;
-  S.weather=Math.random()<0.25? "hujan":"cerah";
+  S.weather=S.forecast||"cerah";
+  const rainP=[0.30,0.18,0.27,0.12][S.season];
+  S.forecast=Math.random()<rainP? "hujan":"cerah";
+  if(S.weather==="hujan"&&!S.rainSeen){S.rainSeen=true;setTimeout(()=>toast("[Dokkaebi ipayy] Hujan pertama di ladangmu! Tanah tersiram gratis hari ini — Constellation Hujan Berkah tersenyum."),800);}
   if(S.weather==="hujan") for(const p of S.plots) if(p.crop) p.watered=true;
   // penalti quest lewat deadline
   const q=QUESTS[S.quest];
@@ -390,12 +408,97 @@ function sleepDay(){
   checkQuest(); save(); render();
 }
 
+/* ---------- fitur v0.3 hasil REA referensi ---------- */
+function skillXP(name,n){ S.skills[name]=(S.skills[name]||0)+n; }
+function skillLv(name){ return 1+Math.floor((S.skills[name]||0)/30); }
+function totalHearts(){ return Object.values(S.hearts).reduce((a,b)=>a+b,0); }
+function newRequest(){
+  const keys=Object.keys(CROPS);
+  const crop=keys[Math.floor(Math.random()*keys.length)];
+  const sponsor=SPONSORS[Math.floor(Math.random()*Math.min(SPONSORS.length,1+S.quest))];
+  S.request={sponsor,crop,n:2+Math.floor(Math.random()*3),reward:120+Math.floor(Math.random()*8)*20};
+}
+function panelRequest(){
+  if(!S.request) newRequest();
+  const r=S.request, punya=S.bag[r.crop];
+  const hearts=SPONSORS.map(n=>"<li>"+n+" "+"♥".repeat(Math.min(10,S.hearts[n]||0))+" ("+(S.hearts[n]||0)+")</li>").join("");
+  $("panels").innerHTML='<div class="card"><h3>Request Sponsor — hati Constellation</h3>'+
+   '<p>['+r.sponsor+'] meminta <b>'+r.n+"× "+CROPS[r.crop].name+"</b>. Hadiah "+r.reward+" koin + 1 ♥. Di tasmu: "+punya+".</p>"+
+   '<div class="row"><button id="reqGive" '+(punya>=r.n?"":"disabled")+">Serahkan</button>"+
+   '<button id="reqSkip">Minta request lain</button></div>'+
+   "<h3 style='margin-top:1rem'>Hati sponsor (total "+totalHearts()+" ♥)</h3><ul>"+hearts+"</ul>"+
+   '<p class="muted">Tiap 3 ♥ total, donasi Constellation naik dan benih langka terbuka di toko.</p></div>';
+  $("reqGive").onclick=()=>{ S.bag[r.crop]-=r.n; S.coins+=r.reward;
+    S.hearts[r.sponsor]=(S.hearts[r.sponsor]||0)+1; gainXP(20);
+    toast("♥ ["+r.sponsor+"] senang! +"+r.reward+" koin, hati naik jadi "+S.hearts[r.sponsor]+".");
+    beep(880); newRequest(); save(); render(); panelRequest(); };
+  $("reqSkip").onclick=()=>{ newRequest(); save(); panelRequest(); };
+}
+function panelActivity(){
+  const today=absDay();
+  $("panels").innerHTML='<div class="card"><h3>Aktivitas ladang</h3>'+
+   '<p class="muted">Skill: '+Object.keys(S.skills).map(k=>k+" Lv."+skillLv(k)).join(" · ")+"</p>"+
+   "<h3>Hewan</h3><p>🐔 Ayam · 🐑 Domba · 🐄 Sapi — beri makan gandum (punya benih gandum ×"+S.seeds.gandum+"), besoknya hasil siap diambil.</p>"+
+   '<div class="row"><button id="feedBtn" '+(S.fedDay===today?"disabled":"")+">Beri makan (1 benih gandum)</button>"+
+   '<button id="collectBtn" '+(S.eggDay===today?"disabled":"")+">Ambil hasil hewan</button></div>"+
+   '<p class="muted">Persediaan: telur ×'+S.eggs+" · susu ×"+S.milk+" · wol ×"+S.wool+" (jual 60/90/140 koin lewat kotak kirim, atau makan telur/susu +25 stamina).</p>"+
+   "<h3>Memancing di kolam</h3><p>Lempar kail: 10 menit, 4 stamina. Peluang ikan naik dengan skill Memancing.</p>"+
+   '<div class="row"><button id="fishBtn">🎣 Pancing</button><span class="muted">Ikan di tas ×'+S.fish+" (jual 110, makan +30 stamina)</span></div>"+
+   "<h3>Dapur &amp; kompos</h3><p>Masak 1 hasil panen apa pun jadi makanan (+45 stamina saat dimakan, atau jual 160). Kompos: 2 hasil jadi 1 pupuk (tanaman pilihan tumbuh +1 hari).</p>"+
+   '<div class="row"><button id="cookBtn">🍳 Masak 1 hasil</button><button id="compostBtn">♻ Buat pupuk (2 hasil)</button>'+
+   '<button id="fertBtn">Tabur pupuk (×'+S.fertilizer+")</button></div>"+
+   '<p class="muted">Makanan siap ×'+S.meals+"</p>"+
+   "<h3>Makan (pulihkan stamina)</h3>"+
+   '<div class="row"><button data-eat="meal">Makanan masak +45</button><button data-eat="fish">Ikan +30</button>'+
+   '<button data-eat="egg">Telur +25</button><button data-eat="crop">Hasil panen +20</button></div>'+
+   '<div class="row"><button id="shipExtra">Kirim telur/susu/wol/ikan/makanan ke kotak</button></div></div>';
+  $("feedBtn").onclick=()=>{ if(S.seeds.gandum<=0){log("Tidak ada benih gandum untuk pakan.");return;}
+    S.seeds.gandum--; S.fedDay=today; skillXP("Merawat hewan",4); advance(10);
+    log("Hewan diberi makan. Besok telur, susu, dan wol siap diambil."); save(); render(); panelActivity(); };
+  $("collectBtn").onclick=()=>{ if(S.fedDay!==today-1&&S.fedDay!==today){log("Hewan belum diberi makan kemarin — belum ada hasil.");return;}
+    S.eggs+=2; S.milk+=1; S.wool+=1; S.eggDay=today; skillXP("Merawat hewan",5); advance(10); beep(659);
+    log("Dapat 2 telur, 1 susu, 1 wol."); save(); render(); panelActivity(); };
+  $("fishBtn").onclick=()=>{ if(!spendStamina(4))return; advance(10);
+    const chance=0.45+skillLv("Memancing")*0.08;
+    if(Math.random()<chance){ S.fish++; skillXP("Memancing",6); beep(784); log("🎣 Dapat ikan! (total ×"+S.fish+")"); }
+    else { skillXP("Memancing",2); log("Kail kosong kali ini. Coba lagi, Incarnation."); }
+    save(); render(); panelActivity(); };
+  const takeCrop=n=>{ for(const k in S.bag){ while(n>0&&S.bag[k]>0){S.bag[k]--;n--;} } return n===0; };
+  const bagTotal=()=>Object.values(S.bag).reduce((a,b)=>a+b,0);
+  $("cookBtn").onclick=()=>{ if(bagTotal()<1){log("Tidak ada hasil panen untuk dimasak.");return;}
+    takeCrop(1); S.meals++; skillXP("Memasak",6); advance(15); beep(523);
+    log("Masakan jadi! Makan untuk +45 stamina atau kirim jual 160 koin."); save(); render(); panelActivity(); };
+  $("compostBtn").onclick=()=>{ if(bagTotal()<2){log("Butuh 2 hasil panen untuk kompos.");return;}
+    takeCrop(2); S.fertilizer++; skillXP("Bertani",4); advance(15);
+    log("Pupuk kompos jadi (×"+S.fertilizer+")."); save(); render(); panelActivity(); };
+  $("fertBtn").onclick=()=>{ if(S.fertilizer<=0){log("Tidak ada pupuk.");return;}
+    const growing=S.plots.filter(q=>q.crop&&q.growth<CROPS[q.crop].days);
+    if(!growing.length){log("Tidak ada tanaman yang sedang tumbuh.");return;}
+    growing.sort((a,b)=>a.growth-b.growth)[0].growth++; S.fertilizer--; advance(5); beep(440);
+    log("Pupuk ditabur — tanaman termuda tumbuh +1 hari."); save(); render(); panelActivity(); };
+  document.querySelectorAll("[data-eat]").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.eat; let ok=false,gain=0;
+    if(k==="meal"&&S.meals>0){S.meals--;gain=45;ok=true;}
+    if(k==="fish"&&S.fish>0){S.fish--;gain=30;ok=true;}
+    if(k==="egg"&&S.eggs>0){S.eggs--;gain=25;ok=true;}
+    if(k==="crop"&&bagTotal()>0){takeCrop(1);gain=20;ok=true;}
+    if(!ok){log("Tidak ada yang bisa dimakan dari pilihan itu.");return;}
+    S.stamina=Math.min(100+S.stats.Stamina*2,S.stamina+gain); advance(5); beep(587);
+    log("Makan enak. Stamina +"+gain+"."); save(); render(); panelActivity(); });
+  $("shipExtra").onclick=()=>{ const total=S.eggs*60+S.milk*90+S.wool*140+S.fish*110+S.meals*160;
+    if(total<=0){log("Tidak ada produk hewan/ikan/makanan untuk dikirim.");return;}
+    S.eggs=S.milk=S.wool=S.fish=S.meals=0; S.ship+=total; advance(5);
+    log("Produk senilai "+total+" koin masuk kotak pengiriman.");
+    if(S.minutes>=1020) collectShip("Pengiriman sore diterima");
+    save(); render(); panelActivity(); };
+}
+
 /* ---------- HUD & panel ---------- */
 function render(){
   $("hud").innerHTML =
     '<span class="tag">[SKENARIO LADANG]</span> Musim '+SEASONS[S.season]+" · Hari "+S.day+"/30 · Tahun "+S.year+
     " &nbsp;"+fmtTime()+' &nbsp;<span class="coin">● '+S.coins.toLocaleString("id-ID")+" koin</span> Lv."+S.level+
-    " · "+(S.weather==="hujan"?"🌧 hujan":"☀ cerah")+
+    " · "+(S.weather==="hujan"?"🌧 hujan":"☀ cerah")+" · besok: "+(S.forecast==="hujan"?"🌧":"☀")+
     '<br>Stamina <span class="bar"><i style="width:'+Math.min(100,S.stamina)+'%"></i></span> '+S.stamina+"/"+(100+S.stats.Stamina*2)+
     " &nbsp;Kotak kirim: "+S.ship+" koin";
   const q=QUESTS[S.quest];
@@ -428,7 +531,7 @@ function panelShop(){
   const bagN=Object.values(S.bag).reduce((a,b)=>a+b,0);
   $("panels").innerHTML='<div class="card"><h3>Toko benih Dokkaebi</h3>'+
     '<p class="muted">Saldo '+S.coins+" koin · Musim "+SEASONS[S.season]+" — tanam yang musimnya cocok agar bertumbuh. Benih terpilih: <b>"+CROPS[S.seedSel].name+"</b></p>"+rows+
-    "<h3 style='margin-top:1rem'>Tas &amp; kotak pengiriman</h3>"+
+    "<h3 style='margin-top:1rem'>Upgrade alat (area sebaris)</h3>"+'<p class="muted">Cangkul Lv.'+S.toolLv.cangkul+" · Siram Lv."+S.toolLv.siram+" — Lv.2 mengolah 3 petak, Lv.3 mengolah 5 petak sekali aksi.</p>"+'<div class="row"><button data-up="cangkul">Upgrade Cangkul · '+(S.toolLv.cangkul>=3?"MAX":S.toolLv.cangkul*400)+" koin</button>"+'<button data-up="siram">Upgrade Siram · '+(S.toolLv.siram>=3?"MAX":S.toolLv.siram*400)+" koin</button></div>"+(totalHearts()>=3? '<p class="muted">✦ Stok langka sponsor terbuka (3 ♥): benih labu diskon 50% hari ini.</p>':'<p class="muted">Kumpulkan 3 ♥ sponsor untuk membuka stok langka.</p>')+"<h3 style='margin-top:1rem'>Tas &amp; kotak pengiriman</h3>"+
     '<p class="muted">Hasil panen di tas: '+bagN+" · Di kotak kirim: "+S.ship+" koin (dikumpulkan otomatis pukul 17.00 atau saat tidur).</p>"+
     '<button id="shipBtn">Masukkan Semua Hasil ke Kotak Kirim</button>'+
     "<h3 style='margin-top:1rem'>Statistik skenario</h3>"+
@@ -443,6 +546,13 @@ function panelShop(){
     save(); render(); panelShop();
   });
   document.querySelectorAll("[data-seed]").forEach(b=>b.onclick=()=>{S.seedSel=b.dataset.seed;save();panelShop();});
+  document.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{
+    const t=b.dataset.up; if(S.toolLv[t]>=3){log("Alat sudah Lv.3 (maks).");return;}
+    const cost=S.toolLv[t]*400;
+    if(S.coins<cost){log("Koin tidak cukup untuk upgrade ("+cost+").");return;}
+    S.coins-=cost; S.toolLv[t]++; beep(880);
+    log(t==="cangkul"?"Cangkul":"Siram"+" naik ke Lv."+S.toolLv[t]+" — area sebaris "+(S.toolLv[t]*2-1)+" petak.");
+    save(); render(); panelShop(); });
   $("shipBtn").onclick=()=>{ shipAll(); panelShop(); };
   $("resetBtn").onclick=()=>{
     if(confirm("Reset game? Save di browser ini dihapus dan mulai dari hari pertama.")){
@@ -462,7 +572,7 @@ function panelAttr(){
 function panelDesign(){
   $("panels").innerHTML='<div class="card"><h3>Desain, REA &amp; Aset</h3>'+
     "<p>Farming sim ala Omniscient Reader: Skenario Utama dari Dokkaebi ipayy, Constellation Dosen dan sponsor menonton serta berdonasi, atribut Incarnation bertumbuh. Mekanik ladang meniru pola genre hasil REA Friends of Mineral Town: rem ganda jam + stamina, kalender 4 musim × 30 hari, kotak pengiriman dikumpulkan 17.00, tidur memproses pertumbuhan. Tidak ada aset/teks/kode ROM yang disalin.</p>"+
-    '<p class="muted">Sprite: Sunnyside World (kredit sesuai lisensi paket) untuk tanaman/tanah/pohon/hewan; Ninja Adventure (CC0) untuk karakter. GDD lengkap: GAME-DESIGN.md di workspace imi. Roadmap: hewan ternak, NPC &amp; relasi, festival, tambang, memancing, upgrade alat.</p></div>';
+    '<p class="muted">Sprite: Sunnyside World (kredit sesuai lisensi paket) untuk tanaman/tanah/pohon/hewan; Ninja Adventure (CC0) untuk karakter. GDD lengkap: GAME-DESIGN.md di workspace imi. v0.3 hasil REA referensi (2D-Farming-Game, pydew_valley, Sprout Valley, Littlewood — pola mekanik saja, tanpa aset/teks/kode): cuaca per musim + ramalan, request sponsor berhati, upgrade alat area, hewan produktif, memancing, dapur &amp; kompos, makan hasil, skill per aktivitas.</p></div>';
 }
 
 /* ---------- input ---------- */
@@ -470,6 +580,8 @@ document.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>move(b.dataset.
 $("act").onclick=act;
 $("sleep").onclick=()=>{ sleepDay(); };
 $("shopBtn").onclick=panelShop;
+$("actBtn").onclick=panelActivity;
+$("reqBtn").onclick=panelRequest;
 $("attrBtn").onclick=panelAttr;
 $("designBtn").onclick=panelDesign;
 $("quitBtn").onclick=()=>{ save(); $("game").style.display="none"; $("menu").style.display="block"; refreshMenu(); };
