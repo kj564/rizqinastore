@@ -20,23 +20,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Generate Prisma client
-        run: bunx prisma generate
-        env:
-          DATABASE_URL: "file:./dev.db"
-
-      - name: Static export build
-        run: node scripts/build-static.mjs
-        env:
-          GH_REPO_NAME: rizqinastore
-          DATABASE_URL: "file:./dev.db"
+      # GitHub Pages repo ini menampilkan game tani Skenario Ladang
+      # Incarnation (folder game-tani/). Kode RizqiNa Store tetap utuh
+      # di repo; untuk mengembalikan Pages ke store, pulihkan workflow
+      # build Next.js (scripts/build-static.mjs -> out/) dari riwayat git.
+      - name: Siapkan artifact game tani
+        run: |
+          mkdir -p out
+          cp -r game-tani/. out/
+          touch out/.nojekyll
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
