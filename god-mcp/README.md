@@ -27,8 +27,24 @@ building game tani Skenario Ladang Incarnation (editor `/god`).
   `set_event`, `delete_event`, `validate_world`, `simulate_path`
   (BFS hindari collision solid + tile air), `report_game_error`,
   `get_game_errors`, `export_world`, `import_world`.
-  Total 41 tools. Semua input disanitasi/di-clamp; mutasi yang membuat
+  Total 53 tools. Semua input disanitasi/di-clamp; mutasi yang membuat
   referensi quest/dialog/event rusak ditolak utuh.
+
+
+- Tools file penuh (12, v1.2.0): `list_files`, `read_file`,
+  `search_files`, `preview_patch`, `patch_file`, `write_file`,
+  `create_file`, `delete_file`, `validate_file`, `list_file_versions`,
+  `rollback_file`, `deploy_files`. AI mana pun bisa membaca/mengedit
+  semua file teks `game-tani/` + `god-mcp/` repo kj564/rizqinastore
+  (termasuk patch index.html besar). Edit masuk overlay berversi di KV
+  (staged, snapshot history maks 10/file, rollback bisa dibatalkan);
+  `deploy_files` commit staged ke GitHub main agar Pages/Builds deploy
+  otomatis. Deploy butuh secret `GITHUB_TOKEN` (fine-grained PAT khusus
+  repo ini, Contents read/write) ditambah pemilik di dashboard
+  Cloudflare; tanpa itu perubahan tetap staged dan dilaporkan jujur.
+  Batas: hanya dua prefix path itu, file teks saja, `.env`/secret
+  ditolak dan konten berpola secret ditolak, server tidak menjalankan
+  kode, write utuh maks ~900 ribu karakter (file besar via patch).
 
 ## Deploy (sekali, oleh pemilik)
 
