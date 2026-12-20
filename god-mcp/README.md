@@ -86,3 +86,17 @@ Jangan pernah menaruh kata sandi/token di repo atau chat.
   prompt tidak disimpan, `sprite_export` menyertakan QA).
 - Auth OAuth/Bearer, versi/history/rollback, batas node/tile/collision
   tetap sama; mutasi gagal satu = tidak ada yang tersimpan.
+
+## v1.5.0 tileset stitching/grid packing
+- 3 tools baru (total 74): `tileset_pack` (stitch sprite MCP yang ada
+  atau daftar `spriteIds` jadi atlas: layout `grid` cell seragam /
+  `shelf` rak rapat, `frames=all|first`, padding + extrude tepi
+  anti-bleeding, power-of-two, metadata JSON rect + `pixelSha256`
+  per tile, preview PNG, simpan KV + overlay
+  `game-tani/tilesets/<id>.json`), `tileset_unpack` (atlas kembali
+  jadi sprite: frame/durasi/palet sumber dipulihkan, piksel komposit
+  identik, `prefix`/`overwrite` eksplisit), `tileset_validate`
+  (overlap isi+slot, bleeding extrude/gutter/latar, POT, metadata,
+  piksel round-trip hash + rekonstruksi 0 piksel beda; sumber id
+  KV/overlay atau `tilesetJson` utuh). Atlas maks 1024x1024,
+  tile maks 256.
