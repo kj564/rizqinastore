@@ -581,6 +581,15 @@ const DEFAULT={
   "marketOpen": "04:00",
   "marketClose": "06:00"
  },
+ "worldOverride": {
+  "nodes": [],
+  "tiles": [],
+  "collisions": [],
+  "routes": {},
+  "quests": [],
+  "dialogTrees": {},
+  "events": []
+ },
  "crops": {
   "wortel": {
    "sell": 95,
@@ -637,6 +646,18 @@ function sanitize(raw){
  for(const k in d.crops){const o=raw.crops?.[k];
   if(o&&typeof o==='object'){d.crops[k].sell=Math.round(clampN(o.sell,1,1e6,d.crops[k].sell));
    d.crops[k].seed=Math.round(clampN(o.seed,1,1e6,d.crops[k].seed));}}
+ /* worldOverride dari MCP: dipertahankan apa adanya (cap ukuran saja) agar
+    Tarik->simpan/Dorong tidak menghapus dunia buatan Gemini; game memvalidasi. */
+ const wo=raw.worldOverride, woObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+ d.worldOverride=woObj(wo)?{
+  nodes:Array.isArray(wo.nodes)?wo.nodes.slice(0,500):[],
+  tiles:Array.isArray(wo.tiles)?wo.tiles.slice(0,2000):[],
+  collisions:Array.isArray(wo.collisions)?wo.collisions.slice(0,500):[],
+  routes:woObj(wo.routes)?wo.routes:{},
+  quests:Array.isArray(wo.quests)?wo.quests.slice(0,50):[],
+  dialogTrees:woObj(wo.dialogTrees)?wo.dialogTrees:{},
+  events:Array.isArray(wo.events)?wo.events.slice(0,100):[]}
+  :JSON.parse(JSON.stringify(DEFAULT.worldOverride));
  return d;
 }
 let cfg=null;
@@ -647,6 +668,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 /* posisi awal NPC di peta (titik pertama rute mereka di game) */
 const NPC_POS=[[4,8],[38,8],[49,37],[18,8],[4,28],[59,28],[29,28],[49,28],[38,37],[29,18],[38,28],[49,8]];
 let sel={kind:'world',i:-1};
+let mcpVersion=null; /* versi tweak MCP terakhir yang ditarik/didorong */
 const collapsed=new Set();
 let tool='select', snap=true, showGrid=true;
 
@@ -707,6 +729,31 @@ function renderTree(){
  for(const [id,name,kids] of groups){
   h+=groupBtn(id,name,kids.length);
   h+=`<div class="kids${collapsed.has(id)?' hide':''}">${kids.join('')}</div>`;
+ }
+ /* World Override (dari MCP): read-only ringkas, editnya lewat Gemini/MCP */
+ const wo=cfg.worldOverride||{}, woKids=[];
+ const woItem=(label,detail)=>`<div class="node" style="padding-left:10px;cursor:default" title="${esc(label+' — '+detail)}">
+  <span class="caret"></span><span class="ico ico-sys">◇</span>
+  <span class="nm">${esc(label)}</span><span class="tp">${esc(detail)}</span></div>`;
+ (wo.nodes||[]).forEach(n=>{if(n&&typeof n==='object')
+  woKids.push(woItem(n.name||n.id||n.type||'node',`${n.type||'?'} @${n.x},${n.y}`));});
+ const tileKinds={};
+ (wo.tiles||[]).forEach(t=>{if(t&&typeof t==='object'){const k=t.kind||t.type||'?';tileKinds[k]=(tileKinds[k]||0)+1;}});
+ for(const k in tileKinds)woKids.push(woItem('tile '+k,tileKinds[k]+' tile'));
+ (wo.collisions||[]).slice(0,20).forEach(c=>{if(c&&typeof c==='object')
+  woKids.push(woItem('collision',`@${c.x},${c.y} ${c.w||1}×${c.h||1}${c.solid===false?' (tembus)':' solid'}`));});
+ if((wo.collisions||[]).length>20)woKids.push(woItem('…','+'+(wo.collisions.length-20)+' collision lain'));
+ (wo.quests||[]).forEach(q=>{if(q&&typeof q==='object')
+  woKids.push(woItem(q.title||q.id||'quest','quest'+(q.reward?' · hadiah '+(typeof q.reward==='object'?q.reward.coins:q.reward):'')));});
+ (wo.events||[]).forEach(e=>{if(e&&typeof e==='object')
+  woKids.push(woItem(e.id||'event','event · trigger '+(e.trigger?.type||'?')));});
+ for(const name in (wo.routes||{}))
+  woKids.push(woItem('rute '+name,(Array.isArray(wo.routes[name])?wo.routes[name].length:0)+' titik'));
+ for(const name in (wo.dialogTrees||{}))woKids.push(woItem('dialog '+name,'dialog tree'));
+ if(woKids.length||mcpVersion!==null){
+  h+=groupBtn('worldOverride','World Override'+(mcpVersion!==null?' · v'+mcpVersion:''),woKids.length);
+  h+=`<div class="kids${collapsed.has('worldOverride')?' hide':''}">`+
+   (woKids.length?woKids.join(''):woItem('(kosong)','belum ada override'))+'</div>';
  }
  h+=nodeBtn('gameplay',-1,'Gameplay & Pasar','Node');
  $('#tree').innerHTML=h;
@@ -1012,7 +1059,7 @@ $('#zoomOut').onclick=()=>{view.zoom=Math.max(0.5,view.zoom/1.2);draw();};
 $('#zoomFit').onclick=fitView;
 $('#sceneFilter').addEventListener('input',applySceneFilter);
 $('#propFilter').addEventListener('input',applyPropFilter);
-$('#collapseBtn').onclick=()=>{['districts','buildings','npcs','crops'].forEach(id=>collapsed.add(id));renderTree();};
+$('#collapseBtn').onclick=()=>{['districts','buildings','npcs','crops','worldOverride'].forEach(id=>collapsed.add(id));renderTree();};
 document.querySelector('[data-jump="world"]').onclick=()=>select('world',-1);
 addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -1097,12 +1144,17 @@ log('Tampilan terinspirasi pola Godot Editor (open source MIT); kode ditulis sen
    const r=await fetch(base()+'/api/tweak',{method,headers:{'Authorization':'Bearer '+$('mcpToken').value,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
    if(!r.ok)throw new Error('HTTP '+r.status+(r.status===401?' — token pemilik salah':'')); return r.json(); }
  $('mcpPull').onclick=async()=>{ try{$('mcpStatus').textContent='menarik…';
-   const s=await api('GET'); cfg=sanitize(s.tweak)||cfg; renderTree();renderInspector();draw();
+   const s=await api('GET'); cfg=sanitize(s.tweak)||cfg; mcpVersion=s.version;
+   renderTree();renderInspector();draw();
    save('Tweak dari MCP ✓'); $('mcpStatus').textContent='tertarik versi '+s.version+' ✓ refresh game';
-   log('Tweak ditarik dari MCP (versi '+s.version+'). Refresh game untuk melihatnya.','ok');}
+   const wo=cfg.worldOverride||{};
+   log('Tweak ditarik dari MCP (versi '+s.version+'). World Override: '+(wo.nodes?.length||0)+' node, '+
+    (wo.tiles?.length||0)+' tile, '+(wo.collisions?.length||0)+' collision, '+(wo.quests?.length||0)+' quest, '+
+    (wo.events?.length||0)+' event — lihat grup World Override di Scene. Refresh game untuk melihatnya.','ok');}
   catch(e){$('mcpStatus').textContent='gagal: '+e.message;} };
  $('mcpPush').onclick=async()=>{ try{$('mcpStatus').textContent='mendorong…';
-   const s=await api('PUT',{tweak:cfg}); $('mcpStatus').textContent='terdorong versi '+s.version+' ✓';
+   const s=await api('PUT',{tweak:cfg}); mcpVersion=s.version; renderTree();
+   $('mcpStatus').textContent='terdorong versi '+s.version+' ✓';
    log('Tweak didorong ke MCP (versi '+s.version+'). Gemini kini membaca versi ini.','ok');}
   catch(e){$('mcpStatus').textContent='gagal: '+e.message;} };
 })();
