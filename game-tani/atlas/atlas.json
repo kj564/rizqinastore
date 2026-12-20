@@ -19740,6 +19740,240 @@
    "warna": "red",
    "varian": "wide",
    "cerobong": false
+  },
+  "dekor/pot-oranye": {
+   "kelompok": "dekor-pohon",
+   "peran": "dekor pot_oranye",
+   "atlas": "atlas-dekor-pohon.png",
+   "rect": [
+    4,
+    292,
+    32,
+    40
+   ],
+   "rect_extrude": [
+    2,
+    290,
+    36,
+    44
+   ],
+   "uv": [
+    0.00390625,
+    0.5703125,
+    0.03515625,
+    0.6484375
+   ],
+   "sumber": {
+    "file": "pond-pot-fix/fix-pond-pot.py",
+    "fungsi": "largest(sheet.crop)",
+    "sheet_asli": "Outdoor Stuff Tiles.png",
+    "source_box": [
+     16,
+     112,
+     32,
+     144
+    ],
+    "native": [
+     16,
+     20
+    ],
+    "skala": 2
+   }
+  },
+  "dekor/pot-abu": {
+   "kelompok": "dekor-pohon",
+   "peran": "dekor pot_abu",
+   "atlas": "atlas-dekor-pohon.png",
+   "rect": [
+    46,
+    292,
+    32,
+    42
+   ],
+   "rect_extrude": [
+    44,
+    290,
+    36,
+    46
+   ],
+   "uv": [
+    0.044921875,
+    0.5703125,
+    0.076171875,
+    0.65234375
+   ],
+   "sumber": {
+    "file": "pond-pot-fix/fix-pond-pot.py",
+    "fungsi": "largest(sheet.crop)",
+    "sheet_asli": "Outdoor Stuff Tiles.png",
+    "source_box": [
+     32,
+     112,
+     48,
+     144
+    ],
+    "native": [
+     16,
+     21
+    ],
+    "skala": 2
+   }
+  },
+  "dekor/pot-mint": {
+   "kelompok": "dekor-pohon",
+   "peran": "dekor pot_mint",
+   "atlas": "atlas-dekor-pohon.png",
+   "rect": [
+    88,
+    292,
+    32,
+    26
+   ],
+   "rect_extrude": [
+    86,
+    290,
+    36,
+    30
+   ],
+   "uv": [
+    0.0859375,
+    0.5703125,
+    0.1171875,
+    0.62109375
+   ],
+   "sumber": {
+    "file": "pond-pot-fix/fix-pond-pot.py",
+    "fungsi": "largest(sheet.crop)",
+    "sheet_asli": "Outdoor Stuff Tiles.png",
+    "source_box": [
+     48,
+     112,
+     64,
+     144
+    ],
+    "native": [
+     16,
+     13
+    ],
+    "skala": 2
+   }
+  },
+  "dekor/pot-hijau": {
+   "kelompok": "dekor-pohon",
+   "peran": "dekor pot_hijau",
+   "atlas": "atlas-dekor-pohon.png",
+   "rect": [
+    130,
+    292,
+    32,
+    40
+   ],
+   "rect_extrude": [
+    128,
+    290,
+    36,
+    44
+   ],
+   "uv": [
+    0.126953125,
+    0.5703125,
+    0.158203125,
+    0.6484375
+   ],
+   "sumber": {
+    "file": "pond-pot-fix/fix-pond-pot.py",
+    "fungsi": "largest(sheet.crop)",
+    "sheet_asli": "Outdoor Stuff Tiles.png",
+    "source_box": [
+     64,
+     112,
+     80,
+     144
+    ],
+    "native": [
+     16,
+     20
+    ],
+    "skala": 2
+   }
+  },
+  "dekor/pot-biru": {
+   "kelompok": "dekor-pohon",
+   "peran": "dekor pot_biru",
+   "atlas": "atlas-dekor-pohon.png",
+   "rect": [
+    172,
+    292,
+    32,
+    40
+   ],
+   "rect_extrude": [
+    170,
+    290,
+    36,
+    44
+   ],
+   "uv": [
+    0.16796875,
+    0.5703125,
+    0.19921875,
+    0.6484375
+   ],
+   "sumber": {
+    "file": "pond-pot-fix/fix-pond-pot.py",
+    "fungsi": "largest(sheet.crop)",
+    "sheet_asli": "Outdoor Stuff Tiles.png",
+    "source_box": [
+     80,
+     112,
+     96,
+     144
+    ],
+    "native": [
+     16,
+     20
+    ],
+    "skala": 2
+   }
+  },
+  "dekor/pot-pink": {
+   "kelompok": "dekor-pohon",
+   "peran": "dekor pot_pink",
+   "atlas": "atlas-dekor-pohon.png",
+   "rect": [
+    214,
+    292,
+    32,
+    40
+   ],
+   "rect_extrude": [
+    212,
+    290,
+    36,
+    44
+   ],
+   "uv": [
+    0.208984375,
+    0.5703125,
+    0.240234375,
+    0.6484375
+   ],
+   "sumber": {
+    "file": "pond-pot-fix/fix-pond-pot.py",
+    "fungsi": "largest(sheet.crop)",
+    "sheet_asli": "Outdoor Stuff Tiles.png",
+    "source_box": [
+     96,
+     112,
+     112,
+     144
+    ],
+    "native": [
+     16,
+     20
+    ],
+    "skala": 2
+   }
   }
  }
 }
