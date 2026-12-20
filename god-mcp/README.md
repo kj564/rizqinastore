@@ -73,3 +73,16 @@ Jangan pernah menaruh kata sandi/token di repo atau chat.
 - Edit file: patch/write/create/delete otomatis deploy ke GitHub bila
   secret `GITHUB_TOKEN` ada; tanpa token hasil staged langsung bisa
   dimainkan di `/game` pada Worker ini (overlay index.html).
+
+## v1.4.0 hasil REA Godot MCP (grup A/B)
+- 6 tools baru (total 71), pola saja tanpa kode repo lain/kode arbitrer:
+  `map_render_ascii` (ASCII ala DjinnFoundry), `tile_flood_fill`
+  (atomik, maxCells, dry_run), `map_generate` seeded
+  village/forest/path mode preview/apply ke worldOverride,
+  `batch_mutate` atomik maks 64 ops + dry_run (pola RQL IvanMurzak),
+  `map_preview_png` screenshot skematik (bukan render game asli),
+  `sprite_qa` provenance + QA `unreviewed|needs_review` tidak pernah
+  approved (pola MCPBytes; `sprite_create` menerima source/seed,
+  prompt tidak disimpan, `sprite_export` menyertakan QA).
+- Auth OAuth/Bearer, versi/history/rollback, batas node/tile/collision
+  tetap sama; mutasi gagal satu = tidak ada yang tersimpan.
