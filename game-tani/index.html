@@ -2517,14 +2517,14 @@ try{const d=T.world.treeDensity;const orig=FG_ENTS.slice();
    tweak.worldOverride {nodes,tiles,collisions,routes,quests,dialogTrees,events}
    Semua defensif: kosong/rusak = game seperti semula, save utama tidak disentuh
    (status event sekali-per-hari di kunci localStorage terpisah). */
-const WO_EMPTY=()=>({nodes:[],tiles:[],collisions:[],routes:{},quests:[],dialogTrees:{},events:[]});
+const WO_EMPTY=()=>({nodes:[],tiles:[],collisions:[],routes:{},quests:[],dialogTrees:{},events:[],sprites:{}});
 const WO_TILE_KINDS={jalan:'jalan',road:'jalan',path:'jalan',rumput:'rumput',grass:'rumput',
  air:'air',water:'air',ladang:'ladang',field:'ladang',farm:'ladang',jembatan:'jembatan',
  bridge:'jembatan',pasir:'pasir',sand:'pasir',batu:'batu',stone:'batu',rock:'batu'};
 const WO_NODE_TYPES={pohon:'pohon',tree:'pohon',bunga:'bunga',flower:'bunga',lampu:'lampu',
  lamp:'lampu',bangku:'bangku',bench:'bangku',papan:'papan',sign:'papan',sumur:'sumur',
  well:'sumur',tenda:'tenda',tent:'tenda',pagar:'pagar',fence:'pagar',batu:'batu',rock:'batu',
- stone:'batu',rumah:'rumah','rumah kecil':'rumah',house:'rumah',hut:'rumah'};
+ stone:'batu',rumah:'rumah','rumah kecil':'rumah',house:'rumah',hut:'rumah',sprite:'sprite',decoration:'sprite',prop:'sprite'};
 const woObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const woNum=(v,lo,hi)=>{if(v===null||v===''||typeof v==='boolean')return null;v=+v;return isFinite(v)?Math.min(hi,Math.max(lo,v)):null;};
 const woKeyOk=k=>k&&k!=='__proto__'&&k!=='constructor'&&k!=='prototype';
@@ -2535,7 +2535,8 @@ function woNode(raw,i){
  const p=woObj(raw.props)?raw.props:{};
  return{id:strS(raw.id,'wo-'+i,60)||('wo-'+i),type,name:strS(raw.name,'',60),x,y,
   props:{color:/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:null,
-   scale:clampN(p.scale,0.4,3,1),label:strS(p.label||p.text,'',60),solid:p.solid===true}};
+   scale:clampN(p.scale,0.25,4,1),label:strS(p.label||p.text,'',60),solid:p.solid===true,
+   sprite:strS(p.sprite,'',64)||null}};
 }
 function woSanitize(raw){
  const wo=WO_EMPTY(); if(!woObj(raw))return wo;
@@ -2574,6 +2575,13 @@ function woSanitize(raw){
    .filter(a=>['dialog','toast','reward','coins','spawn'].includes(a.type)):[];
   if(actions.length)wo.events.push({id:strS(e.id,'event-'+wo.events.length,60),
    trigger:{type:tt,value:e.trigger.value},actions}); }
+ if(woObj(raw.sprites))for(const id of Object.keys(raw.sprites).slice(0,32)){
+  if(!woKeyOk(id))continue; const sp=raw.sprites[id]; if(!woObj(sp))continue;
+  const du=String(sp.dataUrl||'');
+  if(!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(du)||du.length>400000)continue;
+  wo.sprites[strS(id,'',64)]={width:clampN(sp.width,1,128,32),height:clampN(sp.height,1,128,32),
+   frames:Math.round(clampN(sp.frames,1,32,1)),cols:Math.round(clampN(sp.cols,1,32,1)),
+   rows:Math.round(clampN(sp.rows,1,32,1)),durationMs:clampN(sp.durationMs,20,5000,200),dataUrl:du}; }
  return wo;
 }
 let WO=WO_EMPTY();
@@ -2732,6 +2740,18 @@ function woDrawNode(c,n){
   c.fillStyle='#7a4a2b';c.fillRect(cx-8*s,base-28*s,16*s,28*s);
   c.fillStyle='#bfe3f5';c.fillRect(cx-28*s,base-34*s,13*s,13*s);c.fillRect(cx+15*s,base-34*s,13*s,13*s);
   c.strokeStyle='rgba(90,60,30,.6)';c.strokeRect(cx-34*s,base-44*s,68*s,44*s);
+ }
+ if(n.type==='sprite'&&n.props.sprite&&WO.sprites[n.props.sprite]){
+  const sp=WO.sprites[n.props.sprite];
+  if(!sp._img){sp._img=new Image();sp._img.src=sp.dataUrl;}
+  if(sp._img.complete&&sp._img.naturalWidth){
+   const fi=sp.frames>1?Math.floor(Date.now()/sp.durationMs)%sp.frames:0;
+   const sx=(fi%sp.cols)*sp.width,sy=Math.floor(fi/sp.cols)*sp.height;
+   const dw=sp.width*1.5*s,dh=sp.height*1.5*s;
+   c.imageSmoothingEnabled=false;
+   c.drawImage(sp._img,sx,sy,sp.width,sp.height,cx-dw/2,base-dh,dw,dh);
+   c.imageSmoothingEnabled=true;
+  }
  }
  if(n.props.label&&n.type!=='papan'){
   c.font='700 13px sans-serif';c.textAlign='center';c.textBaseline='middle';
