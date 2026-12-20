@@ -1,0 +1,3483 @@
+{
+ "ui-9slice": {
+  "file": "atlas-ui-9slice.png",
+  "size": [
+   256,
+   1024
+  ],
+  "frames": {
+   "panel": {
+    "frame": [
+     4,
+     4,
+     192,
+     192
+    ],
+    "role": "panel besar",
+    "sha256": "d4e46cadb8a39f356aebccc7ae2ada6e9c8c7270c4f5e9b27319f5114ae2f8ab",
+    "uv": [
+     0.015625,
+     0.00390625,
+     0.75,
+     0.1875
+    ],
+    "nineSliceBorder": [
+     24,
+     24,
+     24,
+     24
+    ],
+    "repeat": "repeat round"
+   },
+   "panel-small": {
+    "frame": [
+     4,
+     202,
+     144,
+     144
+    ],
+    "role": "panel kecil",
+    "sha256": "86ebc8ec497e773e58b7580d08b2d280c58b21379555489be7cff48abad922d8",
+    "uv": [
+     0.015625,
+     0.197265625,
+     0.5625,
+     0.140625
+    ],
+    "nineSliceBorder": [
+     24,
+     24,
+     24,
+     24
+    ],
+    "repeat": "repeat round"
+   },
+   "holo": {
+    "frame": [
+     4,
+     352,
+     144,
+     144
+    ],
+    "role": "panel hologram quest",
+    "sha256": "406490cb27efba58ee9595f6351cadc93410c979cdccc0dc322d4c159751d2cb",
+    "uv": [
+     0.015625,
+     0.34375,
+     0.5625,
+     0.140625
+    ],
+    "nineSliceBorder": [
+     24,
+     24,
+     24,
+     24
+    ],
+    "repeat": "repeat round"
+   },
+   "dialog": {
+    "frame": [
+     154,
+     352,
+     96,
+     64
+    ],
+    "role": "dialog",
+    "sha256": "e963ed0ed7e86a7651d2a01230238b745ec6a83649d7bbc07c7472243d843bec",
+    "uv": [
+     0.6015625,
+     0.34375,
+     0.375,
+     0.0625
+    ],
+    "nineSliceBorder": [
+     14,
+     16,
+     14,
+     16
+    ],
+    "repeat": "repeat round"
+   },
+   "dialog-wood": {
+    "frame": [
+     4,
+     502,
+     96,
+     64
+    ],
+    "role": "dialog kayu",
+    "sha256": "a14c801927a748dc6cfbfaf0c18a833b3f2acd77096abfae2e5cb0c4556f60f8",
+    "uv": [
+     0.015625,
+     0.490234375,
+     0.375,
+     0.0625
+    ],
+    "nineSliceBorder": [
+     14,
+     16,
+     14,
+     16
+    ],
+    "repeat": "repeat round"
+   },
+   "dialog-holo": {
+    "frame": [
+     106,
+     502,
+     96,
+     64
+    ],
+    "role": "dialog hologram",
+    "sha256": "b1257731b6cc881a6ced7f48327bfc0eff40c3464a1655df2eaefe1224781cb1",
+    "uv": [
+     0.4140625,
+     0.490234375,
+     0.375,
+     0.0625
+    ],
+    "nineSliceBorder": [
+     14,
+     16,
+     14,
+     16
+    ],
+    "repeat": "repeat round"
+   },
+   "btn": {
+    "frame": [
+     4,
+     696,
+     128,
+     44
+    ],
+    "role": "tombol",
+    "sha256": "ba51c350e1af454a2602f96ec155fb0e89a84eb194935472b571dc5d2e2730a2",
+    "uv": [
+     0.015625,
+     0.6796875,
+     0.5,
+     0.04296875
+    ],
+    "nineSliceBorder": [
+     10,
+     28,
+     10,
+     28
+    ],
+    "repeat": "repeat round"
+   },
+   "btn-hover": {
+    "frame": [
+     4,
+     746,
+     128,
+     44
+    ],
+    "role": "tombol hover",
+    "sha256": "0b6af48e04cedaa2254d0c9de4fe7c17414d41cf9421677c93b0089f9157cbf5",
+    "uv": [
+     0.015625,
+     0.728515625,
+     0.5,
+     0.04296875
+    ],
+    "nineSliceBorder": [
+     10,
+     28,
+     10,
+     28
+    ],
+    "repeat": "repeat round"
+   },
+   "btn-gold": {
+    "frame": [
+     4,
+     796,
+     128,
+     44
+    ],
+    "role": "tombol emas",
+    "sha256": "48db48ee293c7c3ddf67842644d16dcbbfa6d9c249b506ec66f2b78039b1aa2f",
+    "uv": [
+     0.015625,
+     0.77734375,
+     0.5,
+     0.04296875
+    ],
+    "nineSliceBorder": [
+     10,
+     28,
+     10,
+     28
+    ],
+    "repeat": "repeat round"
+   },
+   "btn-red": {
+    "frame": [
+     4,
+     846,
+     128,
+     44
+    ],
+    "role": "tombol merah",
+    "sha256": "7d86414d059c3521c6a883be6a19b933847bdc71f2c0e32270c50e41e0e831d3",
+    "uv": [
+     0.015625,
+     0.826171875,
+     0.5,
+     0.04296875
+    ],
+    "nineSliceBorder": [
+     10,
+     28,
+     10,
+     28
+    ],
+    "repeat": "repeat round"
+   },
+   "btn-red-hover": {
+    "frame": [
+     4,
+     896,
+     128,
+     44
+    ],
+    "role": "tombol merah hover",
+    "sha256": "55bba33545e950f491720ca1549aa6fe693e230351280f6fc22482924268ed5e",
+    "uv": [
+     0.015625,
+     0.875,
+     0.5,
+     0.04296875
+    ],
+    "nineSliceBorder": [
+     10,
+     28,
+     10,
+     28
+    ],
+    "repeat": "repeat round"
+   },
+   "btn-small": {
+    "frame": [
+     138,
+     896,
+     96,
+     36
+    ],
+    "role": "tombol kecil/rail",
+    "sha256": "c51655d470e8eabf4236cada4202a9d01275dc7544e5f11b61c6d270e18d6aac",
+    "uv": [
+     0.5390625,
+     0.875,
+     0.375,
+     0.03515625
+    ],
+    "nineSliceBorder": [
+     8,
+     20,
+     8,
+     20
+    ],
+    "repeat": "repeat round"
+   },
+   "btn-small-hover": {
+    "frame": [
+     4,
+     946,
+     96,
+     36
+    ],
+    "role": "tombol kecil hover",
+    "sha256": "6c45450f4a19a2b2119b8b3bf415d7529e2b182b4cbc379d8040d39c5cf6e02a",
+    "uv": [
+     0.015625,
+     0.923828125,
+     0.375,
+     0.03515625
+    ],
+    "nineSliceBorder": [
+     8,
+     20,
+     8,
+     20
+    ],
+    "repeat": "repeat round"
+   },
+   "plaque": {
+    "frame": [
+     4,
+     642,
+     160,
+     48
+    ],
+    "role": "plakat judul",
+    "sha256": "d1d0a6509d1c867a10db0b5d681a2300b62e0de513636fc0a86302e43938e312",
+    "uv": [
+     0.015625,
+     0.626953125,
+     0.625,
+     0.046875
+    ],
+    "nineSliceBorder": [
+     12,
+     36,
+     12,
+     36
+    ],
+    "repeat": "repeat round"
+   },
+   "slot64": {
+    "frame": [
+     4,
+     572,
+     64,
+     64
+    ],
+    "role": "slot hotbar",
+    "sha256": "000849d53297e2111b5dc88f4756e4ab16768be88edb5b19b696c320d7d2e0b5",
+    "uv": [
+     0.015625,
+     0.55859375,
+     0.25,
+     0.0625
+    ],
+    "nineSliceBorder": [
+     14,
+     16,
+     14,
+     16
+    ],
+    "repeat": "repeat round"
+   },
+   "slot64-sel": {
+    "frame": [
+     74,
+     572,
+     64,
+     64
+    ],
+    "role": "slot terpilih",
+    "sha256": "f6d7c570b97d491d087c59fa4dd03ad075945a5c95158ea1c08003ca89bcde75",
+    "uv": [
+     0.2890625,
+     0.55859375,
+     0.25,
+     0.0625
+    ],
+    "nineSliceBorder": [
+     14,
+     16,
+     14,
+     16
+    ],
+    "repeat": "repeat round"
+   }
+  }
+ },
+ "ui-ikon-hud": {
+  "file": "atlas-ui-ikon-hud.png",
+  "size": [
+   512,
+   64
+  ],
+  "frames": {
+   "coin": {
+    "frame": [
+     4,
+     4,
+     16,
+     16
+    ],
+    "role": "ikon koin HUD",
+    "sha256": "a0b272b9d2d5d0f6cc7e3726dedd64894746433374c8adabf5aa30a9d3b452ce",
+    "uv": [
+     0.0078125,
+     0.0625,
+     0.03125,
+     0.25
+    ],
+    "native": [
+     10,
+     12
+    ],
+    "cell": 16
+   },
+   "heart": {
+    "frame": [
+     26,
+     4,
+     16,
+     16
+    ],
+    "role": "ikon hati HUD",
+    "sha256": "37a5d284a3652e4c147115273930339b54b7cdf26d23726209c49e69761ca49f",
+    "uv": [
+     0.05078125,
+     0.0625,
+     0.03125,
+     0.25
+    ],
+    "native": [
+     12,
+     12
+    ],
+    "cell": 16
+   },
+   "sun": {
+    "frame": [
+     48,
+     4,
+     16,
+     16
+    ],
+    "role": "ikon matahari HUD",
+    "sha256": "6ec43eb9000bb99f1d3b241a32257c535bc90666454af2bbb69bdb48dba07098",
+    "uv": [
+     0.09375,
+     0.0625,
+     0.03125,
+     0.25
+    ],
+    "native": [
+     18,
+     17
+    ],
+    "cell": 16
+   },
+   "rain": {
+    "frame": [
+     70,
+     4,
+     16,
+     16
+    ],
+    "role": "ikon hujan HUD",
+    "sha256": "91ea6b94b3eb625e4cdbd3f50e43ea61eabb88c8f6927a5fd2053edc2e51cb1f",
+    "uv": [
+     0.13671875,
+     0.0625,
+     0.03125,
+     0.25
+    ],
+    "native": [
+     18,
+     17
+    ],
+    "cell": 16
+   },
+   "ikon-sp-icon-game": {
+    "frame": [
+     92,
+     4,
+     16,
+     16
+    ],
+    "role": "ikon HUD/menu 16",
+    "sha256": "b1539ed2c36119d3e11ecf7d549d10d0894d6580b259305edd0d8a95aeee0406",
+    "uv": [
+     0.1796875,
+     0.0625,
+     0.03125,
+     0.25
+    ],
+    "cell": 16
+   },
+   "ikon-sp-icon-chat": {
+    "frame": [
+     114,
+     4,
+     16,
+     16
+    ],
+    "role": "ikon HUD/menu 16",
+    "sha256": "96ce50a78415e7adec9589791a382316c2f02093d650a0216ae97270d81aeded",
+    "uv": [
+     0.22265625,
+     0.0625,
+     0.03125,
+     0.25
+    ],
+    "cell": 16
+   },
+   "ikon-sp-icon-gear": {
+    "frame": [
+     136,
+     4,
+     16,
+     16
+    ],
+    "role": "ikon HUD/menu 16",
+    "sha256": "f921b89bfb9b981d745aa9666b58c92c2a86464d5b78aafb9087e9b68cc506d0",
+    "uv": [
+     0.265625,
+     0.0625,
+     0.03125,
+     0.25
+    ],
+    "cell": 16
+   },
+   "ikon-sp-icon-star": {
+    "frame": [
+     158,
+     4,
+     16,
+     16
+    ],
+    "role": "ikon HUD/menu 16",
+    "sha256": "c543e70fdf53bb2b9569005ba6c3c0fb626a2e58c61e916a8fcacc1870a906b5",
+    "uv": [
+     0.30859375,
+     0.0625,
+     0.03125,
+     0.25
+    ],
+    "cell": 16
+   },
+   "ikon-sp-icon-cart": {
+    "frame": [
+     180,
+     4,
+     16,
+     16
+    ],
+    "role": "ikon HUD/menu 16",
+    "sha256": "6ed37da62f933539128eb2ef3e0e58f5d4086e16f2bfc6f2d789b947ff5c284a",
+    "uv": [
+     0.3515625,
+     0.0625,
+     0.03125,
+     0.25
+    ],
+    "cell": 16
+   },
+   "ikon-sp-icon-trophy": {
+    "frame": [
+     202,
+     4,
+     16,
+     16
+    ],
+    "role": "ikon HUD/menu 16",
+    "sha256": "4a1d14dfc9bdc6e8a703581817977a42878f73c811570f50e43c71f83a89d29e",
+    "uv": [
+     0.39453125,
+     0.0625,
+     0.03125,
+     0.25
+    ],
+    "cell": 16
+   },
+   "ikon-sp-icon-crown": {
+    "frame": [
+     224,
+     4,
+     16,
+     16
+    ],
+    "role": "ikon HUD/menu 16",
+    "sha256": "9e10642d424b50acd0d9ffcef8a74af92e8c999f7f88725f7ad5abde8f844059",
+    "uv": [
+     0.4375,
+     0.0625,
+     0.03125,
+     0.25
+    ],
+    "cell": 16
+   },
+   "ikon-sp-icon-home": {
+    "frame": [
+     246,
+     4,
+     16,
+     16
+    ],
+    "role": "ikon HUD/menu 16",
+    "sha256": "e9c8a86c03cade3a1e2dba8d908a963d1f09bb9027a2ebe7e7b08cda9d82e5d9",
+    "uv": [
+     0.48046875,
+     0.0625,
+     0.03125,
+     0.25
+    ],
+    "cell": 16
+   },
+   "ikon-sp-icon-check": {
+    "frame": [
+     268,
+     4,
+     16,
+     16
+    ],
+    "role": "ikon HUD/menu 16",
+    "sha256": "b588524989394b07496677a793e2154139a5fd737171bc3a3c8d620712398575",
+    "uv": [
+     0.5234375,
+     0.0625,
+     0.03125,
+     0.25
+    ],
+    "cell": 16
+   },
+   "ikon-sp-icon-x": {
+    "frame": [
+     4,
+     26,
+     16,
+     16
+    ],
+    "role": "ikon HUD/menu 16",
+    "sha256": "fb4179c9d370cfa8f8bc10d345b80a82e8e5c474fedf785059bf70dcc604481b",
+    "uv": [
+     0.0078125,
+     0.40625,
+     0.03125,
+     0.25
+    ],
+    "cell": 16
+   },
+   "ikon-sp-icon-plus": {
+    "frame": [
+     26,
+     26,
+     16,
+     16
+    ],
+    "role": "ikon HUD/menu 16",
+    "sha256": "3f9dbac85a1df1c6ae17ab33aeb8b082bb91a9e7bff1557db0341a5ba8c3155e",
+    "uv": [
+     0.05078125,
+     0.40625,
+     0.03125,
+     0.25
+    ],
+    "cell": 16
+   },
+   "ikon-sp-icon-coin2": {
+    "frame": [
+     48,
+     26,
+     16,
+     16
+    ],
+    "role": "ikon HUD/menu 16",
+    "sha256": "9604591bc746efea884b0c984afa779395c3eb239880f6ee5913efe16e269532",
+    "uv": [
+     0.09375,
+     0.40625,
+     0.03125,
+     0.25
+    ],
+    "cell": 16
+   },
+   "cursor": {
+    "frame": [
+     70,
+     26,
+     32,
+     32
+    ],
+    "role": "kursor",
+    "sha256": "1edb496ecc7308c7585a0640199032aee3cbb89ce5ce9d35fe01e66b5d1e8330",
+    "uv": [
+     0.13671875,
+     0.40625,
+     0.0625,
+     0.5
+    ],
+    "cell": 32
+   }
+  }
+ },
+ "font-color": {
+  "file": "atlas-font-color.png",
+  "size": [
+   512,
+   256
+  ],
+  "frames": {
+   "glyph-0020": {
+    "frame": [
+     4,
+     4,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "e80232b4d18d0bb7e794be263ba937626f383f9917d4b8a737ba893a8f752293",
+    "uv": [
+     0.0078125,
+     0.015625,
+     0.046875,
+     0.125
+    ],
+    "char": " ",
+    "advance": 24
+   },
+   "glyph-0041": {
+    "frame": [
+     34,
+     4,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "85d70dbc23eaa8c450faaebaad33bd6a470df94a25d823d19babeb70726ae6f1",
+    "uv": [
+     0.06640625,
+     0.015625,
+     0.046875,
+     0.125
+    ],
+    "char": "A",
+    "advance": 24
+   },
+   "glyph-0042": {
+    "frame": [
+     64,
+     4,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "ab064e761cc803298a1ff1f2a13cb4d3c157b853272247106cfdbfd77ad1c08e",
+    "uv": [
+     0.125,
+     0.015625,
+     0.046875,
+     0.125
+    ],
+    "char": "B",
+    "advance": 24
+   },
+   "glyph-0043": {
+    "frame": [
+     94,
+     4,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "b394d6dcddf3e9a236d25de084eac4a662f9de0259070781c07b6d47ccb8ff49",
+    "uv": [
+     0.18359375,
+     0.015625,
+     0.046875,
+     0.125
+    ],
+    "char": "C",
+    "advance": 24
+   },
+   "glyph-0044": {
+    "frame": [
+     124,
+     4,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "dc14985cfd06847dfac98894b299153c3f38f0958d1cd50625c43939c16e2c51",
+    "uv": [
+     0.2421875,
+     0.015625,
+     0.046875,
+     0.125
+    ],
+    "char": "D",
+    "advance": 24
+   },
+   "glyph-0045": {
+    "frame": [
+     154,
+     4,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "6e925bffc40bf6615b0b23903b522b9e203e357131209a3fce2545f34a2fadd0",
+    "uv": [
+     0.30078125,
+     0.015625,
+     0.046875,
+     0.125
+    ],
+    "char": "E",
+    "advance": 24
+   },
+   "glyph-0046": {
+    "frame": [
+     184,
+     4,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "996cc771d021b1efb5b32198acf2bde1765f0c3ebdca52287f5a47584c8710d6",
+    "uv": [
+     0.359375,
+     0.015625,
+     0.046875,
+     0.125
+    ],
+    "char": "F",
+    "advance": 24
+   },
+   "glyph-0047": {
+    "frame": [
+     214,
+     4,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "98a0f97068425e03823112a603a1e7d7531a185e5807f1b610b2dcc9e7f45724",
+    "uv": [
+     0.41796875,
+     0.015625,
+     0.046875,
+     0.125
+    ],
+    "char": "G",
+    "advance": 24
+   },
+   "glyph-0048": {
+    "frame": [
+     244,
+     4,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "fa34b6e1865999b2efae5bf72f24a1c50ced3db51fe05231b43db343f96b302a",
+    "uv": [
+     0.4765625,
+     0.015625,
+     0.046875,
+     0.125
+    ],
+    "char": "H",
+    "advance": 24
+   },
+   "glyph-0049": {
+    "frame": [
+     274,
+     4,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "bb2c107148c8e16c143509b982d5938f439235a8c80068e84e5f3af709216610",
+    "uv": [
+     0.53515625,
+     0.015625,
+     0.046875,
+     0.125
+    ],
+    "char": "I",
+    "advance": 24
+   },
+   "glyph-004A": {
+    "frame": [
+     304,
+     4,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "41862a3fe9f72ea2edb8c6c06fd26e48796c99a7113ccb15b5085e09425e3db9",
+    "uv": [
+     0.59375,
+     0.015625,
+     0.046875,
+     0.125
+    ],
+    "char": "J",
+    "advance": 24
+   },
+   "glyph-004B": {
+    "frame": [
+     4,
+     42,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "e31acfb29abf6749d0838f28c3cba145e3c5ef2329946a77089aa2d6492a3d17",
+    "uv": [
+     0.0078125,
+     0.1640625,
+     0.046875,
+     0.125
+    ],
+    "char": "K",
+    "advance": 24
+   },
+   "glyph-004C": {
+    "frame": [
+     34,
+     42,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "3ad27140849477cd74015faac8046d359f6e01ae772543afb60492fe4c538362",
+    "uv": [
+     0.06640625,
+     0.1640625,
+     0.046875,
+     0.125
+    ],
+    "char": "L",
+    "advance": 24
+   },
+   "glyph-004D": {
+    "frame": [
+     64,
+     42,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "8971d6ed7f8f92ed44ea0f6b1af9f806b9fc8c542d58c202bf496dc11a0a8b13",
+    "uv": [
+     0.125,
+     0.1640625,
+     0.046875,
+     0.125
+    ],
+    "char": "M",
+    "advance": 24
+   },
+   "glyph-004E": {
+    "frame": [
+     94,
+     42,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "a04dfe25d2fb2ef6268491a4893a54fe23626e9647d9a33902ed89e41b677f12",
+    "uv": [
+     0.18359375,
+     0.1640625,
+     0.046875,
+     0.125
+    ],
+    "char": "N",
+    "advance": 24
+   },
+   "glyph-004F": {
+    "frame": [
+     124,
+     42,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "fc4b905f65fa4ddbd75a497890e2b70d665848e0dfd7eb11a198be7450f58ce3",
+    "uv": [
+     0.2421875,
+     0.1640625,
+     0.046875,
+     0.125
+    ],
+    "char": "O",
+    "advance": 24
+   },
+   "glyph-0050": {
+    "frame": [
+     154,
+     42,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "73f9e783b960b452f1b41e0ed768773903fa04272437bfab05ccb14717720d2d",
+    "uv": [
+     0.30078125,
+     0.1640625,
+     0.046875,
+     0.125
+    ],
+    "char": "P",
+    "advance": 24
+   },
+   "glyph-0051": {
+    "frame": [
+     184,
+     42,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "64dd97277e0897bfff7e19ed646d79dc9f66daf35cb47d8d651e73bde63ba589",
+    "uv": [
+     0.359375,
+     0.1640625,
+     0.046875,
+     0.125
+    ],
+    "char": "Q",
+    "advance": 24
+   },
+   "glyph-0052": {
+    "frame": [
+     214,
+     42,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "2ba6cb3f9ac668f1c17b794f634d80d230e27f22216d71524d3bb9ceabe17587",
+    "uv": [
+     0.41796875,
+     0.1640625,
+     0.046875,
+     0.125
+    ],
+    "char": "R",
+    "advance": 24
+   },
+   "glyph-0053": {
+    "frame": [
+     244,
+     42,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "f0d8ce3f06ff13e6f4f6a9aa939c493c9032c9b51ef68a422185b760e8533627",
+    "uv": [
+     0.4765625,
+     0.1640625,
+     0.046875,
+     0.125
+    ],
+    "char": "S",
+    "advance": 24
+   },
+   "glyph-0054": {
+    "frame": [
+     274,
+     42,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "58a2c0d81a63099f36ac6697f1b8d6e0cac75fb01f742130c04e91ba276c96ff",
+    "uv": [
+     0.53515625,
+     0.1640625,
+     0.046875,
+     0.125
+    ],
+    "char": "T",
+    "advance": 24
+   },
+   "glyph-0055": {
+    "frame": [
+     304,
+     42,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "3432a6903f5dc830fafbe0a096995c4d2f7b1a23af4ea9bb5dbd076b11e87934",
+    "uv": [
+     0.59375,
+     0.1640625,
+     0.046875,
+     0.125
+    ],
+    "char": "U",
+    "advance": 24
+   },
+   "glyph-0056": {
+    "frame": [
+     4,
+     80,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "18469856728b6ecb54e9c13ef5efe67c2e521d734e704f3ae4a0a4c7a5453374",
+    "uv": [
+     0.0078125,
+     0.3125,
+     0.046875,
+     0.125
+    ],
+    "char": "V",
+    "advance": 24
+   },
+   "glyph-0057": {
+    "frame": [
+     34,
+     80,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "5be1b7c6b8f8a6a6f7211cab4935c518b923bc2200bfcd833a9f384d3cb36482",
+    "uv": [
+     0.06640625,
+     0.3125,
+     0.046875,
+     0.125
+    ],
+    "char": "W",
+    "advance": 24
+   },
+   "glyph-0058": {
+    "frame": [
+     64,
+     80,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "59c0406a9980bb7f63b83ded051fba49741e2ba11c088bb46749cb43db739dff",
+    "uv": [
+     0.125,
+     0.3125,
+     0.046875,
+     0.125
+    ],
+    "char": "X",
+    "advance": 24
+   },
+   "glyph-0059": {
+    "frame": [
+     94,
+     80,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "f107a9a694a0c6370283892ccc8e47c33d67d75330f8b9123ff6632e549ec7c4",
+    "uv": [
+     0.18359375,
+     0.3125,
+     0.046875,
+     0.125
+    ],
+    "char": "Y",
+    "advance": 24
+   },
+   "glyph-005A": {
+    "frame": [
+     124,
+     80,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "390acb41c91c74a8d46ada7bb61d3298ef5d6a8775f9d87448aee028903f4b7d",
+    "uv": [
+     0.2421875,
+     0.3125,
+     0.046875,
+     0.125
+    ],
+    "char": "Z",
+    "advance": 24
+   },
+   "glyph-0030": {
+    "frame": [
+     154,
+     80,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "3158d2447735c897069fc3789fd37428e8b752192f8e0f69e78e3923f787dd04",
+    "uv": [
+     0.30078125,
+     0.3125,
+     0.046875,
+     0.125
+    ],
+    "char": "0",
+    "advance": 24
+   },
+   "glyph-0031": {
+    "frame": [
+     184,
+     80,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "67d340253aa74df0c8f97f6fa35f08d11d8b06c9d501ef93eb590d105c6e6ccf",
+    "uv": [
+     0.359375,
+     0.3125,
+     0.046875,
+     0.125
+    ],
+    "char": "1",
+    "advance": 24
+   },
+   "glyph-0032": {
+    "frame": [
+     214,
+     80,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "76a301ef0457c2be65b13f99a26536d8d35c51a2c998d843688fc545a9a38f55",
+    "uv": [
+     0.41796875,
+     0.3125,
+     0.046875,
+     0.125
+    ],
+    "char": "2",
+    "advance": 24
+   },
+   "glyph-0033": {
+    "frame": [
+     244,
+     80,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "063b9c29d93c3fb6ea0f2b74cbe0a5ee468b78ff188b3c3cfcdb51f9a3a61c17",
+    "uv": [
+     0.4765625,
+     0.3125,
+     0.046875,
+     0.125
+    ],
+    "char": "3",
+    "advance": 24
+   },
+   "glyph-0034": {
+    "frame": [
+     274,
+     80,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "5e10a8524f139e1c54e9f459018ba14634738a0dca67754fa0004d0ed75d39ca",
+    "uv": [
+     0.53515625,
+     0.3125,
+     0.046875,
+     0.125
+    ],
+    "char": "4",
+    "advance": 24
+   },
+   "glyph-0035": {
+    "frame": [
+     304,
+     80,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "741d6965cac38ab91c24f97f1ec79d004aa3e331d63f125240f0eeb35b367fab",
+    "uv": [
+     0.59375,
+     0.3125,
+     0.046875,
+     0.125
+    ],
+    "char": "5",
+    "advance": 24
+   },
+   "glyph-0036": {
+    "frame": [
+     4,
+     118,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "d6a07e49fd2ad2f0f67107b218fabb4c0b4073bf5540a4f84c48c0e13b11452b",
+    "uv": [
+     0.0078125,
+     0.4609375,
+     0.046875,
+     0.125
+    ],
+    "char": "6",
+    "advance": 24
+   },
+   "glyph-0037": {
+    "frame": [
+     34,
+     118,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "45e637dff5c21520d6d7e6bbce60cb367d6c40ab0ee7bae2024dd6676bb932a1",
+    "uv": [
+     0.06640625,
+     0.4609375,
+     0.046875,
+     0.125
+    ],
+    "char": "7",
+    "advance": 24
+   },
+   "glyph-0038": {
+    "frame": [
+     64,
+     118,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "744c4f18dc64cc575e636d569820b735ea585fd68cab2d888d8500465d72530e",
+    "uv": [
+     0.125,
+     0.4609375,
+     0.046875,
+     0.125
+    ],
+    "char": "8",
+    "advance": 24
+   },
+   "glyph-0039": {
+    "frame": [
+     94,
+     118,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "423b3e4690cbc1704d1ece886596a8dc4f6d277d08a664992ff48b28cbeb85b2",
+    "uv": [
+     0.18359375,
+     0.4609375,
+     0.046875,
+     0.125
+    ],
+    "char": "9",
+    "advance": 24
+   },
+   "glyph-002E": {
+    "frame": [
+     124,
+     118,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "60feab424a779cbe59cadc07715440a2ca5550cdbdd23f491a2865dd54587404",
+    "uv": [
+     0.2421875,
+     0.4609375,
+     0.046875,
+     0.125
+    ],
+    "char": ".",
+    "advance": 24
+   },
+   "glyph-002C": {
+    "frame": [
+     154,
+     118,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "5515c71514d40fa07ba63c72bc66d0fc57593c060c2ee22f70cbf92bcb1a551a",
+    "uv": [
+     0.30078125,
+     0.4609375,
+     0.046875,
+     0.125
+    ],
+    "char": ",",
+    "advance": 24
+   },
+   "glyph-0021": {
+    "frame": [
+     184,
+     118,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "11c35a29c8ea4bc701622d809a4fd55a6e3706c1664ac869a919a4ba2f8577d8",
+    "uv": [
+     0.359375,
+     0.4609375,
+     0.046875,
+     0.125
+    ],
+    "char": "!",
+    "advance": 24
+   },
+   "glyph-003F": {
+    "frame": [
+     214,
+     118,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "e07dc58cb2d1c65884a78368545bee80f71c388ab6e577cc37f445df5bf61485",
+    "uv": [
+     0.41796875,
+     0.4609375,
+     0.046875,
+     0.125
+    ],
+    "char": "?",
+    "advance": 24
+   },
+   "glyph-0027": {
+    "frame": [
+     244,
+     118,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "af29f3148717389eb8460aa80ffc13673a77f161e6773f8b6a9bcbfde71ae4b5",
+    "uv": [
+     0.4765625,
+     0.4609375,
+     0.046875,
+     0.125
+    ],
+    "char": "'",
+    "advance": 24
+   },
+   "glyph-0022": {
+    "frame": [
+     274,
+     118,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "6f65364080d6358debbec52b66b56e1b3531d1c0c38c03b898ee6b72684496de",
+    "uv": [
+     0.53515625,
+     0.4609375,
+     0.046875,
+     0.125
+    ],
+    "char": "\"",
+    "advance": 24
+   },
+   "glyph-002D": {
+    "frame": [
+     304,
+     118,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "645440200fc13a0003741eff497ba2e2a0656678c7807e6df0c912a90ac57896",
+    "uv": [
+     0.59375,
+     0.4609375,
+     0.046875,
+     0.125
+    ],
+    "char": "-",
+    "advance": 24
+   },
+   "glyph-003A": {
+    "frame": [
+     4,
+     156,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "e8b49e4c81524023a7e43b082a8475ed7952c6b909e5ea5fa58ecfb589c69fae",
+    "uv": [
+     0.0078125,
+     0.609375,
+     0.046875,
+     0.125
+    ],
+    "char": ":",
+    "advance": 24
+   },
+   "glyph-003B": {
+    "frame": [
+     34,
+     156,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "dedb397b2c38d48e75635b31781a5ae0762c11a3793fd13cfe1ab86323b47688",
+    "uv": [
+     0.06640625,
+     0.609375,
+     0.046875,
+     0.125
+    ],
+    "char": ";",
+    "advance": 24
+   },
+   "glyph-0028": {
+    "frame": [
+     64,
+     156,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "a2786bb41e7a9a48d77717fec0acdbb89c0dcf0423e99aaf971fa153c6d3dbfc",
+    "uv": [
+     0.125,
+     0.609375,
+     0.046875,
+     0.125
+    ],
+    "char": "(",
+    "advance": 24
+   },
+   "glyph-0029": {
+    "frame": [
+     94,
+     156,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "a310bdd2e82c468c1cfe3bf491904f9dcd4a7bfdec16e9805c710ce571018ba4",
+    "uv": [
+     0.18359375,
+     0.609375,
+     0.046875,
+     0.125
+    ],
+    "char": ")",
+    "advance": 24
+   },
+   "glyph-005B": {
+    "frame": [
+     124,
+     156,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "bf9883dee51477da67307c821c64f6d585b8086e08fb8d8c27ffabc4705ff81f",
+    "uv": [
+     0.2421875,
+     0.609375,
+     0.046875,
+     0.125
+    ],
+    "char": "[",
+    "advance": 24
+   },
+   "glyph-005D": {
+    "frame": [
+     154,
+     156,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "75297f67d6d6a63eaacd6c19811e1eabbdb8f897154646935898047819024814",
+    "uv": [
+     0.30078125,
+     0.609375,
+     0.046875,
+     0.125
+    ],
+    "char": "]",
+    "advance": 24
+   },
+   "glyph-002F": {
+    "frame": [
+     184,
+     156,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "66c922a62afa11533758bc5ffb314f45f3f8955822c0b05d14e3901ea5392ba8",
+    "uv": [
+     0.359375,
+     0.609375,
+     0.046875,
+     0.125
+    ],
+    "char": "/",
+    "advance": 24
+   },
+   "glyph-0026": {
+    "frame": [
+     214,
+     156,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "4b30e75b0613eb48358c2ccab851d32e8fa3e730dd872323b2c64e9acd2fb1e3",
+    "uv": [
+     0.41796875,
+     0.609375,
+     0.046875,
+     0.125
+    ],
+    "char": "&",
+    "advance": 24
+   },
+   "glyph-002B": {
+    "frame": [
+     244,
+     156,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "1abf8129ebc44cc0bc90f631b88aae46a59480de91797479e45268df80a3e83a",
+    "uv": [
+     0.4765625,
+     0.609375,
+     0.046875,
+     0.125
+    ],
+    "char": "+",
+    "advance": 24
+   },
+   "glyph-002A": {
+    "frame": [
+     274,
+     156,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "da847265a8d999361db526862b748d98174d4b5d5aa1ee40282d9b353024bee0",
+    "uv": [
+     0.53515625,
+     0.609375,
+     0.046875,
+     0.125
+    ],
+    "char": "*",
+    "advance": 24
+   },
+   "glyph-003D": {
+    "frame": [
+     304,
+     156,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "c4c2cd6066aae33c84349379b9267cb5174a50573fe7273eb516c289f073bc1c",
+    "uv": [
+     0.59375,
+     0.609375,
+     0.046875,
+     0.125
+    ],
+    "char": "=",
+    "advance": 24
+   },
+   "glyph-003C": {
+    "frame": [
+     4,
+     194,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "ac5ac7b14e54bb99d5a51cb3ab60b00f26a6f30905499e1ee72f2866e0ea32dd",
+    "uv": [
+     0.0078125,
+     0.7578125,
+     0.046875,
+     0.125
+    ],
+    "char": "<",
+    "advance": 24
+   },
+   "glyph-003E": {
+    "frame": [
+     34,
+     194,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "f1fc2dd480f10865ab3fb3b685e45e74a127a95c15f2a54bdf846367f2620019",
+    "uv": [
+     0.06640625,
+     0.7578125,
+     0.046875,
+     0.125
+    ],
+    "char": ">",
+    "advance": 24
+   },
+   "glyph-0023": {
+    "frame": [
+     64,
+     194,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "25c49f129c8f565b20614f806851106da71fcc1bacaaf7ba41be6b943f9e8297",
+    "uv": [
+     0.125,
+     0.7578125,
+     0.046875,
+     0.125
+    ],
+    "char": "#",
+    "advance": 24
+   },
+   "glyph-0025": {
+    "frame": [
+     94,
+     194,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "94ccb991f895e8efc0cbab455b4da7cb1f1c2eb81c613593538c3bcb045821e0",
+    "uv": [
+     0.18359375,
+     0.7578125,
+     0.046875,
+     0.125
+    ],
+    "char": "%",
+    "advance": 24
+   },
+   "glyph-0040": {
+    "frame": [
+     124,
+     194,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "1c99af614de8d21289d7bb2cf73c54128eccd51a9708b462151e315a8a6eb9eb",
+    "uv": [
+     0.2421875,
+     0.7578125,
+     0.046875,
+     0.125
+    ],
+    "char": "@",
+    "advance": 24
+   },
+   "glyph-005F": {
+    "frame": [
+     154,
+     194,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "8d49d8a35704059848c7fb94ea50ba8aa15e7aec70e52fbcbc7c43a6a04ba124",
+    "uv": [
+     0.30078125,
+     0.7578125,
+     0.046875,
+     0.125
+    ],
+    "char": "_",
+    "advance": 24
+   },
+   "glyph-2726": {
+    "frame": [
+     184,
+     194,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "a19852671a1ca63e5ea7fa273a4c9b4e5b61a9936def1f11bffad2ed498d5dbf",
+    "uv": [
+     0.359375,
+     0.7578125,
+     0.046875,
+     0.125
+    ],
+    "char": "✦",
+    "advance": 24
+   },
+   "glyph-2665": {
+    "frame": [
+     214,
+     194,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "8698536672240fb2f1d56f0bea9bceb36a19c93645f77847c903ea3a73e96189",
+    "uv": [
+     0.41796875,
+     0.7578125,
+     0.046875,
+     0.125
+    ],
+    "char": "♥",
+    "advance": 24
+   },
+   "glyph-25C6": {
+    "frame": [
+     244,
+     194,
+     24,
+     32
+    ],
+    "role": "glyph font warna judul",
+    "sha256": "b50172f218ccc591044240e20c2c2696bb0366d0a1231cc4d07a9ff737abee54",
+    "uv": [
+     0.4765625,
+     0.7578125,
+     0.046875,
+     0.125
+    ],
+    "char": "◆",
+    "advance": 24
+   }
+  }
+ },
+ "font-tipis": {
+  "file": "atlas-font-tipis.png",
+  "size": [
+   256,
+   256
+  ],
+  "frames": {
+   "glyph-0020": {
+    "frame": [
+     4,
+     4,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8",
+    "uv": [
+     0.015625,
+     0.015625,
+     0.046875,
+     0.0625
+    ],
+    "char": " ",
+    "advance": 5
+   },
+   "glyph-0041": {
+    "frame": [
+     22,
+     4,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "ba436af0d0e57b3990f352835127da948312b64223d0d8ff908fbc6eef7e5cc3",
+    "uv": [
+     0.0859375,
+     0.015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "A",
+    "advance": 9
+   },
+   "glyph-0042": {
+    "frame": [
+     40,
+     4,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "fdf2b414c791dc209892e61b5a80589b349f57dbde6f948d37566e9a0cbcb79a",
+    "uv": [
+     0.15625,
+     0.015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "B",
+    "advance": 9
+   },
+   "glyph-0043": {
+    "frame": [
+     58,
+     4,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "04eef60733ba13ab8d4ebc3729f05287c605cd566cedd5ba964813a6367cb906",
+    "uv": [
+     0.2265625,
+     0.015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "C",
+    "advance": 9
+   },
+   "glyph-0044": {
+    "frame": [
+     76,
+     4,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "087e775c4520f29f69175950357786ef6224992dd90332e4d9136e9fd3ea313e",
+    "uv": [
+     0.296875,
+     0.015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "D",
+    "advance": 9
+   },
+   "glyph-0045": {
+    "frame": [
+     94,
+     4,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "db806be5196c38a64f77b79e7e1a9c69da2f36a30a98e723c245dd5e584ba7fb",
+    "uv": [
+     0.3671875,
+     0.015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "E",
+    "advance": 9
+   },
+   "glyph-0046": {
+    "frame": [
+     112,
+     4,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "ba12d826e1131d976b654314a10c35b12d3adad9c6aa16fb432cd56fb1dc789c",
+    "uv": [
+     0.4375,
+     0.015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "F",
+    "advance": 9
+   },
+   "glyph-0047": {
+    "frame": [
+     130,
+     4,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "b88645cb02bc3f3b08016399d8df9ecb506b8e263daae651461f65438619415a",
+    "uv": [
+     0.5078125,
+     0.015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "G",
+    "advance": 9
+   },
+   "glyph-0048": {
+    "frame": [
+     148,
+     4,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "6c9736a46cdaf6a1dafb39d722208d6be39658022904829e4e0f92d7fe8f7d84",
+    "uv": [
+     0.578125,
+     0.015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "H",
+    "advance": 9
+   },
+   "glyph-0049": {
+    "frame": [
+     166,
+     4,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "ef14b3ae6808639ed935f0d101936bb20df934cbc9018aa07fa02dc2558fa61d",
+    "uv": [
+     0.6484375,
+     0.015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "I",
+    "advance": 7
+   },
+   "glyph-004A": {
+    "frame": [
+     184,
+     4,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "07176f62647af35190ee8aaab3cd78073d5c5310fbdd59016c10aae2f9f7d604",
+    "uv": [
+     0.71875,
+     0.015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "J",
+    "advance": 9
+   },
+   "glyph-004B": {
+    "frame": [
+     202,
+     4,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "86455e29c4469d7674c558b40fd541f3829343b744458881a4476b68c6a02994",
+    "uv": [
+     0.7890625,
+     0.015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "K",
+    "advance": 9
+   },
+   "glyph-004C": {
+    "frame": [
+     4,
+     26,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "b5654f931b4749b8848fd4c56bf93ff4dc15a5b772189b0dafbd41c85d48dd1f",
+    "uv": [
+     0.015625,
+     0.1015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "L",
+    "advance": 9
+   },
+   "glyph-004D": {
+    "frame": [
+     22,
+     26,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "0498e4e6013333b34e11e53531b180807769cefa810c15b54948f0fbca683377",
+    "uv": [
+     0.0859375,
+     0.1015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "M",
+    "advance": 11
+   },
+   "glyph-004E": {
+    "frame": [
+     40,
+     26,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "8a96001dd328613a0654edc4ace7ed9de810a6c379439e844161a31aae76b8bc",
+    "uv": [
+     0.15625,
+     0.1015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "N",
+    "advance": 9
+   },
+   "glyph-004F": {
+    "frame": [
+     58,
+     26,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "6b0539136a651a47f5d50cedd356e8840314628322fd02c099709675aac1c0b0",
+    "uv": [
+     0.2265625,
+     0.1015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "O",
+    "advance": 9
+   },
+   "glyph-0050": {
+    "frame": [
+     76,
+     26,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "4c6178832a9813d4caa388e367aca0e9076133b303282cb39fc7139d0cf67379",
+    "uv": [
+     0.296875,
+     0.1015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "P",
+    "advance": 9
+   },
+   "glyph-0051": {
+    "frame": [
+     94,
+     26,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "c63a164d6c4cddc196a8dfd90b255bb671296301f190645ee0ad09bc8dbbf96b",
+    "uv": [
+     0.3671875,
+     0.1015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "Q",
+    "advance": 9
+   },
+   "glyph-0052": {
+    "frame": [
+     112,
+     26,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "b89b6f98d8a7666b48c58b160a5aabb7c293f1dcf8dc065f660902456de16805",
+    "uv": [
+     0.4375,
+     0.1015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "R",
+    "advance": 9
+   },
+   "glyph-0053": {
+    "frame": [
+     130,
+     26,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "1820be421d0f8503f22fa2a751a10ca75c6d939fdbaf37562043f39db91b6770",
+    "uv": [
+     0.5078125,
+     0.1015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "S",
+    "advance": 9
+   },
+   "glyph-0054": {
+    "frame": [
+     148,
+     26,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "63308fb5b8ee202a5aa24c428b7e15e88ac5a95416e1b5300f53e0662d445b8d",
+    "uv": [
+     0.578125,
+     0.1015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "T",
+    "advance": 9
+   },
+   "glyph-0055": {
+    "frame": [
+     166,
+     26,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "bd8fa92c1badb4e84881248903a952a95d7a3eb9f907fde6d56175fc34d2cc80",
+    "uv": [
+     0.6484375,
+     0.1015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "U",
+    "advance": 9
+   },
+   "glyph-0056": {
+    "frame": [
+     184,
+     26,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "a117e24faf7c9c14fc4b7fc262730f7fa06838125b040ea029639f2d033071f2",
+    "uv": [
+     0.71875,
+     0.1015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "V",
+    "advance": 9
+   },
+   "glyph-0057": {
+    "frame": [
+     202,
+     26,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "92aaac27949280b24212b2dbcddeb221126a7b5d31dffc4f20a882e29ecbffa6",
+    "uv": [
+     0.7890625,
+     0.1015625,
+     0.046875,
+     0.0625
+    ],
+    "char": "W",
+    "advance": 13
+   },
+   "glyph-0058": {
+    "frame": [
+     4,
+     48,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "bbef5561595db2393217dcfbe0462b82e54b6b839510ddcabecab117f105fbc8",
+    "uv": [
+     0.015625,
+     0.1875,
+     0.046875,
+     0.0625
+    ],
+    "char": "X",
+    "advance": 9
+   },
+   "glyph-0059": {
+    "frame": [
+     22,
+     48,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "657f4b66364e06356df47d1d263343c98b99c745e3b746b8cf3234887aa0945d",
+    "uv": [
+     0.0859375,
+     0.1875,
+     0.046875,
+     0.0625
+    ],
+    "char": "Y",
+    "advance": 9
+   },
+   "glyph-005A": {
+    "frame": [
+     40,
+     48,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "901c39b521e005a536b33e06d6569a15d57a084e03884c794e5619e0ecb31b08",
+    "uv": [
+     0.15625,
+     0.1875,
+     0.046875,
+     0.0625
+    ],
+    "char": "Z",
+    "advance": 9
+   },
+   "glyph-0061": {
+    "frame": [
+     58,
+     48,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "eb5e84a3237b1b1531ab5dc6ff71d488e25e28a02fa333c62c280134e1e4eef1",
+    "uv": [
+     0.2265625,
+     0.1875,
+     0.046875,
+     0.0625
+    ],
+    "char": "a",
+    "advance": 8
+   },
+   "glyph-0062": {
+    "frame": [
+     76,
+     48,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "af16462b4e50b416eed80ae16bf09537a67db5fdbde48fe423d334695c2fd4aa",
+    "uv": [
+     0.296875,
+     0.1875,
+     0.046875,
+     0.0625
+    ],
+    "char": "b",
+    "advance": 8
+   },
+   "glyph-0063": {
+    "frame": [
+     94,
+     48,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "afcb168208cf95ccdbe5d45dec7abac6064d1b70dde61f7563101e21013e3cc9",
+    "uv": [
+     0.3671875,
+     0.1875,
+     0.046875,
+     0.0625
+    ],
+    "char": "c",
+    "advance": 8
+   },
+   "glyph-0064": {
+    "frame": [
+     112,
+     48,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "44c5b8a92f947d37ff0548415c7e50e5548726c635eff58a70f9f263c980a081",
+    "uv": [
+     0.4375,
+     0.1875,
+     0.046875,
+     0.0625
+    ],
+    "char": "d",
+    "advance": 8
+   },
+   "glyph-0065": {
+    "frame": [
+     130,
+     48,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "d934bde1cff0d8054e6422910f857b76f9eb98af77cf0ab2b429d564da7ee456",
+    "uv": [
+     0.5078125,
+     0.1875,
+     0.046875,
+     0.0625
+    ],
+    "char": "e",
+    "advance": 8
+   },
+   "glyph-0066": {
+    "frame": [
+     148,
+     48,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "c807042d04bfa3e874af32c829ef9d9346b390a276e5800b6f6990d659198580",
+    "uv": [
+     0.578125,
+     0.1875,
+     0.046875,
+     0.0625
+    ],
+    "char": "f",
+    "advance": 8
+   },
+   "glyph-0067": {
+    "frame": [
+     166,
+     48,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "e9a0084f6ae672a4447fc6fde3bab1f44e355ef7f00ac148de69ebcb7adc2290",
+    "uv": [
+     0.6484375,
+     0.1875,
+     0.046875,
+     0.0625
+    ],
+    "char": "g",
+    "advance": 8
+   },
+   "glyph-0068": {
+    "frame": [
+     184,
+     48,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "b37994915b66dcde85ae3ccc26c605df57144f2d402bc7b0bbef6e526b761d5a",
+    "uv": [
+     0.71875,
+     0.1875,
+     0.046875,
+     0.0625
+    ],
+    "char": "h",
+    "advance": 8
+   },
+   "glyph-0069": {
+    "frame": [
+     202,
+     48,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "8759fd9e2658e4101f3e07739c81d2cefb0d710ec0fd8d94e40b7f8f7f9c5e74",
+    "uv": [
+     0.7890625,
+     0.1875,
+     0.046875,
+     0.0625
+    ],
+    "char": "i",
+    "advance": 5
+   },
+   "glyph-006A": {
+    "frame": [
+     4,
+     70,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "d0ac58c4e82b31de26e8b2637fc3ec00237d64935c8b43875f43c71c7e549d8f",
+    "uv": [
+     0.015625,
+     0.2734375,
+     0.046875,
+     0.0625
+    ],
+    "char": "j",
+    "advance": 7
+   },
+   "glyph-006B": {
+    "frame": [
+     22,
+     70,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "a6ad06a4ecc1b8b5dc8eb25b3df01dc313c288b85f5b0087b1e3bf4608cb7d2a",
+    "uv": [
+     0.0859375,
+     0.2734375,
+     0.046875,
+     0.0625
+    ],
+    "char": "k",
+    "advance": 8
+   },
+   "glyph-006C": {
+    "frame": [
+     40,
+     70,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "f4da05d661f440d91aae1175b07af5eff38b9160e5505596b2f2c39231e98b96",
+    "uv": [
+     0.15625,
+     0.2734375,
+     0.046875,
+     0.0625
+    ],
+    "char": "l",
+    "advance": 5
+   },
+   "glyph-006D": {
+    "frame": [
+     58,
+     70,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "a5cdfbda2b535821579de46646fbb1ae6bbde3885fbb7cca227e1f8cfe30c9eb",
+    "uv": [
+     0.2265625,
+     0.2734375,
+     0.046875,
+     0.0625
+    ],
+    "char": "m",
+    "advance": 12
+   },
+   "glyph-006E": {
+    "frame": [
+     76,
+     70,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "878dc6a71e4d8393e4f2daa86f2c5af3a9ea4f41a64432c57d3870c348f53580",
+    "uv": [
+     0.296875,
+     0.2734375,
+     0.046875,
+     0.0625
+    ],
+    "char": "n",
+    "advance": 8
+   },
+   "glyph-006F": {
+    "frame": [
+     94,
+     70,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "d2dfef6e4a11162138ef9e02df8ec6094def6ea61ac456958913486bcab234a6",
+    "uv": [
+     0.3671875,
+     0.2734375,
+     0.046875,
+     0.0625
+    ],
+    "char": "o",
+    "advance": 8
+   },
+   "glyph-0070": {
+    "frame": [
+     112,
+     70,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "88982569f98bdddd8bfee68f883a6abc5d7b6d38940bbcb9f3b37e5bd543795b",
+    "uv": [
+     0.4375,
+     0.2734375,
+     0.046875,
+     0.0625
+    ],
+    "char": "p",
+    "advance": 8
+   },
+   "glyph-0071": {
+    "frame": [
+     130,
+     70,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "1425b077394c002fdd1e9120334e46515f0ae14ce5e91216d8fcaf520e799b9a",
+    "uv": [
+     0.5078125,
+     0.2734375,
+     0.046875,
+     0.0625
+    ],
+    "char": "q",
+    "advance": 8
+   },
+   "glyph-0072": {
+    "frame": [
+     148,
+     70,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "211bff92d78b844da3c313fda4d2aa8b9793589376a1401a6c7cb8f44450a60e",
+    "uv": [
+     0.578125,
+     0.2734375,
+     0.046875,
+     0.0625
+    ],
+    "char": "r",
+    "advance": 8
+   },
+   "glyph-0073": {
+    "frame": [
+     166,
+     70,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "115726e4ab681e271707c77fde5cd8190b45b31bc1a04bcfb0b234e271efd587",
+    "uv": [
+     0.6484375,
+     0.2734375,
+     0.046875,
+     0.0625
+    ],
+    "char": "s",
+    "advance": 8
+   },
+   "glyph-0074": {
+    "frame": [
+     184,
+     70,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "0094c282ab66a344d8c4d0c3eaba26ee877e91d49f2d409f7399c5df7aea9749",
+    "uv": [
+     0.71875,
+     0.2734375,
+     0.046875,
+     0.0625
+    ],
+    "char": "t",
+    "advance": 7
+   },
+   "glyph-0075": {
+    "frame": [
+     202,
+     70,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "208d31f93d5a91d65bcd7c8afe23369a5af5bf8995d15dfdc595dd044c83df0a",
+    "uv": [
+     0.7890625,
+     0.2734375,
+     0.046875,
+     0.0625
+    ],
+    "char": "u",
+    "advance": 8
+   },
+   "glyph-0076": {
+    "frame": [
+     4,
+     92,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "c0af4c760dedd7fea6b895450aed234380dcc45dd9f173e01f6827788c8c650c",
+    "uv": [
+     0.015625,
+     0.359375,
+     0.046875,
+     0.0625
+    ],
+    "char": "v",
+    "advance": 9
+   },
+   "glyph-0077": {
+    "frame": [
+     22,
+     92,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "48433f42f4de1f0aebb9093a0845831620a220c1fe7b2aff32ca5db6ab204929",
+    "uv": [
+     0.0859375,
+     0.359375,
+     0.046875,
+     0.0625
+    ],
+    "char": "w",
+    "advance": 11
+   },
+   "glyph-0078": {
+    "frame": [
+     40,
+     92,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "a411adc7551324af0f896613776e02f0a835ac879453ecddcffe8f3265411a4c",
+    "uv": [
+     0.15625,
+     0.359375,
+     0.046875,
+     0.0625
+    ],
+    "char": "x",
+    "advance": 8
+   },
+   "glyph-0079": {
+    "frame": [
+     58,
+     92,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "b4b77774e0c5982c994daef245caae21e4fd11b61f3160973986431626fa13d9",
+    "uv": [
+     0.2265625,
+     0.359375,
+     0.046875,
+     0.0625
+    ],
+    "char": "y",
+    "advance": 8
+   },
+   "glyph-007A": {
+    "frame": [
+     76,
+     92,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "120d1ff168f3c1260f4779bd664e709de2506aee034a3002fc9ca4cd25e32e2a",
+    "uv": [
+     0.296875,
+     0.359375,
+     0.046875,
+     0.0625
+    ],
+    "char": "z",
+    "advance": 8
+   },
+   "glyph-0030": {
+    "frame": [
+     94,
+     92,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "fff7af5eb279f9127f5f4ba9b6f270f81e7496d1dac3602eff709d61ad1ae94f",
+    "uv": [
+     0.3671875,
+     0.359375,
+     0.046875,
+     0.0625
+    ],
+    "char": "0",
+    "advance": 9
+   },
+   "glyph-0031": {
+    "frame": [
+     112,
+     92,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "eeb389e8a6a2fe4e262bb0ebfae036edc39dc22bdac432b0c4c7e7fba1916dfb",
+    "uv": [
+     0.4375,
+     0.359375,
+     0.046875,
+     0.0625
+    ],
+    "char": "1",
+    "advance": 9
+   },
+   "glyph-0032": {
+    "frame": [
+     130,
+     92,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "b24b347c2c02eade8c82b6732071f2940649280dda75a3c23e4b30ad0491342e",
+    "uv": [
+     0.5078125,
+     0.359375,
+     0.046875,
+     0.0625
+    ],
+    "char": "2",
+    "advance": 9
+   },
+   "glyph-0033": {
+    "frame": [
+     148,
+     92,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "ad7c3376f7d89192565caaaab107902efb17c335686b8b84c122bd79b7bcb986",
+    "uv": [
+     0.578125,
+     0.359375,
+     0.046875,
+     0.0625
+    ],
+    "char": "3",
+    "advance": 9
+   },
+   "glyph-0034": {
+    "frame": [
+     166,
+     92,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "c1ac9ac23f55f2d41fa0f4ce754017a9a5886beb60aa4fb7ed66dcbf7a4db077",
+    "uv": [
+     0.6484375,
+     0.359375,
+     0.046875,
+     0.0625
+    ],
+    "char": "4",
+    "advance": 9
+   },
+   "glyph-0035": {
+    "frame": [
+     184,
+     92,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "519e5b68778a58b32ce7d74fa7fd856b4e1dfac967b09bb7019110107615407f",
+    "uv": [
+     0.71875,
+     0.359375,
+     0.046875,
+     0.0625
+    ],
+    "char": "5",
+    "advance": 9
+   },
+   "glyph-0036": {
+    "frame": [
+     202,
+     92,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "5b00036bb3f2d02fd8e5225fb94086ecd00148c4a0456e4a76a05981e6336def",
+    "uv": [
+     0.7890625,
+     0.359375,
+     0.046875,
+     0.0625
+    ],
+    "char": "6",
+    "advance": 9
+   },
+   "glyph-0037": {
+    "frame": [
+     4,
+     114,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "d97274a5bc5199aab98995d2b3dd4a363e7ac6860d3d70dcd7b2bcf99970109e",
+    "uv": [
+     0.015625,
+     0.4453125,
+     0.046875,
+     0.0625
+    ],
+    "char": "7",
+    "advance": 9
+   },
+   "glyph-0038": {
+    "frame": [
+     22,
+     114,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "6bb9b4134a4596f4957835a6392f9f485f6590d694af3365af73147ea368fea5",
+    "uv": [
+     0.0859375,
+     0.4453125,
+     0.046875,
+     0.0625
+    ],
+    "char": "8",
+    "advance": 9
+   },
+   "glyph-0039": {
+    "frame": [
+     40,
+     114,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "a2b543b0629ea920b2ccbf16e5ac81aa67d721b1ecd20eb0c39581b48409042d",
+    "uv": [
+     0.15625,
+     0.4453125,
+     0.046875,
+     0.0625
+    ],
+    "char": "9",
+    "advance": 9
+   },
+   "glyph-002E": {
+    "frame": [
+     58,
+     114,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "a52d3a36566316f31e08e5803cb36b19c96940018212a6d08524ac7d14c634be",
+    "uv": [
+     0.2265625,
+     0.4453125,
+     0.046875,
+     0.0625
+    ],
+    "char": ".",
+    "advance": 4
+   },
+   "glyph-002C": {
+    "frame": [
+     76,
+     114,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "2c11c07b5ed0d0fa6b431cb35d481b957532f26941fec29d8398cda81fce6328",
+    "uv": [
+     0.296875,
+     0.4453125,
+     0.046875,
+     0.0625
+    ],
+    "char": ",",
+    "advance": 4
+   },
+   "glyph-0021": {
+    "frame": [
+     94,
+     114,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "04dfb8792b197ccede7e833d8aa52b332f0a25422e7485e30b51c70e62a6f9f1",
+    "uv": [
+     0.3671875,
+     0.4453125,
+     0.046875,
+     0.0625
+    ],
+    "char": "!",
+    "advance": 3
+   },
+   "glyph-003F": {
+    "frame": [
+     112,
+     114,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "f53be55f2eac72c22dee47946fb80c402b3cf0c69b66dae86c3b51b8b20ef52d",
+    "uv": [
+     0.4375,
+     0.4453125,
+     0.046875,
+     0.0625
+    ],
+    "char": "?",
+    "advance": 7
+   },
+   "glyph-0027": {
+    "frame": [
+     130,
+     114,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "3a02fa3121c21fd629bfbd318883a953688876ca12eb4f0b61d6391c61c36d23",
+    "uv": [
+     0.5078125,
+     0.4453125,
+     0.046875,
+     0.0625
+    ],
+    "char": "'",
+    "advance": 3
+   },
+   "glyph-0022": {
+    "frame": [
+     148,
+     114,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "97d8f2bb9116f3d3616b9ac181b0d21036d2a2172fecf0f32ed50c49725903ce",
+    "uv": [
+     0.578125,
+     0.4453125,
+     0.046875,
+     0.0625
+    ],
+    "char": "\"",
+    "advance": 5
+   },
+   "glyph-002D": {
+    "frame": [
+     166,
+     114,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "1ba1c0ad09dfe519f9014fbba85bce655609bbfc771facb282e24f4053425bcd",
+    "uv": [
+     0.6484375,
+     0.4453125,
+     0.046875,
+     0.0625
+    ],
+    "char": "-",
+    "advance": 7
+   },
+   "glyph-003A": {
+    "frame": [
+     184,
+     114,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "fac61460d4a06eb1afbfd599c71b0ebdd11c0222b87971647067c871352911b2",
+    "uv": [
+     0.71875,
+     0.4453125,
+     0.046875,
+     0.0625
+    ],
+    "char": ":",
+    "advance": 3
+   },
+   "glyph-003B": {
+    "frame": [
+     202,
+     114,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "3743475674fbe588698c8db9e5f2dbcac153819061ac09cfed891cff85e81d08",
+    "uv": [
+     0.7890625,
+     0.4453125,
+     0.046875,
+     0.0625
+    ],
+    "char": ";",
+    "advance": 4
+   },
+   "glyph-0028": {
+    "frame": [
+     4,
+     136,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "5acb4b64475181407a8aaf27c1276bc79e8eaa9e0515a5059248d65754b7f873",
+    "uv": [
+     0.015625,
+     0.53125,
+     0.046875,
+     0.0625
+    ],
+    "char": "(",
+    "advance": 5
+   },
+   "glyph-0029": {
+    "frame": [
+     22,
+     136,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "fa4a52090416882d01c670d6b23142d483579b53a24eab94235bebc21c20497a",
+    "uv": [
+     0.0859375,
+     0.53125,
+     0.046875,
+     0.0625
+    ],
+    "char": ")",
+    "advance": 5
+   },
+   "glyph-005B": {
+    "frame": [
+     40,
+     136,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "c155c1b418eb008faec5bda24fca1b162a3ab0d8d86ff5dd37af17b33f93a236",
+    "uv": [
+     0.15625,
+     0.53125,
+     0.046875,
+     0.0625
+    ],
+    "char": "[",
+    "advance": 5
+   },
+   "glyph-005D": {
+    "frame": [
+     58,
+     136,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "0b29644b8123d147652fb64c23c31e20e86a5c90682422b4aa090906ce9ae592",
+    "uv": [
+     0.2265625,
+     0.53125,
+     0.046875,
+     0.0625
+    ],
+    "char": "]",
+    "advance": 5
+   },
+   "glyph-002F": {
+    "frame": [
+     76,
+     136,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "2d46ded9bd3c09cfa3bc7c644926ec6b4c9e1fba74e42ae62925174cc1687f8f",
+    "uv": [
+     0.296875,
+     0.53125,
+     0.046875,
+     0.0625
+    ],
+    "char": "/",
+    "advance": 7
+   },
+   "glyph-0026": {
+    "frame": [
+     94,
+     136,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "970064a6c0f1458cf14033c7b3c80298c3f94d44282334603051a96d65230d0f",
+    "uv": [
+     0.3671875,
+     0.53125,
+     0.046875,
+     0.0625
+    ],
+    "char": "&",
+    "advance": 8
+   },
+   "glyph-002B": {
+    "frame": [
+     112,
+     136,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "01ca4fa89cdaeda658cbba95315f92e1abe179142075c519f4d2d6f1b8c241c6",
+    "uv": [
+     0.4375,
+     0.53125,
+     0.046875,
+     0.0625
+    ],
+    "char": "+",
+    "advance": 7
+   },
+   "glyph-002A": {
+    "frame": [
+     130,
+     136,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "7dbe5af1bcdaf41c1dead094dfadc4afe35eb41103f05a09fd4857bccff47f75",
+    "uv": [
+     0.5078125,
+     0.53125,
+     0.046875,
+     0.0625
+    ],
+    "char": "*",
+    "advance": 7
+   },
+   "glyph-003D": {
+    "frame": [
+     148,
+     136,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "68482ed749d0579751de73c36f55c1daf03331e60afe6c5f8bbf4af4f1af4681",
+    "uv": [
+     0.578125,
+     0.53125,
+     0.046875,
+     0.0625
+    ],
+    "char": "=",
+    "advance": 7
+   },
+   "glyph-003C": {
+    "frame": [
+     166,
+     136,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "b5e46a00855aea2dd2945b1db5173127233aa5e8e4c2b0cdd815465b0664b0a1",
+    "uv": [
+     0.6484375,
+     0.53125,
+     0.046875,
+     0.0625
+    ],
+    "char": "<",
+    "advance": 6
+   },
+   "glyph-003E": {
+    "frame": [
+     184,
+     136,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "8131ff7280c6c75a02a3d0592ce24257e9bb309382615951a72e8fe1ecd15936",
+    "uv": [
+     0.71875,
+     0.53125,
+     0.046875,
+     0.0625
+    ],
+    "char": ">",
+    "advance": 6
+   },
+   "glyph-0023": {
+    "frame": [
+     202,
+     136,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "3d1ccb17e5f33a23496adff5f18237575dcd387a3bb6b335d936889227571440",
+    "uv": [
+     0.7890625,
+     0.53125,
+     0.046875,
+     0.0625
+    ],
+    "char": "#",
+    "advance": 7
+   },
+   "glyph-0025": {
+    "frame": [
+     4,
+     158,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "9b50660d5f3f7496907b35c6867a2c9115f55ea094fa5d6c29820f817d920a76",
+    "uv": [
+     0.015625,
+     0.6171875,
+     0.046875,
+     0.0625
+    ],
+    "char": "%",
+    "advance": 8
+   },
+   "glyph-0040": {
+    "frame": [
+     22,
+     158,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "b6a4b3af3892e01686dd35fc35cdf1051a51ef6439d857d9e3cef50c9fe7df97",
+    "uv": [
+     0.0859375,
+     0.6171875,
+     0.046875,
+     0.0625
+    ],
+    "char": "@",
+    "advance": 9
+   },
+   "glyph-005F": {
+    "frame": [
+     40,
+     158,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "61dedc95627623308a7d4c79f13dd0a14bd0e3bd240538340a5a756e9b847385",
+    "uv": [
+     0.15625,
+     0.6171875,
+     0.046875,
+     0.0625
+    ],
+    "char": "_",
+    "advance": 9
+   },
+   "glyph-2726": {
+    "frame": [
+     58,
+     158,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "82c91babfde25e0065157fc59d68fcedd2bcc59857e516ee6cc9146d6a299e68",
+    "uv": [
+     0.2265625,
+     0.6171875,
+     0.046875,
+     0.0625
+    ],
+    "char": "✦",
+    "advance": 9
+   },
+   "glyph-2665": {
+    "frame": [
+     76,
+     158,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "57ea0c477d0ecf93fbdbb4fe3004167459434bd06ec7105dac43b3d32359a8a4",
+    "uv": [
+     0.296875,
+     0.6171875,
+     0.046875,
+     0.0625
+    ],
+    "char": "♥",
+    "advance": 9
+   },
+   "glyph-25C6": {
+    "frame": [
+     94,
+     158,
+     12,
+     16
+    ],
+    "role": "glyph font tipis isi",
+    "sha256": "d3a15ae630ddb635d6d0a0e29986147ded7379ddeae74c41839b7badb8fcae3c",
+    "uv": [
+     0.3671875,
+     0.6171875,
+     0.046875,
+     0.0625
+    ],
+    "char": "◆",
+    "advance": 9
+   }
+  }
+ }
+}
