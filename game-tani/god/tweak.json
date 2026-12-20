@@ -1,0 +1,400 @@
+{
+  "names": {
+    "region": "Lembah Tirtasari",
+    "village": "Desa Sukarejo",
+    "city": "Kota Arjasari",
+    "gate": "Gerbang Panen Raya",
+    "river": "Sungai Lusi",
+    "forest": "Hutan Jatiwangi",
+    "hill": "Bukit Cadasari"
+  },
+  "districts": [
+    {
+      "id": "desa",
+      "name": "DESA SUKAREJO",
+      "x": 11,
+      "y": 18.15,
+      "dx": 0,
+      "dy": 0,
+      "scale": 1.25
+    },
+    {
+      "id": "kota",
+      "name": "KOTA ARJASARI",
+      "x": 29.5,
+      "y": 18.15,
+      "dx": 0,
+      "dy": 0,
+      "scale": 1.25
+    },
+    {
+      "id": "alun",
+      "name": "ALUN-ALUN RASI",
+      "x": 38.5,
+      "y": 10.15,
+      "dx": 0,
+      "dy": 0,
+      "scale": 1.15
+    },
+    {
+      "id": "pasar",
+      "name": "PASAR SUBUH",
+      "x": 54,
+      "y": 10.15,
+      "dx": 0,
+      "dy": 0,
+      "scale": 1.15
+    },
+    {
+      "id": "taman",
+      "name": "TAMAN SUNGAI LUSI",
+      "x": 59.5,
+      "y": 29.15,
+      "dx": 0,
+      "dy": 0,
+      "scale": 1.05
+    },
+    {
+      "id": "bukit",
+      "name": "BUKIT CADASARI",
+      "x": 61.4,
+      "y": 8.15,
+      "dx": 0,
+      "dy": 0,
+      "scale": 0.95
+    },
+    {
+      "id": "dermaga",
+      "name": "DERMAGA PANGKALAN LUSI",
+      "x": 11,
+      "y": 41,
+      "dx": 0,
+      "dy": 0,
+      "scale": 1
+    },
+    {
+      "id": "kandang",
+      "name": "Kandang Bersama",
+      "x": 4.5,
+      "y": 37.25,
+      "dx": 0,
+      "dy": 0,
+      "scale": 0.95
+    },
+    {
+      "id": "kebunbuah",
+      "name": "Kebun Buah Sukarejo",
+      "x": 16.5,
+      "y": 30.6,
+      "dx": 0,
+      "dy": 0,
+      "scale": 0.95
+    }
+  ],
+  "buildings": [
+    {
+      "name": "Rumah Bima",
+      "x": 1,
+      "y": 1,
+      "color": "#fb6b1d",
+      "defaultColor": "#fb6b1d",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Rumah Rina",
+      "x": 16,
+      "y": 1,
+      "color": "#a884f3",
+      "defaultColor": "#a884f3",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Rumah Pak Darma",
+      "x": 2,
+      "y": 22,
+      "color": "#1ebc73",
+      "defaultColor": "#1ebc73",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Balai Desa Sukarejo",
+      "x": 14,
+      "y": 22,
+      "color": "#ed8099",
+      "defaultColor": "#ed8099",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Perpustakaan Arjasari",
+      "x": 27,
+      "y": 2,
+      "color": "#3a88d4",
+      "defaultColor": "#3a88d4",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Toko Tani Sari",
+      "x": 36,
+      "y": 2,
+      "color": "#1ebc73",
+      "defaultColor": "#1ebc73",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Kantor Pos Intan",
+      "x": 47,
+      "y": 2,
+      "color": "#fb6b1d",
+      "defaultColor": "#fb6b1d",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Menara Rasi",
+      "x": 57,
+      "y": 2,
+      "color": "#a884f3",
+      "defaultColor": "#a884f3",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Rumah Jamu Laras",
+      "x": 27,
+      "y": 12,
+      "color": "#ed8099",
+      "defaultColor": "#ed8099",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Balai Pasar Subuh",
+      "x": 47,
+      "y": 12,
+      "color": "#e83b3b",
+      "defaultColor": "#e83b3b",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Gudang Pengepul Raka",
+      "x": 27,
+      "y": 22,
+      "color": "#3a88d4",
+      "defaultColor": "#3a88d4",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Bengkel Bagas",
+      "x": 36,
+      "y": 22,
+      "color": "#fb6b1d",
+      "defaultColor": "#fb6b1d",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Warung Maya",
+      "x": 47,
+      "y": 22,
+      "color": "#1ebc73",
+      "defaultColor": "#1ebc73",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Klinik Hewan Tania",
+      "x": 57,
+      "y": 22,
+      "color": "#ed8099",
+      "defaultColor": "#ed8099",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Pos Dermaga",
+      "x": 27,
+      "y": 31,
+      "color": "#a884f3",
+      "defaultColor": "#a884f3",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Gudang Dermaga Fajar",
+      "x": 36,
+      "y": 31,
+      "color": "#3a88d4",
+      "defaultColor": "#3a88d4",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Bengkel Kayu Joko",
+      "x": 47,
+      "y": 31,
+      "color": "#fb6b1d",
+      "defaultColor": "#fb6b1d",
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "name": "Rumah imi",
+      "x": 9,
+      "y": 4.667,
+      "color": "#e83b3b",
+      "defaultColor": "#e83b3b",
+      "dx": 0,
+      "dy": 0,
+      "signX": 11.6,
+      "signY": 10.05
+    }
+  ],
+  "npcs": [
+    {
+      "name": "Bima",
+      "role": "Petani tetangga",
+      "home": "Rumah Bima, Desa Sukarejo",
+      "lines": [
+        "Ladangmu akhirnya digarap lagi, Mi. Cabeku sudah setinggi lutut — jangan kalah start.",
+        "Tanah kering siram pagi-pagi sebelum matahari galak. Itu rahasia keluarga kami."
+      ]
+    },
+    {
+      "name": "Sari",
+      "role": "Penjual benih Toko Tani",
+      "home": "Toko Tani Sari, Arjasari",
+      "lines": [
+        "Musim ini tanam yang cepat panen dulu, Mi. Benih murah, dompet aman.",
+        "Benih terakhir jangan dijual, ya. Pantangan orang Tirtasari — simpan buat musim depan."
+      ]
+    },
+    {
+      "name": "Joko",
+      "role": "Tukang kayu",
+      "home": "Bengkel Kayu Joko, tepi Sungai Lusi",
+      "lines": [
+        "Pagar ladangmu miring sebelah tuh. Bawa kayu dari Hutan Jatiwangi, besok tegak lagi.",
+        "Jati tertua di hutan jangan disentuh. Yang lain boleh, asal tanam gantinya."
+      ]
+    },
+    {
+      "name": "Rina",
+      "role": "Guru desa",
+      "home": "Rumah Rina, Desa Sukarejo",
+      "lines": [
+        "Anak-anak kemarin menggambar ladangmu, Mi. Katanya sekarang ladang itu hidup lagi.",
+        "Kenduri panen nanti bantu angkat tikar di balai desa, ya. Sekalian kenalan lagi sama warga."
+      ]
+    },
+    {
+      "name": "Pak Darma",
+      "role": "Kepala Desa Sukarejo",
+      "home": "Rumah Pak Darma",
+      "lines": [
+        "Tanah warisan kakekmu itu tanah baik, Mi. Rawat dia, nanti dia yang merawat kamu.",
+        "Soal suara dari langit itu… selama tidak merugikan warga, Bapak izinkan. Desa ini tanggung jawab kita, bukan tontonan mereka."
+      ]
+    },
+    {
+      "name": "Tania",
+      "role": "Dokter hewan",
+      "home": "Klinik Hewan Tania, Arjasari",
+      "lines": [
+        "Ayam sehat itu matanya jernih dan cerewet. Kalau diam saja, bawa ke klinik, jangan tunggu parah.",
+        "Kotoran kambing di kandang bersama jangan dibuang — pupuk terbaik buat ladangmu, gratis pula."
+      ]
+    },
+    {
+      "name": "Raka",
+      "role": "Pengepul hasil tani",
+      "home": "Gudang Pengepul Raka, Arjasari",
+      "lines": [
+        "Bawa panenmu ke gudangku, Mi. Harga bukan tertinggi, tapi uang cair hari ini juga.",
+        "Nekat jual sendiri ke Pasar Subuh? Berangkat sebelum fajar. Lewat jam enam harga sudah turun."
+      ]
+    },
+    {
+      "name": "Maya",
+      "role": "Pemilik Warung Maya",
+      "home": "Warung Maya, Arjasari",
+      "lines": [
+        "Duduk dulu, Mi. Nasi hangat sama sayur asem — bayarnya pakai cerita ladangmu hari ini.",
+        "Tomatmu panen, bawa ke warungku. Selalu butuh yang segar, hargaku tidak menekan petani."
+      ]
+    },
+    {
+      "name": "Fajar",
+      "role": "Nelayan Sungai Lusi",
+      "home": "Gudang Dermaga Fajar",
+      "lines": [
+        "Air Sungai Lusi lagi jernih, Mi. Ikan nila pasti ramai di dermaga.",
+        "Awan di atas Bukit Cadasari gelap sebelum siang? Jangan ke sungai, itu tanda hujan besar."
+      ]
+    },
+    {
+      "name": "Laras",
+      "role": "Peracik jamu",
+      "home": "Rumah Jamu Laras, Arjasari",
+      "lines": [
+        "Daun yang kamu injak itu obat demam, Mi. Di lembah ini yang dianggap gulma sering paling berguna.",
+        "Semalam bintang di atas Menara Rasi terang sekali. Biasanya tanda benih aneh mau tumbuh — perhatikan ladangmu."
+      ]
+    },
+    {
+      "name": "Bagas",
+      "role": "Pandai besi",
+      "home": "Bengkel Bagas, Arjasari",
+      "lines": [
+        "Cangkulmu tumpul, Mi. Alat tumpul itu kerja dua kali, hasil setengah.",
+        "Uangmu cukup, kubuatkan cangkul baja ringan di bengkel. Sekali ayun tanah langsung kebuka."
+      ]
+    },
+    {
+      "name": "Intan",
+      "role": "Kurir pos keliling",
+      "home": "Kantor Pos Intan, Arjasari",
+      "lines": [
+        "Paket benih pesananmu sampai, Mi! Tanda tangan di sini — eh, tanganmu kotor tanah, cap jempol saja.",
+        "Di luar Lembah Tirtasari orang juga bicara soal skenario dari langit. Kita beruntung cuma disuruh bertani."
+      ]
+    }
+  ],
+  "world": {
+    "treeDensity": 1,
+    "labelScale": 1,
+    "showLabels": true
+  },
+  "gameplay": {
+    "npcSpeed": 1,
+    "priceMultiplier": 1,
+    "seedPriceMultiplier": 1,
+    "marketOpen": "04:00",
+    "marketClose": "06:00"
+  },
+  "crops": {
+    "wortel": {
+      "sell": 95,
+      "seed": 40
+    },
+    "gandum": {
+      "sell": 120,
+      "seed": 55
+    },
+    "kubis": {
+      "sell": 285,
+      "seed": 130
+    },
+    "labu": {
+      "sell": 440,
+      "seed": 190
+    }
+  }
+}

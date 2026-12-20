@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>god — Skenario Ladang Editor</title>
+<!--
+  Tampilan terinspirasi pola Godot Editor (Scene dock / viewport 2D / Inspector /
+  bottom panel). Godot Engine open source lisensi MIT (github.com/godotengine/godot).
+  Editor ini ditulis sendiri: tidak memakai kode maupun aset Godot.
+-->
+<style>
+:root{--bg:#232323;--panel:#2b2b2b;--panel2:#333;--panel3:#3a3a3a;--line:#1a1a1a;--line2:#454545;
+--text:#e8e8e8;--muted:#a8a8a8;--faint:#7d7d7d;--accent:#478cbf;--accent2:#5fb5f0;--sel:#3d5a73;--orange:#f0a35e}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;overflow:hidden}
+button{font:inherit;color:var(--text);background:transparent;border:0;cursor:pointer}
+button:hover{background:#ffffff14}button:disabled{opacity:.35;cursor:default}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#4d4d4d;border-radius:5px;border:2px solid var(--panel)}
+::-webkit-scrollbar-track{background:transparent}
+#app{display:grid;grid-template-rows:40px 34px minmax(0,1fr) 122px;height:100vh}
+/* ===== top bar ala Godot: menu | workspace | play ===== */
+#topbar{display:flex;align-items:center;gap:2px;background:#2e2e2e;border-bottom:1px solid var(--line);padding:0 8px}
+.logo{width:24px;height:24px;border-radius:5px;background:linear-gradient(145deg,#5fb5f0,#2f6f9f);display:grid;place-items:center;
+ font-weight:800;color:#10222f;margin-right:6px;flex:none}
+.menu{padding:5px 9px;border-radius:4px;color:#d8d8d8}
+#workspaces{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:2px}
+#workspaces button{padding:5px 16px;border-radius:4px;color:var(--muted);font-weight:600}
+#workspaces button.on{background:#454545;color:#fff;box-shadow:inset 0 -2px 0 var(--accent2)}
+.spacer{flex:1}
+.play{display:flex;gap:2px;align-items:center;margin-left:10px}
+.play button{width:32px;height:28px;border-radius:4px;background:#3a3a3a;font-size:14px}
+.play button:hover{background:#484848}
+#playBtn{color:#8ee08e}#saveBtn{color:#ffd27d}
+/* ===== scene tabs ===== */
+#scenetabs{display:flex;align-items:flex-end;gap:2px;background:#282828;border-bottom:1px solid var(--line);padding:0 8px}
+.stab{padding:6px 14px 5px;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;color:#fff}
+.stab .x{color:var(--faint);margin-left:8px}
+.stab.off{background:transparent;border-color:transparent;color:var(--muted)}
+#status{margin-left:auto;padding-bottom:6px;color:#9fd49f;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ===== main docks ===== */
+#main{display:grid;grid-template-columns:264px minmax(0,1fr) 324px;min-height:0}
+.dock{background:var(--panel);display:flex;flex-direction:column;min-height:0}
+#leftDock{border-right:1px solid var(--line)}
+#rightDock{border-left:1px solid var(--line)}
+.docktabs{display:flex;gap:0;background:#262626;border-bottom:1px solid var(--line);flex:none}
+.docktabs span{padding:6px 12px;color:var(--muted);border-right:1px solid #1f1f1f}
+.docktabs span.on{background:var(--panel);color:#fff;box-shadow:inset 0 2px 0 var(--accent)}
+.docktools{display:flex;gap:2px;align-items:center;padding:5px 6px;border-bottom:1px solid #222;flex:none}
+.docktools button{width:26px;height:24px;border-radius:4px;color:#cfcfcf}
+.filter{flex:1;min-width:0;background:#1e1e1e;border:1px solid #3d3d3d;border-radius:4px;color:var(--text);padding:4px 8px;font:inherit}
+.filter:focus{outline:1px solid var(--accent)}
+/* scene tree */
+#tree{overflow:auto;padding:4px 0 10px;flex:1;min-height:0}
+.node{display:flex;align-items:center;gap:5px;width:100%;text-align:left;padding:2.5px 8px 2.5px 6px;white-space:nowrap;color:#dedede}
+.node:hover{background:#ffffff10}.node.sel{background:var(--sel);color:#fff}
+.node .caret{width:14px;flex:none;color:var(--muted);font-size:10px;text-align:center}
+.node .ico{width:16px;flex:none;text-align:center;font-size:12px}
+.node .nm{overflow:hidden;text-overflow:ellipsis}
+.node .tp{color:var(--faint);font-size:11px;margin-left:auto;padding-left:8px}
+.node.sel .tp{color:#cfe6f5}
+.kids{margin-left:15px;border-left:1px solid #3c3c3c}
+.kids.hide{display:none}
+.ico-world{color:#5fb5f0}.ico-district{color:#f0d35e}.ico-building{color:#f0a35e}.ico-npc{color:#8ee08e}.ico-sys{color:#c792ea}
+/* filesystem */
+#fsDock{border-top:1px solid var(--line);flex:none;height:172px;display:flex;flex-direction:column}
+#fsTree{overflow:auto;padding:4px 0;font-size:12.5px}
+.fs{display:flex;gap:6px;padding:2px 10px;color:#d5d5d5;white-space:nowrap}
+.fs:hover{background:#ffffff10}.fs .dim{color:var(--faint)}
+/* viewport */
+#center{display:flex;flex-direction:column;min-width:0;background:#1d1d1d}
+#vptools{display:flex;align-items:center;gap:2px;background:#2a2a2a;border-bottom:1px solid var(--line);padding:4px 8px;flex:none}
+#vptools button{min-width:30px;height:26px;border-radius:4px;color:#d8d8d8;padding:0 7px}
+#vptools button.on{background:#4a4a4a;box-shadow:inset 0 0 0 1px #5a5a5a;color:#fff}
+#vptools .sep{width:1px;height:18px;background:#454545;margin:0 6px}
+#zoomLabel{color:var(--muted);min-width:46px;text-align:center}
+#vpWrap{flex:1;min-height:0;position:relative}
+#vp{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+#vpHint{position:absolute;left:10px;bottom:8px;color:#ffffff99;background:#00000055;padding:3px 9px;border-radius:4px;font-size:12px;pointer-events:none}
+/* inspector */
+#inspHead{padding:10px 12px 8px;border-bottom:1px solid #222;flex:none}
+#inspTitle{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
+#inspTitle .ico{font-size:17px}
+#inspType{color:var(--muted);font-size:12px;margin-top:1px}
+#inspBody{overflow:auto;flex:1;min-height:0;padding-bottom:14px}
+details.sec{border-bottom:1px solid #222}
+details.sec>summary{padding:7px 12px;font-weight:700;color:#f2f2f2;cursor:pointer;list-style:none;background:#303030}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"▾ ";color:var(--muted);font-weight:400}
+details.sec:not([open])>summary::before{content:"▸ "}
+.prop{display:grid;grid-template-columns:42% 58%;align-items:center;gap:8px;padding:4px 12px}
+.prop label{color:#c9c9c9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prop input,.prop textarea,.prop select{width:100%;background:#1e1e1e;border:1px solid #3d3d3d;border-radius:4px;color:var(--text);padding:5px 7px;font:inherit}
+.prop input:focus,.prop textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.prop textarea{min-height:86px;resize:vertical}
+.prop input[type=color]{height:30px;padding:2px}
+.prop input[type=range]{padding:0;accent-color:var(--accent2)}
+.prop .val{color:var(--accent2);font-size:12px}
+.inspNote{padding:8px 12px;color:var(--muted);font-size:12px}
+/* bottom panel */
+#bottom{background:#282828;border-top:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#bottomTabs{display:flex;gap:2px;padding:4px 8px 0;flex:none;align-items:center}
+#bottomTabs span{padding:4px 12px;border-radius:5px 5px 0 0;color:var(--muted)}
+#bottomTabs span.on{background:#1e1e1e;color:#fff}
+#bottomTabs .right{margin-left:auto;display:flex;gap:2px}
+#bottomTabs button{padding:4px 10px;border-radius:4px;background:#3a3a3a}
+#bottomTabs button:hover{background:#484848}
+#output{flex:1;overflow:auto;background:#1e1e1e;margin:0 8px 8px;border:1px solid #171717;border-radius:0 4px 4px 4px;
+ padding:7px 10px;font:12px/1.55 Consolas,"SF Mono",monospace;color:#c9d4c9;white-space:pre-wrap}
+#output .t{color:#6f9fbf}#output .ok{color:#8ee08e}
+@media(max-width:900px){#main{grid-template-columns:190px minmax(0,1fr) 250px}#fsDock{display:none}#workspaces{display:none}}
+@media(max-width:700px){#main{grid-template-columns:118px minmax(90px,1fr) 168px}.menu{display:none}
+#bottomTabs span{display:none}#bottomTabs span.on{display:block}#vpHint{display:none}}
+</style></head><body>
+<div id="app">
+ <div id="topbar">
+  <div class="logo" title="Editor tweak Skenario Ladang">god</div>
+  <button class="menu" id="menuScene">Scene</button><button class="menu" id="menuProject">Project</button>
+  <button class="menu" id="menuDebug">Debug</button><button class="menu" id="menuEditor">Editor</button>
+  <button class="menu" id="menuHelp">Help</button>
+  <div id="workspaces">
+   <button class="on">2D</button><button data-ws="3D">3D</button><button data-ws="Script">Script</button>
+   <button id="wsGame">Game</button><button data-ws="AssetLib">AssetLib</button>
+  </div>
+  <div class="spacer"></div>
+  <div class="play">
+   <button id="saveBtn" title="Simpan &amp; terapkan (tersimpan otomatis juga)">💾</button>
+   <button id="exportBtn" title="Export JSON">⬇</button>
+   <button id="importBtn" title="Import JSON">⬆</button>
+   <input id="import" type="file" accept=".json,application/json" hidden>
+   <button id="resetBtn" title="Reset bawaan">↺</button>
+   <button id="playBtn" title="Jalankan preview game">▶</button>
+  </div>
+ </div>
+ <div id="scenetabs">
+  <span class="stab" id="sceneTab">Lembah Tirtasari.tscn<span class="x">×</span></span>
+  <span class="stab off">+</span>
+  <span id="status">Siap di-tweak ✓</span>
+ </div>
+ <div id="main">
+  <aside class="dock" id="leftDock">
+   <div class="docktabs"><span class="on">Scene</span><span>Import</span></div>
+   <div class="docktools">
+    <button title="Node dunia" data-jump="world">＋</button>
+    <input class="filter" id="sceneFilter" placeholder="Filter Nodes">
+    <button title="Lipat semua" id="collapseBtn">☰</button>
+   </div>
+   <div id="tree"></div>
+   <div id="fsDock">
+    <div class="docktabs"><span class="on">FileSystem</span></div>
+    <div class="docktools"><input class="filter" placeholder="Filter Files" disabled></div>
+    <div id="fsTree">
+     <div class="fs">📁 res://</div>
+     <div class="fs">&nbsp;&nbsp;📁 god/</div>
+     <div class="fs">&nbsp;&nbsp;&nbsp;&nbsp;🟨 index.html <span class="dim">— editor ini</span></div>
+     <div class="fs">&nbsp;&nbsp;&nbsp;&nbsp;🟦 tweak.json <span class="dim">— konfigurasi</span></div>
+     <div class="fs">&nbsp;&nbsp;🎮 index.html <span class="dim">— game utama</span></div>
+    </div>
+   </div>
+  </aside>
+  <section id="center">
+   <div id="vptools">
+    <button id="toolSelect" class="on" title="Select Mode (Q) — klik objek, seret untuk geser kamera">➤</button>
+    <button id="toolMove" title="Move Mode (W) — seret objek terpilih untuk menggeser labelnya">✥</button>
+    <button disabled title="Rotate Mode">⟳</button>
+    <button disabled title="Scale Mode">⤢</button>
+    <span class="sep"></span>
+    <button id="snapBtn" class="on" title="Snap label ke 0,1 tile">⌖</button>
+    <button id="gridBtn" class="on" title="Tampilkan grid">▦</button>
+    <span class="sep"></span>
+    <button id="zoomOut" title="Zoom out">−</button><span id="zoomLabel">100%</span>
+    <button id="zoomIn" title="Zoom in">＋</button>
+    <button id="zoomFit" title="Pas ke layar">⛶ Fit</button>
+    <span class="sep"></span>
+    <span style="color:var(--muted)" id="vpInfo">64 × 48 tile</span>
+   </div>
+   <div id="vpWrap"><canvas id="vp"></canvas>
+    <div id="vpHint">Klik rumah / label distrik / NPC untuk memilih · roda mouse = zoom · seret = geser kamera</div>
+   </div>
+  </section>
+  <aside class="dock" id="rightDock">
+   <div class="docktabs"><span class="on">Inspector</span><span>Node</span><span>History</span></div>
+   <div id="inspHead">
+    <div id="inspTitle"><span class="ico ico-world">◉</span><span id="inspName">Lembah Tirtasari</span></div>
+    <div id="inspType">Node2D · Wilayah</div>
+   </div>
+   <div class="docktools"><input class="filter" id="propFilter" placeholder="Filter Properties"></div>
+   <div id="inspBody"></div>
+  </aside>
+ </div>
+ <div id="bottom">
+  <div id="bottomTabs">
+   <span class="on">Output</span><span>Debugger</span><span>Audio</span><span>Animation</span><span>Shader Editor</span>
+   <span class="right">
+    <button id="openGame">▶ Buka preview game</button>
+    <button id="exportBtn2">⬇ Export JSON</button>
+    <button id="resetBtn2">↺ Reset bawaan</button>
+   </span>
+  </div>
+  <div id="output"></div>
+ </div>
+</div>
+<script>
+const KEY='skenario-ladang-tweak-v1';
+const DEFAULT={
+ "names": {
+  "region": "Lembah Tirtasari",
+  "village": "Desa Sukarejo",
+  "city": "Kota Arjasari",
+  "gate": "Gerbang Panen Raya",
+  "river": "Sungai Lusi",
+  "forest": "Hutan Jatiwangi",
+  "hill": "Bukit Cadasari"
+ },
+ "districts": [
+  {
+   "id": "desa",
+   "name": "DESA SUKAREJO",
+   "x": 11,
+   "y": 18.15,
+   "dx": 0,
+   "dy": 0,
+   "scale": 1.25
+  },
+  {
+   "id": "kota",
+   "name": "KOTA ARJASARI",
+   "x": 29.5,
+   "y": 18.15,
+   "dx": 0,
+   "dy": 0,
+   "scale": 1.25
+  },
+  {
+   "id": "alun",
+   "name": "ALUN-ALUN RASI",
+   "x": 38.5,
+   "y": 10.15,
+   "dx": 0,
+   "dy": 0,
+   "scale": 1.15
+  },
+  {
+   "id": "pasar",
+   "name": "PASAR SUBUH",
+   "x": 54,
+   "y": 10.15,
+   "dx": 0,
+   "dy": 0,
+   "scale": 1.15
+  },
+  {
+   "id": "taman",
+   "name": "TAMAN SUNGAI LUSI",
+   "x": 59.5,
+   "y": 29.15,
+   "dx": 0,
+   "dy": 0,
+   "scale": 1.05
+  },
+  {
+   "id": "bukit",
+   "name": "BUKIT CADASARI",
+   "x": 61.4,
+   "y": 8.15,
+   "dx": 0,
+   "dy": 0,
+   "scale": 0.95
+  },
+  {
+   "id": "dermaga",
+   "name": "DERMAGA PANGKALAN LUSI",
+   "x": 11,
+   "y": 41,
+   "dx": 0,
+   "dy": 0,
+   "scale": 1
+  },
+  {
+   "id": "kandang",
+   "name": "Kandang Bersama",
+   "x": 4.5,
+   "y": 37.25,
+   "dx": 0,
+   "dy": 0,
+   "scale": 0.95
+  },
+  {
+   "id": "kebunbuah",
+   "name": "Kebun Buah Sukarejo",
+   "x": 16.5,
+   "y": 30.6,
+   "dx": 0,
+   "dy": 0,
+   "scale": 0.95
+  }
+ ],
+ "buildings": [
+  {
+   "name": "Rumah Bima",
+   "x": 1,
+   "y": 1,
+   "color": "#fb6b1d",
+   "defaultColor": "#fb6b1d",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Rumah Rina",
+   "x": 16,
+   "y": 1,
+   "color": "#a884f3",
+   "defaultColor": "#a884f3",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Rumah Pak Darma",
+   "x": 2,
+   "y": 22,
+   "color": "#1ebc73",
+   "defaultColor": "#1ebc73",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Balai Desa Sukarejo",
+   "x": 14,
+   "y": 22,
+   "color": "#ed8099",
+   "defaultColor": "#ed8099",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Perpustakaan Arjasari",
+   "x": 27,
+   "y": 2,
+   "color": "#3a88d4",
+   "defaultColor": "#3a88d4",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Toko Tani Sari",
+   "x": 36,
+   "y": 2,
+   "color": "#1ebc73",
+   "defaultColor": "#1ebc73",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Kantor Pos Intan",
+   "x": 47,
+   "y": 2,
+   "color": "#fb6b1d",
+   "defaultColor": "#fb6b1d",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Menara Rasi",
+   "x": 57,
+   "y": 2,
+   "color": "#a884f3",
+   "defaultColor": "#a884f3",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Rumah Jamu Laras",
+   "x": 27,
+   "y": 12,
+   "color": "#ed8099",
+   "defaultColor": "#ed8099",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Balai Pasar Subuh",
+   "x": 47,
+   "y": 12,
+   "color": "#e83b3b",
+   "defaultColor": "#e83b3b",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Gudang Pengepul Raka",
+   "x": 27,
+   "y": 22,
+   "color": "#3a88d4",
+   "defaultColor": "#3a88d4",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Bengkel Bagas",
+   "x": 36,
+   "y": 22,
+   "color": "#fb6b1d",
+   "defaultColor": "#fb6b1d",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Warung Maya",
+   "x": 47,
+   "y": 22,
+   "color": "#1ebc73",
+   "defaultColor": "#1ebc73",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Klinik Hewan Tania",
+   "x": 57,
+   "y": 22,
+   "color": "#ed8099",
+   "defaultColor": "#ed8099",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Pos Dermaga",
+   "x": 27,
+   "y": 31,
+   "color": "#a884f3",
+   "defaultColor": "#a884f3",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Gudang Dermaga Fajar",
+   "x": 36,
+   "y": 31,
+   "color": "#3a88d4",
+   "defaultColor": "#3a88d4",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Bengkel Kayu Joko",
+   "x": 47,
+   "y": 31,
+   "color": "#fb6b1d",
+   "defaultColor": "#fb6b1d",
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "name": "Rumah imi",
+   "x": 9,
+   "y": 4.54,
+   "color": "#e83b3b",
+   "defaultColor": "#e83b3b",
+   "dx": 0,
+   "dy": 0,
+   "signX": 11.6,
+   "signY": 10.05
+  }
+ ],
+ "npcs": [
+  {
+   "name": "Bima",
+   "role": "Petani tetangga",
+   "home": "Rumah Bima, Desa Sukarejo",
+   "lines": [
+    "Ladangmu akhirnya digarap lagi, Mi. Cabeku sudah setinggi lutut — jangan kalah start.",
+    "Tanah kering siram pagi-pagi sebelum matahari galak. Itu rahasia keluarga kami."
+   ]
+  },
+  {
+   "name": "Sari",
+   "role": "Penjual benih Toko Tani",
+   "home": "Toko Tani Sari, Arjasari",
+   "lines": [
+    "Musim ini tanam yang cepat panen dulu, Mi. Benih murah, dompet aman.",
+    "Benih terakhir jangan dijual, ya. Pantangan orang Tirtasari — simpan buat musim depan."
+   ]
+  },
+  {
+   "name": "Joko",
+   "role": "Tukang kayu",
+   "home": "Bengkel Kayu Joko, tepi Sungai Lusi",
+   "lines": [
+    "Pagar ladangmu miring sebelah tuh. Bawa kayu dari Hutan Jatiwangi, besok tegak lagi.",
+    "Jati tertua di hutan jangan disentuh. Yang lain boleh, asal tanam gantinya."
+   ]
+  },
+  {
+   "name": "Rina",
+   "role": "Guru desa",
+   "home": "Rumah Rina, Desa Sukarejo",
+   "lines": [
+    "Anak-anak kemarin menggambar ladangmu, Mi. Katanya sekarang ladang itu hidup lagi.",
+    "Kenduri panen nanti bantu angkat tikar di balai desa, ya. Sekalian kenalan lagi sama warga."
+   ]
+  },
+  {
+   "name": "Pak Darma",
+   "role": "Kepala Desa Sukarejo",
+   "home": "Rumah Pak Darma",
+   "lines": [
+    "Tanah warisan kakekmu itu tanah baik, Mi. Rawat dia, nanti dia yang merawat kamu.",
+    "Soal suara dari langit itu… selama tidak merugikan warga, Bapak izinkan. Desa ini tanggung jawab kita, bukan tontonan mereka."
+   ]
+  },
+  {
+   "name": "Tania",
+   "role": "Dokter hewan",
+   "home": "Klinik Hewan Tania, Arjasari",
+   "lines": [
+    "Ayam sehat itu matanya jernih dan cerewet. Kalau diam saja, bawa ke klinik, jangan tunggu parah.",
+    "Kotoran kambing di kandang bersama jangan dibuang — pupuk terbaik buat ladangmu, gratis pula."
+   ]
+  },
+  {
+   "name": "Raka",
+   "role": "Pengepul hasil tani",
+   "home": "Gudang Pengepul Raka, Arjasari",
+   "lines": [
+    "Bawa panenmu ke gudangku, Mi. Harga bukan tertinggi, tapi uang cair hari ini juga.",
+    "Nekat jual sendiri ke Pasar Subuh? Berangkat sebelum fajar. Lewat jam enam harga sudah turun."
+   ]
+  },
+  {
+   "name": "Maya",
+   "role": "Pemilik Warung Maya",
+   "home": "Warung Maya, Arjasari",
+   "lines": [
+    "Duduk dulu, Mi. Nasi hangat sama sayur asem — bayarnya pakai cerita ladangmu hari ini.",
+    "Tomatmu panen, bawa ke warungku. Selalu butuh yang segar, hargaku tidak menekan petani."
+   ]
+  },
+  {
+   "name": "Fajar",
+   "role": "Nelayan Sungai Lusi",
+   "home": "Gudang Dermaga Fajar",
+   "lines": [
+    "Air Sungai Lusi lagi jernih, Mi. Ikan nila pasti ramai di dermaga.",
+    "Awan di atas Bukit Cadasari gelap sebelum siang? Jangan ke sungai, itu tanda hujan besar."
+   ]
+  },
+  {
+   "name": "Laras",
+   "role": "Peracik jamu",
+   "home": "Rumah Jamu Laras, Arjasari",
+   "lines": [
+    "Daun yang kamu injak itu obat demam, Mi. Di lembah ini yang dianggap gulma sering paling berguna.",
+    "Semalam bintang di atas Menara Rasi terang sekali. Biasanya tanda benih aneh mau tumbuh — perhatikan ladangmu."
+   ]
+  },
+  {
+   "name": "Bagas",
+   "role": "Pandai besi",
+   "home": "Bengkel Bagas, Arjasari",
+   "lines": [
+    "Cangkulmu tumpul, Mi. Alat tumpul itu kerja dua kali, hasil setengah.",
+    "Uangmu cukup, kubuatkan cangkul baja ringan di bengkel. Sekali ayun tanah langsung kebuka."
+   ]
+  },
+  {
+   "name": "Intan",
+   "role": "Kurir pos keliling",
+   "home": "Kantor Pos Intan, Arjasari",
+   "lines": [
+    "Paket benih pesananmu sampai, Mi! Tanda tangan di sini — eh, tanganmu kotor tanah, cap jempol saja.",
+    "Di luar Lembah Tirtasari orang juga bicara soal skenario dari langit. Kita beruntung cuma disuruh bertani."
+   ]
+  }
+ ],
+ "world": {
+  "treeDensity": 1,
+  "labelScale": 1,
+  "showLabels": true
+ },
+ "gameplay": {
+  "npcSpeed": 1,
+  "priceMultiplier": 1,
+  "seedPriceMultiplier": 1,
+  "marketOpen": "04:00",
+  "marketClose": "06:00"
+ },
+ "crops": {
+  "wortel": {
+   "sell": 95,
+   "seed": 40
+  },
+  "gandum": {
+   "sell": 120,
+   "seed": 55
+  },
+  "kubis": {
+   "sell": 285,
+   "seed": 130
+  },
+  "labu": {
+   "sell": 440,
+   "seed": 190
+  }
+ }
+};
+const clampN=(v,lo,hi,fb)=>{v=+v;return Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):fb;};
+const strS=(v,fb,max=80)=>typeof v==='string'?v.slice(0,max):fb;
+const timeOk=v=>typeof v==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+/* Sanitasi tweak dari localStorage/import: bentuk parsial/tipe salah/extrem
+   tidak boleh mematikan editor — yang tidak valid jatuh ke bawaan, yang
+   ekstrem di-clamp. Struktur (jumlah distrik/bangunan/NPC) mengikuti bawaan. */
+function sanitize(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+ const d=JSON.parse(JSON.stringify(DEFAULT));
+ for(const k in d.names)d.names[k]=strS(raw.names?.[k],d.names[k]);
+ if(Array.isArray(raw.districts))d.districts=d.districts.map((def,i)=>{
+  const o=raw.districts[i];if(!o||typeof o!=='object')return def;
+  return{id:def.id,name:strS(o.name,def.name),x:clampN(o.x,0,64,def.x),y:clampN(o.y,0,48,def.y),
+   dx:clampN(o.dx,-15,15,0),dy:clampN(o.dy,-15,15,0),scale:clampN(o.scale,0.5,2,def.scale)};});
+ if(Array.isArray(raw.buildings))d.buildings=d.buildings.map((def,i)=>{
+  const o=raw.buildings[i];if(!o||typeof o!=='object')return def;
+  const b={name:strS(o.name,def.name),x:clampN(o.x,0,60,def.x),y:clampN(o.y,0,44,def.y),
+   color:/^#[0-9a-f]{6}$/i.test(o.color)?o.color:def.color,defaultColor:def.defaultColor,
+   dx:clampN(o.dx,-15,15,0),dy:clampN(o.dy,-15,15,0)};
+  if(def.signX!==undefined){b.signX=clampN(o.signX,0,64,def.signX);b.signY=clampN(o.signY,0,48,def.signY);}
+  return b;});
+ if(Array.isArray(raw.npcs))d.npcs=d.npcs.map((def,i)=>{
+  const o=raw.npcs[i];if(!o||typeof o!=='object')return def;
+  const lines=Array.isArray(o.lines)?o.lines.filter(l=>typeof l==='string').slice(0,20).map(l=>l.slice(0,500))
+   :typeof o.lines==='string'?[o.lines.slice(0,500)]:def.lines;
+  return{name:strS(o.name,def.name),role:strS(o.role,def.role),home:strS(o.home,def.home,120),lines};});
+ d.world={treeDensity:clampN(raw.world?.treeDensity,0,2,1),
+  labelScale:clampN(raw.world?.labelScale,0.6,1.6,1),
+  showLabels:typeof raw.world?.showLabels==='boolean'?raw.world.showLabels:true};
+ d.gameplay={npcSpeed:clampN(raw.gameplay?.npcSpeed,0.2,3,1),
+  priceMultiplier:clampN(raw.gameplay?.priceMultiplier,0.1,100,1),
+  seedPriceMultiplier:clampN(raw.gameplay?.seedPriceMultiplier,0.1,100,1),
+  marketOpen:timeOk(raw.gameplay?.marketOpen)?raw.gameplay.marketOpen:d.gameplay.marketOpen,
+  marketClose:timeOk(raw.gameplay?.marketClose)?raw.gameplay.marketClose:d.gameplay.marketClose};
+ for(const k in d.crops){const o=raw.crops?.[k];
+  if(o&&typeof o==='object'){d.crops[k].sell=Math.round(clampN(o.sell,1,1e6,d.crops[k].sell));
+   d.crops[k].seed=Math.round(clampN(o.seed,1,1e6,d.crops[k].seed));}}
+ return d;
+}
+let cfg=null;
+try{cfg=sanitize(JSON.parse(localStorage.getItem(KEY)))||JSON.parse(JSON.stringify(DEFAULT));}
+catch(e){cfg=JSON.parse(JSON.stringify(DEFAULT));}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* posisi awal NPC di peta (titik pertama rute mereka di game) */
+const NPC_POS=[[4,8],[38,8],[49,37],[18,8],[4,28],[59,28],[29,28],[49,28],[38,37],[29,18],[38,28],[49,8]];
+let sel={kind:'world',i:-1};
+const collapsed=new Set();
+let tool='select', snap=true, showGrid=true;
+
+/* ---------- output / status ---------- */
+function log(msg,cls=''){
+ const t=new Date().toTimeString().slice(0,8);
+ const line=document.createElement('div');
+ line.innerHTML=`<span class="t">[${t}]</span> <span class="${cls}">${esc(msg)}</span>`;
+ $('#output').appendChild(line);$('#output').scrollTop=1e9;
+}
+function save(msg){
+ try{localStorage.setItem(KEY,JSON.stringify(cfg));}
+ catch(e){$('#status').textContent='Gagal simpan: penyimpanan browser penuh';
+  log('Gagal simpan: penyimpanan browser penuh. Export JSON untuk cadangan.');return;}
+ $('#status').textContent=msg||'Tersimpan ✓';
+}
+function setPath(path,val){
+ const parts=path.split('.');let o=cfg;
+ for(let i=0;i<parts.length-1;i++)o=o[parts[i]];
+ const last=parts[parts.length-1],old=o[last];
+ if(Array.isArray(old))o[last]=val.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,20).map(s=>s.slice(0,500));
+ else if(typeof old==='number'){
+  const v=parseFloat(val);if(!Number.isFinite(v))return; /* kosong/setengah ketik: nilai lama bertahan */
+  const R=[[/^crops\./,1,1e6],[/Multiplier$/,0.1,100],[/npcSpeed$/,0.2,3],
+   [/treeDensity$/,0,2],[/labelScale$/,0.6,1.6],[/\.(dx|dy)$/,-15,15],[/\.scale$/,0.5,2]];
+  const r=R.find(([re])=>re.test(path));
+  o[last]=r?clampN(v,r[1],r[2],old):v;
+  if(/^crops\./.test(path))o[last]=Math.round(o[last]);
+ }
+ else if(typeof old==='boolean')o[last]=(val==='true');
+ else if(/market(Open|Close)$/.test(path)){if(timeOk(val))o[last]=val;}
+ else o[last]=String(val).slice(0,path.endsWith('.home')?120:80);
+}
+
+/* ---------- scene tree ---------- */
+const ICO={world:['◉','ico-world'],group:['▸',''],district:['⚑','ico-district'],building:['▣','ico-building'],
+ npc:['●','ico-npc'],gameplay:['⚙','ico-sys'],crop:['🌱','']};
+function nodeBtn(kind,i,name,type,depth=0){
+ const [ico,cls]=ICO[kind]||ICO.world;
+ const on=sel.kind===kind&&sel.i===i?' sel':'';
+ return `<button class="node${on}" data-sel="${kind}:${i}" style="padding-left:${6+depth*4}px">
+  <span class="caret"></span><span class="ico ${cls}">${ico}</span>
+  <span class="nm">${esc(name)}</span><span class="tp">${esc(type)}</span></button>`;
+}
+function groupBtn(id,name,count){
+ const open=!collapsed.has(id);
+ return `<button class="node" data-group="${id}"><span class="caret">${open?'▾':'▸'}</span>
+  <span class="ico ico-world">▤</span><span class="nm">${esc(name)}</span><span class="tp">${count}</span></button>`;
+}
+function renderTree(){
+ let h=nodeBtn('world',-1,cfg.names.region,'Node2D');
+ const groups=[
+  ['districts','Distrik',cfg.districts.map((d,i)=>nodeBtn('district',i,d.name,'Label2D',1))],
+  ['buildings','Bangunan',cfg.buildings.map((b,i)=>nodeBtn('building',i,b.name,'Sprite2D',1))],
+  ['npcs','NPC',cfg.npcs.map((n,i)=>nodeBtn('npc',i,n.name,'CharacterBody2D',1))],
+  ['crops','Tanaman',Object.keys(cfg.crops).map((k,i)=>nodeBtn('crop',i,k,'Resource',1))],
+ ];
+ for(const [id,name,kids] of groups){
+  h+=groupBtn(id,name,kids.length);
+  h+=`<div class="kids${collapsed.has(id)?' hide':''}">${kids.join('')}</div>`;
+ }
+ h+=nodeBtn('gameplay',-1,'Gameplay & Pasar','Node');
+ $('#tree').innerHTML=h;
+ $('#sceneTab').firstChild.textContent=cfg.names.region+'.tscn';
+ document.querySelectorAll('[data-sel]').forEach(el=>el.onclick=()=>{
+  const [kind,i]=el.dataset.sel.split(':');select(kind,+i);});
+ document.querySelectorAll('[data-group]').forEach(el=>el.onclick=()=>{
+  const id=el.dataset.group;collapsed.has(id)?collapsed.delete(id):collapsed.add(id);renderTree();});
+ applySceneFilter();
+}
+function applySceneFilter(){
+ const q=$('#sceneFilter').value.trim().toLowerCase();
+ document.querySelectorAll('#tree .node[data-sel]').forEach(el=>{
+  el.style.display=!q||el.textContent.toLowerCase().includes(q)?'':'none';});
+ document.querySelectorAll('#tree .kids').forEach(el=>{el.style.display=q?'block':'';});
+ document.querySelectorAll('#tree [data-group]').forEach(el=>{
+  const kids=el.nextElementSibling;
+  const any=kids&&[...kids.querySelectorAll('.node')].some(n=>n.style.display!=='none');
+  el.style.display=!q||any?'':'none';});
+}
+
+/* ---------- inspector ---------- */
+function prop(label,path,val,type='text',attrs=''){
+ return `<div class="prop"><label title="${esc(label)}">${esc(label)}</label>
+  <input data-path="${path}" type="${type}" value="${esc(val)}" ${type==='text'?'maxlength="80"':''} ${attrs}></div>`;
+}
+function propRange(label,path,val,min,max,step){
+ return `<div class="prop"><label title="${esc(label)}">${esc(label)}</label>
+  <span style="display:flex;gap:7px;align-items:center">
+  <input data-path="${path}" type="range" value="${val}" min="${min}" max="${max}" step="${step}">
+  <span class="val" data-val-for="${path}">${val}</span></span></div>`;
+}
+function section(title,inner){return `<details class="sec" open><summary>${esc(title)}</summary>${inner}</details>`;}
+function selInfo(){
+ if(sel.kind==='world')return{name:cfg.names.region,type:'Node2D · Wilayah',ico:'◉',cls:'ico-world'};
+ if(sel.kind==='district'){const d=cfg.districts[sel.i];return{name:d.name,type:'Label2D · Distrik',ico:'⚑',cls:'ico-district'};}
+ if(sel.kind==='building'){const b=cfg.buildings[sel.i];return{name:b.name,type:'Sprite2D · Bangunan',ico:'▣',cls:'ico-building'};}
+ if(sel.kind==='npc'){const n=cfg.npcs[sel.i];return{name:n.name,type:'CharacterBody2D · NPC',ico:'●',cls:'ico-npc'};}
+ if(sel.kind==='crop'){const k=Object.keys(cfg.crops)[sel.i];return{name:k,type:'Resource · Tanaman',ico:'🌱',cls:''};}
+ return{name:'Gameplay & Pasar',type:'Node · Gameplay',ico:'⚙',cls:'ico-sys'};
+}
+function renderInspector(){
+ const info=selInfo();
+ $('#inspName').textContent=info.name;
+ $('#inspType').textContent=info.type;
+ const icoEl=$('#inspTitle .ico');icoEl.textContent=info.ico;icoEl.className='ico '+info.cls;
+ let h='';
+ if(sel.kind==='world'){
+  h+=section('Nama Wilayah',
+   prop('Wilayah','names.region',cfg.names.region)+prop('Desa','names.village',cfg.names.village)+
+   prop('Kota','names.city',cfg.names.city)+prop('Gerbang','names.gate',cfg.names.gate)+
+   prop('Sungai','names.river',cfg.names.river)+prop('Hutan','names.forest',cfg.names.forest)+
+   prop('Bukit','names.hill',cfg.names.hill));
+  h+=section('Lingkungan',
+   propRange('Kepadatan pohon','world.treeDensity',cfg.world.treeDensity,0,2,0.1)+
+   propRange('Ukuran label','world.labelScale',cfg.world.labelScale,0.6,1.6,0.05)+
+   `<div class="prop"><label>Tampilkan label</label><select data-path="world.showLabels">
+     <option value="true" ${cfg.world.showLabels?'selected':''}>Ya</option>
+     <option value="false" ${!cfg.world.showLabels?'selected':''}>Tidak</option></select></div>`);
+ }else if(sel.kind==='district'){
+  const d=cfg.districts[sel.i];
+  h+=section('Label2D',prop('Nama label',`districts.${sel.i}.name`,d.name));
+  h+=section('Transform',
+   prop('Geser X (tile)',`districts.${sel.i}.dx`,d.dx,'number','step="0.1"')+
+   prop('Geser Y (tile)',`districts.${sel.i}.dy`,d.dy,'number','step="0.1"')+
+   prop('Skala',`districts.${sel.i}.scale`,d.scale,'number','step="0.05" min="0.5" max="2"'));
+  h+='<div class="inspNote">Tip: pakai Move Mode (✥) lalu seret labelnya langsung di viewport.</div>';
+ }else if(sel.kind==='building'){
+  const b=cfg.buildings[sel.i];
+  h+=section('Sprite2D',
+   prop('Nama bangunan',`buildings.${sel.i}.name`,b.name)+
+   prop('Warna atap',`buildings.${sel.i}.color`,b.color,'color'));
+  h+=section('Label Papan Nama',
+   prop('Geser X (tile)',`buildings.${sel.i}.dx`,b.dx,'number','step="0.1"')+
+   prop('Geser Y (tile)',`buildings.${sel.i}.dy`,b.dy,'number','step="0.1"'));
+  h+='<div class="inspNote">Tip: pakai Move Mode (✥) lalu seret rumahnya untuk menggeser papan nama.</div>';
+ }else if(sel.kind==='npc'){
+  const n=cfg.npcs[sel.i];
+  h+=section('Karakter',
+   prop('Nama',`npcs.${sel.i}.name`,n.name)+prop('Peran',`npcs.${sel.i}.role`,n.role)+
+   prop('Rumah / tempat kerja',`npcs.${sel.i}.home`,n.home));
+  h+=section('Dialog',`<div class="prop" style="grid-template-columns:1fr">
+   <label>Dialog — satu baris = satu dialog, bergantian tiap disapa</label>
+   <textarea maxlength="10000" data-path="npcs.${sel.i}.lines">${esc(n.lines.join('\n'))}</textarea></div>`);
+ }else if(sel.kind==='crop'){
+  const k=Object.keys(cfg.crops)[sel.i];
+  h+=section('Harga',
+   prop('Harga jual',`crops.${k}.sell`,cfg.crops[k].sell,'number','min="1"')+
+   prop('Harga benih',`crops.${k}.seed`,cfg.crops[k].seed,'number','min="1"'));
+ }else{
+  const g=cfg.gameplay;
+  h+=section('NPC & Ekonomi',
+   propRange('Kecepatan NPC (×)','gameplay.npcSpeed',g.npcSpeed,0.2,3,0.1)+
+   prop('Pengali harga jual (×)','gameplay.priceMultiplier',g.priceMultiplier,'number','min="0.1" step="0.1"')+
+   prop('Pengali harga benih (×)','gameplay.seedPriceMultiplier',g.seedPriceMultiplier,'number','min="0.1" step="0.1"'));
+  h+=section('Pasar Subuh',
+   prop('Pasar buka','gameplay.marketOpen',g.marketOpen,'time')+
+   prop('Pasar tutup','gameplay.marketClose',g.marketClose,'time'));
+ }
+ $('#inspBody').innerHTML=h;
+ document.querySelectorAll('#inspBody [data-path]').forEach(el=>{
+  el.addEventListener('input',()=>{
+   setPath(el.dataset.path,el.value);
+   save('Tersimpan otomatis ✓ — refresh preview game');
+   const v=document.querySelector(`[data-val-for="${el.dataset.path}"]`);
+   if(v)v.textContent=el.value;
+   renderTree();draw();
+   const info2=selInfo();$('#inspName').textContent=info2.name;
+   $('#sceneTab').firstChild.textContent=cfg.names.region+'.tscn';
+  });
+ });
+ applyPropFilter();
+}
+function applyPropFilter(){
+ const q=$('#propFilter').value.trim().toLowerCase();
+ document.querySelectorAll('#inspBody .prop').forEach(el=>{
+  el.style.display=!q||el.textContent.toLowerCase().includes(q)?'':'none';});
+}
+function select(kind,i){
+ sel={kind,i};renderTree();renderInspector();draw();
+ const el=document.querySelector(`[data-sel="${kind}:${i}"]`);
+ if(el)el.scrollIntoView({block:'nearest'});
+ log(`Terpilih: ${selInfo().name} (${selInfo().type})`);
+}
+
+/* ---------- viewport 2D ---------- */
+const cv=$('#vp'),ctx=cv.getContext('2d');
+let view={zoom:1,ox:0,oy:0};
+function fitView(){view={zoom:1,ox:0,oy:0};draw();}
+function metrics(){
+ const r=cv.getBoundingClientRect();
+ const base=Math.min(r.width/66,r.height/50);
+ const s=base*view.zoom;
+ return{r,s,ox:(r.width-64*s)/2+view.ox,oy:(r.height-48*s)/2+view.oy};
+}
+function resize(){
+ const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;
+ cv.width=r.width*dpr;cv.height=r.height*dpr;draw();
+}
+new ResizeObserver(resize).observe($('#vpWrap'));
+function seeded(n){let x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);}
+const fitText=t=>{t=String(t??'');return t.length>34?t.slice(0,33)+'…':t;};
+function draw(){
+ const {r,s,ox,oy}=metrics();if(r.width<10)return;
+ const dpr=devicePixelRatio||1;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.fillStyle='#1d1d1d';ctx.fillRect(0,0,r.width,r.height);
+ const X=t=>ox+t*s,Y=t=>oy+t*s;
+ /* tanah: desa barat hijau, kota timur lebih kering */
+ ctx.fillStyle='#4e7a38';ctx.fillRect(X(0),Y(0),23*s,48*s);
+ ctx.fillStyle='#67784a';ctx.fillRect(X(23),Y(0),41*s,48*s);
+ ctx.fillStyle='#3f652e';ctx.fillRect(X(0),Y(0),64*s,3*s);            /* hutan utara */
+ ctx.fillStyle='#7a6a4a';ctx.fillRect(X(55),Y(0),9*s,9*s);            /* bukit */
+ /* sungai selatan + anak sungai pemisah */
+ ctx.fillStyle='#3a7ca5';ctx.fillRect(X(0),Y(42.5),64*s,5.5*s);
+ ctx.fillRect(X(21.2),Y(0),1.6*s,42.5*s);
+ ctx.fillStyle='#5aa3cc';
+ for(let i=0;i<40;i++)ctx.fillRect(X(seeded(i)*63),Y(43+seeded(i+99)*4.5),1.4*s,0.12*s);
+ /* ladang imi */
+ ctx.fillStyle='#8a6b42';
+ for(let a=0;a<12;a++)for(let b=0;b<6;b++)ctx.fillRect(X(5+a*1.02),Y(11.5+b*1.02),0.9*s,0.9*s);
+ /* jalan */
+ ctx.fillStyle='#c9b183';
+ ctx.fillRect(X(0),Y(19),64*s,2*s);                                    /* arteri desa-kota */
+ ctx.fillRect(X(23),Y(0),2*s,48*s);ctx.fillRect(X(33),Y(0),1.4*s,42*s);
+ ctx.fillRect(X(43),Y(0),1.4*s,42*s);ctx.fillRect(X(53.5),Y(0),1.4*s,42*s);
+ ctx.fillRect(X(23),Y(8.5),41*s,1.4*s);ctx.fillRect(X(23),Y(28.5),41*s,1.4*s);
+ ctx.fillRect(X(10.5),Y(0),1.4*s,42*s);
+ /* jembatan */
+ ctx.fillStyle='#9a7448';ctx.fillRect(X(20.8),Y(19.2),2.4*s,1.6*s);ctx.fillRect(X(42.8),Y(42.2),2*s,3*s);
+ /* pohon sesuai kepadatan */
+ const nTree=Math.round(170*(cfg.world.treeDensity??1));
+ for(let i=0;i<nTree;i++){
+  const tx=seeded(i+7)*63+0.5,ty=seeded(i+31)*41+0.5;
+  if(ty>18.4&&ty<21.6)continue;
+  ctx.fillStyle='#2f5a26';ctx.beginPath();ctx.arc(X(tx),Y(ty),0.42*s,0,7);ctx.fill();
+  ctx.fillStyle='#3d7031';ctx.beginPath();ctx.arc(X(tx)-0.12*s,Y(ty)-0.12*s,0.3*s,0,7);ctx.fill();
+ }
+ /* grid + sumbu */
+ if(showGrid&&s>7){
+  ctx.strokeStyle='#ffffff14';ctx.lineWidth=1;ctx.beginPath();
+  for(let i=0;i<=64;i++){ctx.moveTo(X(i),Y(0));ctx.lineTo(X(i),Y(48));}
+  for(let i=0;i<=48;i++){ctx.moveTo(X(0),Y(i));ctx.lineTo(X(64),Y(i));}
+  ctx.stroke();
+ }
+ ctx.strokeStyle='#00000088';ctx.strokeRect(X(0),Y(0),64*s,48*s);
+ /* bangunan */
+ cfg.buildings.forEach((b,i)=>{
+  const bx=X(b.x),by=Y(b.y),bw=4.6*s,bh=4.8*s;
+  ctx.fillStyle='#00000033';ctx.fillRect(bx+3,by+bh-4,bw,5);
+  ctx.fillStyle='#f3e5c3';ctx.fillRect(bx+0.4*s,by+2.1*s,bw-0.8*s,bh-2.1*s);
+  ctx.fillStyle=b.color;ctx.beginPath();
+  ctx.moveTo(bx,by+2.3*s);ctx.lineTo(bx+bw/2,by);ctx.lineTo(bx+bw,by+2.3*s);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#7a4a2b';ctx.fillRect(bx+bw/2-0.35*s,by+bh-1.3*s,0.7*s,1.3*s);
+  ctx.fillStyle='#bfe3f5';ctx.fillRect(bx+0.8*s,by+2.8*s,0.7*s,0.7*s);ctx.fillRect(bx+bw-1.5*s,by+2.8*s,0.7*s,0.7*s);
+  if(sel.kind==='building'&&sel.i===i){
+   ctx.strokeStyle='#f0a35e';ctx.lineWidth=2;ctx.strokeRect(bx-3,by-3,bw+6,bh+6);
+   ctx.fillStyle='#fff';
+   for(const [hx,hy] of [[bx-3,by-3],[bx+bw+3,by-3],[bx-3,by+bh+3],[bx+bw+3,by+bh+3]])
+    ctx.fillRect(hx-3,hy-3,6,6);
+  }
+  if(cfg.world.showLabels&&s>8){
+   ctx.font=`600 ${Math.max(9,0.62*s*(cfg.world.labelScale||1))}px system-ui`;
+   ctx.textAlign='center';
+   const ly=Y(b.y+5.6+(b.dy||0)),label=fitText(b.name);
+   ctx.fillStyle='#000000aa';const w=ctx.measureText(label).width+8;
+   const lx=Math.min(Math.max(X(b.x+2.3+(b.dx||0)),X(0)+w/2+2),X(64)-w/2-2);
+   ctx.fillRect(lx-w/2,ly-11,w,14);
+   ctx.fillStyle='#fff';ctx.fillText(label,lx,ly);
+  }
+ });
+ /* label distrik */
+ if(cfg.world.showLabels)cfg.districts.forEach((d,i)=>{
+  const lx=X(d.x+(d.dx||0)),ly=Y(d.y+(d.dy||0));
+  ctx.font=`800 ${Math.max(10,0.85*s*(d.scale||1)*(cfg.world.labelScale||1))}px system-ui`;
+  ctx.textAlign='center';
+  const label=fitText(d.name),w=ctx.measureText(label).width+14;
+  const cx=Math.min(Math.max(lx,X(0)+w/2+2),X(64)-w/2-2);
+  ctx.fillStyle=sel.kind==='district'&&sel.i===i?'#8a5a1e':'#14263add';
+  ctx.beginPath();ctx.roundRect(cx-w/2,ly-13,w,19,5);ctx.fill();
+  if(sel.kind==='district'&&sel.i===i){ctx.strokeStyle='#f0a35e';ctx.lineWidth=2;ctx.stroke();}
+  ctx.fillStyle='#ffe9a8';ctx.fillText(label,cx,ly+1);
+ });
+ /* NPC */
+ cfg.npcs.forEach((n,i)=>{
+  const [nx,ny]=NPC_POS[i]||[32,24];
+  ctx.fillStyle=sel.kind==='npc'&&sel.i===i?'#f0a35e':'#2f9e5f';
+  ctx.beginPath();ctx.arc(X(nx),Y(ny),Math.max(6,0.42*s),0,7);ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=1.6;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font=`700 ${Math.max(8,0.5*s)}px system-ui`;ctx.textAlign='center';
+  ctx.fillText(n.name.slice(0,1),X(nx),Y(ny)+3);
+ });
+ /* nama wilayah */
+ ctx.font=`800 ${Math.max(12,1.1*s)}px system-ui`;ctx.textAlign='left';
+ ctx.fillStyle='#ffffffcc';ctx.fillText(fitText(cfg.names.region),X(0.6),Y(1.4));
+ $('#zoomLabel').textContent=Math.round(view.zoom*100)+'%';
+}
+function pick(tx,ty){
+ let best=null,bd=1e9;
+ cfg.npcs.forEach((n,i)=>{const [nx,ny]=NPC_POS[i];const d=Math.hypot(tx-nx,ty-ny);
+  if(d<1.0&&d<bd){bd=d;best={kind:'npc',i};}});
+ if(best)return best;
+ cfg.buildings.forEach((b,i)=>{
+  if(tx>=b.x&&tx<=b.x+4.6&&ty>=b.y&&ty<=b.y+4.8){best={kind:'building',i};bd=0;}
+ });
+ if(best)return best;
+ cfg.districts.forEach((d,i)=>{const dist=Math.hypot(tx-(d.x+(d.dx||0)),ty-(d.y+(d.dy||0)));
+  if(dist<2.4&&dist<bd){bd=dist;best={kind:'district',i};}});
+ return best;
+}
+let drag=null;
+cv.addEventListener('pointerdown',e=>{
+ const {s,ox,oy}=metrics();const r=cv.getBoundingClientRect();
+ const tx=(e.clientX-r.left-ox)/s,ty=(e.clientY-r.top-oy)/s;
+ const hit=pick(tx,ty);
+ if(hit)select(hit.kind,hit.i);
+ const movable=(sel.kind==='building'||sel.kind==='district');
+ drag={x:e.clientX,y:e.clientY,tx,ty,ox:view.ox,oy:view.oy,
+  dx:movable?cfg[sel.kind==='building'?'buildings':'districts'][sel.i].dx||0:0,
+  dy:movable?cfg[sel.kind==='building'?'buildings':'districts'][sel.i].dy||0:0,
+  move:tool==='move'&&movable&&hit&&hit.kind===sel.kind&&hit.i===sel.i};
+ cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ const {s}=metrics();
+ if(drag.move){
+  const o=cfg[sel.kind==='building'?'buildings':'districts'][sel.i];
+  let ndx=drag.dx+(e.clientX-drag.x)/s,ndy=drag.dy+(e.clientY-drag.y)/s;
+  if(snap){ndx=Math.round(ndx*10)/10;ndy=Math.round(ndy*10)/10;}
+  o.dx=Math.round(clampN(ndx,-15,15,0)*100)/100;o.dy=Math.round(clampN(ndy,-15,15,0)*100)/100;
+  save(`Label digeser: dx ${o.dx}, dy ${o.dy} ✓`);
+  document.querySelectorAll('#inspBody [data-path]').forEach(el=>{
+   if(el.dataset.path.endsWith('.dx'))el.value=o.dx;
+   if(el.dataset.path.endsWith('.dy'))el.value=o.dy;});
+  draw();
+ }else{
+  const r=cv.getBoundingClientRect();
+  view.ox=clampN(drag.ox+(e.clientX-drag.x),-r.width,r.width,0);
+  view.oy=clampN(drag.oy+(e.clientY-drag.y),-r.height,r.height,0);draw();
+ }
+});
+cv.addEventListener('pointerup',()=>{drag=null;});
+cv.addEventListener('wheel',e=>{
+ e.preventDefault();
+ view.zoom=Math.min(4,Math.max(0.5,view.zoom*(e.deltaY<0?1.12:0.89)));draw();
+},{passive:false});
+
+/* ---------- toolbar & aksi ---------- */
+function setTool(t){
+ tool=t;
+ $('#toolSelect').classList.toggle('on',t==='select');
+ $('#toolMove').classList.toggle('on',t==='move');
+ cv.style.cursor=t==='move'?'move':'crosshair';
+ log(t==='move'?'Move Mode: seret rumah/label terpilih untuk menggeser papan namanya.':'Select Mode.');
+}
+$('#toolSelect').onclick=()=>setTool('select');
+$('#toolMove').onclick=()=>setTool('move');
+$('#snapBtn').onclick=e=>{snap=!snap;e.currentTarget.classList.toggle('on',snap);log('Snap '+(snap?'aktif (0,1 tile)':'mati'));};
+$('#gridBtn').onclick=e=>{showGrid=!showGrid;e.currentTarget.classList.toggle('on',showGrid);draw();};
+$('#zoomIn').onclick=()=>{view.zoom=Math.min(4,view.zoom*1.2);draw();};
+$('#zoomOut').onclick=()=>{view.zoom=Math.max(0.5,view.zoom/1.2);draw();};
+$('#zoomFit').onclick=fitView;
+$('#sceneFilter').addEventListener('input',applySceneFilter);
+$('#propFilter').addEventListener('input',applyPropFilter);
+$('#collapseBtn').onclick=()=>{['districts','buildings','npcs','crops'].forEach(id=>collapsed.add(id));renderTree();};
+document.querySelector('[data-jump="world"]').onclick=()=>select('world',-1);
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ if(e.key==='q'||e.key==='Q')setTool('select');
+ if(e.key==='w'||e.key==='W')setTool('move');
+ if(e.key==='f'||e.key==='F')fitView();
+});
+function doSave(){save('Tersimpan & diterapkan ✓ — buka/refresh preview game');log('Tweak disimpan ke localStorage. Buka/refresh game untuk melihat hasilnya.','ok');}
+function doExport(){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'}));
+ a.download='tweak.json';a.click();log('Export tweak.json — kirim ke ipayy kalau mau dijadikan bawaan permanen.','ok');
+}
+function doReset(){
+ cfg=JSON.parse(JSON.stringify(DEFAULT));localStorage.removeItem(KEY);
+ sel={kind:'world',i:-1};renderTree();renderInspector();draw();
+ $('#status').textContent='Reset ke bawaan ✓';log('Reset ke world building bawaan v3.5.','ok');
+}
+function openGame(){window.open('../index.html','_blank');log('Menjalankan preview game… tweak terbaca dari localStorage yang sama.');}
+$('#saveBtn').onclick=doSave;
+$('#exportBtn').onclick=doExport;$('#exportBtn2').onclick=doExport;
+$('#resetBtn').onclick=doReset;$('#resetBtn2').onclick=doReset;
+$('#importBtn').onclick=()=>$('#import').click();
+$('#import').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const clean=sanitize(JSON.parse(await f.text()));
+  if(!clean)throw new Error('bukan objek tweak');
+  cfg=clean;sel={kind:'world',i:-1};
+  renderTree();renderInspector();draw();save('Import berhasil ✓');log('Import JSON berhasil: '+f.name,'ok');}
+ catch(err){log('Import gagal: file bukan JSON tweak yang valid. Tweak sebelumnya tidak berubah.');}
+ e.target.value='';
+};
+$('#playBtn').onclick=openGame;$('#openGame').onclick=openGame;$('#wsGame').onclick=openGame;
+document.querySelectorAll('[data-ws]').forEach(b=>b.onclick=()=>
+ log(`Workspace ${b.dataset.ws} tidak dipakai di editor tweak ini — kita kerja di 2D.`));
+$('#menuScene').onclick=()=>log('Scene: '+cfg.names.region+'.tscn — pilih node di dock Scene kiri, edit propertinya di Inspector kanan.');
+$('#menuProject').onclick=doExport;
+$('#menuDebug').onclick=()=>log('Debug: tweak tersimpan per browser. Export JSON untuk cadangan / dijadikan bawaan permanen.');
+$('#menuEditor').onclick=()=>log('Editor: Select (Q) · Move label (W) · Fit (F) · roda mouse zoom · seret kamera.');
+$('#menuHelp').onclick=()=>log('Help: tampilan terinspirasi pola Godot Editor (open source, lisensi MIT). Kode editor ini ditulis sendiri, tanpa kode/aset Godot.');
+
+/* ---------- init ---------- */
+$('#sceneTab').firstChild.textContent=cfg.names.region+'.tscn';
+renderTree();renderInspector();resize();
+log('god editor siap — '+cfg.names.region+' · '+cfg.names.village+' ↔ '+cfg.names.city,'ok');
+log('Pilih node di Scene (kiri) atau klik objek di viewport, lalu edit di Inspector (kanan).');
+log('Tampilan terinspirasi pola Godot Editor (open source MIT); kode ditulis sendiri.');
+</script></body></html>
