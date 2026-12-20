@@ -63,3 +63,13 @@ Isi URL + token itu di panel **🔌 MCP** pada halaman `/god`,
 dan daftarkan URL yang sama sebagai custom connector di AI client mana pun.
 
 Jangan pernah menaruh kata sandi/token di repo atau chat.
+
+## v1.3.0 sprite + edit langsung terpakai
+- 12 tools sprite: `sprite_create/list/get/draw/palette/layer/frame/
+  transform/preview/export/place/delete`. Canvas indexed maks 128x128,
+  layer maks 16, frame maks 32, batch draw (pixel/line/rect/ellipse/
+  polygon/flood/grid/outline/mirror), preview PNG, export JSON+PNG
+  dataUrl ke `game-tani/sprites/`, place sebagai node beranimasi.
+- Edit file: patch/write/create/delete otomatis deploy ke GitHub bila
+  secret `GITHUB_TOKEN` ada; tanpa token hasil staged langsung bisa
+  dimainkan di `/game` pada Worker ini (overlay index.html).
