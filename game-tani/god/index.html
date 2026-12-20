@@ -192,6 +192,7 @@ details.sec:not([open])>summary::before{content:"▸ "}
     <button id="openGame">▶ Buka preview game</button>
     <button id="exportBtn2">⬇ Export JSON</button>
     <button id="resetBtn2">↺ Reset bawaan</button>
+    <button id="mcpBtn">🔌 MCP Gemini</button>
    </span>
   </div>
   <div id="output"></div>
@@ -1060,4 +1061,50 @@ renderTree();renderInspector();resize();
 log('god editor siap — '+cfg.names.region+' · '+cfg.names.village+' ↔ '+cfg.names.city,'ok');
 log('Pilih node di Scene (kiri) atau klik objek di viewport, lalu edit di Inspector (kanan).');
 log('Tampilan terinspirasi pola Godot Editor (open source MIT); kode ditulis sendiri.');
-</script></body></html>
+</script>
+<div id="mcpPanel" style="display:none;position:fixed;inset:8% 12%;z-index:50;background:#242433;color:#e8e8f0;border:1px solid #4a4a63;border-radius:10px;padding:18px;overflow:auto;font:14px system-ui;box-shadow:0 12px 40px #000a">
+ <button id="mcpClose" style="float:right">✕</button>
+ <h3 style="margin-top:0">🔌 MCP Gemini — Skenario God</h3>
+ <p>Gemini bisa membaca &amp; mengubah tweak world building lewat MCP server ini. Perubahan Gemini tersimpan di server; tarik ke sini agar game memakainya.</p>
+ <label>URL MCP<br><input id="mcpUrl" style="width:100%;padding:8px" placeholder="https://skenario-god-mcp.&lt;subdomain&gt;.workers.dev/mcp"></label>
+ <label>Token pemilik (Bearer, hanya tersimpan di browser ini)<br><input id="mcpToken" type="password" style="width:100%;padding:8px" autocomplete="off"></label>
+ <p><button id="mcpPull">⬇ Tarik tweak dari MCP</button> <button id="mcpPush">⬆ Dorong tweak ke MCP</button> <span id="mcpStatus"></span></p>
+ <h4>Cara connect di Gemini</h4>
+ <ol>
+  <li>Gemini app: tambah custom connector / MCP server dengan URL MCP di atas, lalu izinkan dengan kata sandi pemilik saat diminta.</li>
+  <li>Gemini CLI: daftarkan server HTTP dengan URL yang sama + header <code>Authorization: Bearer &lt;token pemilik&gt;</code>.</li>
+  <li>Contoh perintah ke Gemini: “Baca world building lewat MCP, lalu ubah dialog Bima dan nama Pasar Subuh.”</li>
+  <li>Setelah Gemini mengubah, klik <b>Tarik tweak dari MCP</b> di sini, lalu refresh game.</li>
+ </ol>
+ <p style="opacity:.75">Status: <span id="mcpHealth">belum dicek</span></p>
+</div>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const saved=JSON.parse(localStorage.getItem('skenario-god-mcp-v1')||'{}');
+ $("mcpUrl").value=saved.url||"https://skenario-god-mcp.ukhelda.workers.dev/mcp";
+ if(saved.token)$('mcpToken').value=saved.token;
+ const persist=()=>localStorage.setItem('skenario-god-mcp-v1',JSON.stringify({url:$('mcpUrl').value.trim(),token:$('mcpToken').value}));
+ const base=()=>$('mcpUrl').value.trim().replace(/\/mcp\/?$/,'').replace(/\/$/,'');
+ async function health(){ if(!base())return; try{const r=await fetch(base()+'/health');const j=await r.json();
+   $('mcpHealth').textContent=j.ok?'online ✓ '+j.service+' v'+j.version:'tidak sehat';}
+  catch(e){$('mcpHealth').textContent='tidak terjangkau (belum deploy / URL salah)';} }
+ $('mcpBtn').onclick=()=>{$('mcpPanel').style.display='block';health();};
+ $('mcpClose').onclick=()=>$('mcpPanel').style.display='none';
+ $('mcpUrl').onchange=()=>{persist();health();}; $('mcpToken').onchange=persist;
+ async function api(method,body){
+   persist();
+   const r=await fetch(base()+'/api/tweak',{method,headers:{'Authorization':'Bearer '+$('mcpToken').value,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+   if(!r.ok)throw new Error('HTTP '+r.status+(r.status===401?' — token pemilik salah':'')); return r.json(); }
+ $('mcpPull').onclick=async()=>{ try{$('mcpStatus').textContent='menarik…';
+   const s=await api('GET'); cfg=sanitize(s.tweak)||cfg; renderTree();renderInspector();draw();
+   save('Tweak dari MCP ✓'); $('mcpStatus').textContent='tertarik versi '+s.version+' ✓ refresh game';
+   log('Tweak ditarik dari MCP (versi '+s.version+'). Refresh game untuk melihatnya.','ok');}
+  catch(e){$('mcpStatus').textContent='gagal: '+e.message;} };
+ $('mcpPush').onclick=async()=>{ try{$('mcpStatus').textContent='mendorong…';
+   const s=await api('PUT',{tweak:cfg}); $('mcpStatus').textContent='terdorong versi '+s.version+' ✓';
+   log('Tweak didorong ke MCP (versi '+s.version+'). Gemini kini membaca versi ini.','ok');}
+  catch(e){$('mcpStatus').textContent='gagal: '+e.message;} };
+})();
+</script>
+</body></html>
