@@ -1,0 +1,10 @@
+{
+  "name": "skenario-god-mcp",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "kv_namespaces": [
+    { "binding": "OAUTH_KV", "id": "cb42571bd3ad45f982f9924788aaef68" },
+    { "binding": "TWEAK_KV", "id": "5cd27de4ec4742b086026b16f1ec7395" }
+  ]
+}
